@@ -1,5 +1,5 @@
-:root {
-
+[data-theme-mode="dark"] {
+    /* ---------------------------------  兼容性的配置 */
     --ac-theme1: rgb(23, 227, 203);
     --ac-theme1-alt-dk: #17e3cb;
     --ac-theme1-fade-dk: rgba(23, 227, 203);
@@ -9,21 +9,23 @@
     --ac-theme2-title-dk: var(--d-f-c-dk);
 
     /*主题色1*/
-    --v-theme1: rgb(23, 227, 203);
+    --v-theme1:  var(--ac-theme1); /*Change: rgb(23, 227, 203);*/
     --v-theme1-rgb-value: 23, 227, 203;
     --v-theme1-color: rgb(220, 215, 215);
 
     /*主题色2*/
-    --v-theme2: rgb(214, 188, 253);
+    --v-theme2: var(--ac-theme2);
     --v-theme2-rgb-value: 214, 188, 253;
     --v-theme2-color: rgb(220, 215, 215);
 
     /* 警告类-背景颜色*/
     --v-theme-error: #d23f31;
+    --v-theme-on-error: #fff;
 
     /*编辑区*/
-    --v-theme-background: #292c33;
+    --v-theme-background:  var(--bg-color); /*Change: #292c33;*/
     --v-theme-background-light: rgba(41, 44, 51, .25);
+
     /*编辑区/列表区*/
     --v-theme-on-background: var(--d-f-c);
 
@@ -34,19 +36,19 @@
 
     /*文档树*/
     --b3-theme-background2: #8f91a0;
-    --b3-filetree-background: #292c33;
+    --b3-filetree-background: var(--bg-color);/*Change: #292c33;*/
 
     /*线条*/
     --v-border-color: rgb(161, 162, 165);
 
     /* 滚动条 */
-    --v-scroll-color: rgba(225, 219, 219, .2);
+    --v-scroll-color: rgba(var(--v-theme2-rgb-value), .2); /*Change:rgba(225, 219, 219, .2);*/
 
     /* 列表 */
     --v-list-hover: rgba(var(--v-theme2-rgb-value), 0.65);
 
     /* 右键/cms菜单 */
-    --v-menu-background: rgba(41, 44, 51, 0.9);
+    --v-menu-background:var(--bg-color); /*Change:rgba(41, 44, 51, 0.9);*/
 
     /* 提示 */
     --v-tooltips-color: #f8f9fa;
@@ -69,7 +71,8 @@
     --v-block-blockref-color: var(--ac-theme1);
 
     /*标签颜色*/
-    --v-block-tag-color: #5f6368;
+    --v-block-tag-color:var(--v-btn-f);
+	--v-block-tag-bg-color: var(--v-btn-bg);
     /*代码块颜色*/
     --v-block-code-bg-color: var(--code-bg);
     --v-black-code-font-family: var(--v-f-fm-code);
@@ -90,7 +93,7 @@
     --v-block-kbd-border-color: var(--key-reflect);
 
     /*标签设置*/
-    --v-tag-bgcolor: #2eb9a8;
+    --v-tag-bgcolor: var(--v-theme1);
     --v-tag-color: #ffffff;
     --v-tag-icon: #39eed9;
     --v-theme-background-gray: #e7ecef;
@@ -234,7 +237,7 @@
     /** 'theme2' */
 
     /*底栏状态*/
-    --b3-status-msg-background: rgba(41, 44, 51);
+    --b3-status-msg-background:  var(--bg-color); /*rgba(41, 44, 51);*/
 
     /* dock栏 */
     --b3-dockright-color: rgb(128, 100, 169);
@@ -245,5 +248,6 @@
     --b3-dockleft-item-active-background: #fff;
     --b3-dock-item-active-color: #eb8383;
     --b3-dock-item-hover-background: rgb(42, 168, 153, 0.5);
-    --b3-dock-stats-counter-color: #292c33;
+    --b3-dock-stats-counter-color: var(--v-theme1-color);
+
 }

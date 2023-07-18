@@ -1,8 +1,11 @@
+/* ---------------------------------  兼容性的配置 */
+
+
+/* ------- 原本的 tag */
 :root {
     /* 主色 */
     /* 主题色1-基础色*/
     --b3-theme-primary: var(--v-theme1);
-
     /*主题色1-基础色-亮点*/
     --b3-theme-primary-light: rgba(var(--v-theme1-rgb-value), 0.54);
     /*主题色1-基础色-更亮点*/
@@ -22,7 +25,7 @@
     --b3-theme-surface: var(--v-theme-surface);
     /*编辑区-左侧面板颜色-亮一些*/
     --b3-theme-surface-light: rgba(var(--v-theme2-rgb-value), .86);
-
+    --b3-theme-surface-lighter: rgba(var(--v-theme2-rgb-value), .06);
     /* 警告类-背景颜色*/
     --b3-theme-error: var(--v-theme-error);
 
@@ -32,19 +35,20 @@
     --b3-theme-on-primary: var(--v-theme1-color);
     /* 主题色2-次要色-字体色 */
     --b3-theme-on-secondary: var(--v-theme2-color);
+    --b3-theme-on-surface-light: rgba(var(--v-theme2-rgb-value), 0);
     /* 编辑区-字体色 */
     --b3-theme-on-background: var(--v-theme-on-background);
     /* 编辑区-左侧面板颜色-字体色 */
     --b3-theme-on-surface: var(--v-theme-on-surface);
 
     /* 警告类-字体颜色*/
-    --b3-theme-on-error: #fff;
+    --b3-theme-on-error: var(--v-theme-on-error);   /*NEW: #fff;*/
 
     /* 字体 */
     /* ？常规字体 */
-    --b3-font-family: "quote", "Helvetica Neue", "Luxi Sans", "DejaVu Sans", "Hiragino Sans GB", "Microsoft Yahei", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", "Android Emoji", "EmojiSymbols";
+    --b3-font-family: "Helvetica Neue", "Luxi Sans", "DejaVu Sans", "Hiragino Sans GB", "Microsoft Yahei", sans-serif, "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Android Emoji", "EmojiSymbols";
     /* 代码块的字体 */
-    --b3-font-family-code: "JetBrainsMono-Regular", mononoki, Consolas, "Liberation Mono", Menlo, Courier, monospace, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", "Android Emoji", "EmojiSymbols";
+    --b3-font-family-code: "JetBrainsMono-Regular", mononoki, Consolas, "Liberation Mono", Menlo, Courier, monospace, "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Android Emoji", "EmojiSymbols";
     /* 绘图的字体 */
     --b3-font-family-graph: mononoki;
     /* emoji的字体 */
@@ -65,9 +69,9 @@
     /* 滚动条 */
     --b3-scroll-color: var(--v-scroll-color);
 
-    /* 列表 */
-    --b3-list-hover: var(--v-list-hove);
-    --b3-list-icon-hover: rgba(33, 34, 36, .1);
+    /* 列表 */ 
+     --b3-list-hover: var(--v-list-hover);  /*NEW: */
+    --b3-list-icon-hover: rgba(var(--v-theme2-rgb-value), .1);   /*NEW: */
 
     /* 菜单 */
     --b3-menu-background: var(--v-menu-background);
@@ -92,13 +96,25 @@
 
     /* 自定义文字：字体1-13；背景1-13 */
     /* --b3-font-color1: var(--b3-card-error-color);
-    --b3-font-color2: var(--b3-card-warning-color);
-    --b3-font-color3: var(--b3-card-info-color);
-    --b3-font-color4: var(--b3-card-success-color);
-    --b3-font-color5: var(--b3-theme-on-surface);
-    --b3-font-color6: var(--b3-theme-primary);
-    --b3-font-color7: var(--b3-theme-secondary);
-    --b3-font-color8: var(--b3-theme-error); */
+        --b3-font-color2: var(--b3-card-warning-color);
+        --b3-font-color3: var(--b3-card-info-color);
+        --b3-font-color4: var(--b3-card-success-color);
+        --b3-font-color5: var(--b3-theme-on-surface);
+        --b3-font-color6: var(--b3-theme-primary);
+        --b3-font-color7: var(--b3-theme-secondary);
+        --b3-font-color8: var(--b3-theme-error); */
+
+    /* 卡片背景 */
+    --b3-card-error-color: rgb(97, 26, 21);
+    --b3-card-error-background: #f5d1cf;
+    --b3-card-warning-color: rgb(102, 60, 0);
+    --b3-card-warning-background: #ffe8c8;
+    --b3-card-info-color: rgb(13, 60, 97);
+    --b3-card-info-background: #d6eaf9;
+    --b3-card-success-color: rgb(30, 70, 32);
+    --b3-card-success-background: #d7eed8;
+
+    /* 自定义文字 */
     --b3-font-color1: #2ec7c9;
     --b3-font-color2: #b6a2de;
     --b3-font-color3: #5ab1ef;
@@ -114,13 +130,13 @@
     --b3-font-color13: #f5994e;
 
     /* --b3-font-background1: var(--b3-card-error-background);
-    --b3-font-background2: var(--b3-card-warning-background);
-    --b3-font-background3: var(--b3-card-info-background);
-    --b3-font-background4: var(--b3-card-success-background);
-    --b3-font-background5: var(--b3-theme-surface);
-    --b3-font-background6: var(--b3-theme-primary-light);
-    --b3-font-background7: rgba(217, 211, 215, 0.5);
-    --b3-font-background8: rgba(255, 193, 153, 0.5); */
+        --b3-font-background2: var(--b3-card-warning-background);
+        --b3-font-background3: var(--b3-card-info-background);
+        --b3-font-background4: var(--b3-card-success-background);
+        --b3-font-background5: var(--b3-theme-surface);
+        --b3-font-background6: var(--b3-theme-primary-light);
+        --b3-font-background7: rgba(217, 211, 215, 0.5);
+        --b3-font-background8: rgba(255, 193, 153, 0.5); */
     --b3-font-background1: #2ec7c950;
     --b3-font-background2: #b6a2de50;
     --b3-font-background3: #5ab1ef50;
@@ -138,6 +154,7 @@
     /* 动画效果 */
     --b3-transition: all .15s cubic-bezier(0, 0, .2, 1) 0ms;
     --b3-width-transition: width .15s cubic-bezier(0, 0, .2, 1) 0ms;
+
     /* 下拉菜单 */
     --b3-select-background: url("data:image/svg+xml;utf8,<svg fill='rgba(95, 99, 104, .68)' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") no-repeat right 2px center var(--b3-theme-background);
 
@@ -182,6 +199,7 @@
     /* 代码片段背景 */
     --b3-protyle-code-background: var(--v-block-code-bg-color);
     --b3-protyle-code-linenumber-hl: #b9d1f4;
+
     /* 所见即所得行内元素颜色 */
     /* 加粗-字体颜色 */
     --b3-protyle-inline-strong-color: var(--v-block-strong-color);
@@ -219,6 +237,7 @@
     --b3-dock-item-padding: 5px;
     --b3-dock-item-margin: 7px 5px 7px 5px;
     --b3-dock-item-radius: 5px;
+
 }
 
 
@@ -237,6 +256,7 @@
 .protyle-wysiwyg div.hljs {
     background-color: #f8f9fa;
 }
+
 
 /* 修复添加收缩内容的”高亮点“消失的问题 */
 /* 收缩时候的状态 */
