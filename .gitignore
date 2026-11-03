@@ -17,3 +17,7 @@
 
 # 任务日志
 .task_log/
+
+# AI 相关
+.claude/
+.agents/
