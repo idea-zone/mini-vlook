@@ -71,6 +71,13 @@ const themeColorOptions = [
     mode: "owl",
   },
   {
+    id: "mvButtonNote",
+    label: "Note 配色",
+    styleId: "theme-color-style-MiniVook-note",
+    href: "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+    mode: "note",
+  },
+  {
     id: "mvButtonSolaris",
     label: "Solaris 配色",
     styleId: "theme-color-style-MiniVook-solaris",

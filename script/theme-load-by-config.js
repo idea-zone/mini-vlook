@@ -42,6 +42,26 @@ function safeInit(name, init) {
   }
 }
 
+/* 配置白名单：仅保留主题自身的键，过滤混入的 API 错误信封（code/msg/data）等污染键 */
+const MV_CONFIG_KEY_RE = /^(Savor|mvButton[A-Za-z0-9_-]*|mvOption[A-Za-z0-9_-]*)$/;
+
+/**
+ * 清洗配置：非法/未知键一律丢弃；有污染时返回新对象（与原引用不等），否则原样返回
+ */
+function sanitizeMiniVlookConfig(v) {
+  if (v == null || typeof v !== 'object' || Array.isArray(v)) return null;
+  const clean = {};
+  let dirty = false;
+  for (const [key, value] of Object.entries(v)) {
+    if (MV_CONFIG_KEY_RE.test(key)) {
+      clean[key] = value;
+    } else {
+      dirty = true;
+      console.warn('[Mini-VLOOK] 配置含未知键，已清除:', key);
+    }
+  }
+  return dirty ? clean : v;
+}
 
 /**
  * 根据配置文件加载相关功能
@@ -79,8 +99,14 @@ function safeInit(name, init) {
       window.theme?.log?.("附加CSS和特性JS_已经执行", env);
     }, 100);
   };
-  if (v == null) {
+  const cleaned = sanitizeMiniVlookConfig(v);
+  if (cleaned == null) {
+    /* 文件不存在或内容非法：按首次运行初始化并自愈写回 */
     window.theme.config = { Savor: 1 };
+    写入文件Savor("/data/snippets/MiniVlook.config.json", JSON.stringify(window.theme.config, undefined, 4), funs);
+  } else if (cleaned !== v) {
+    /* 配置被污染（如历史错误体混入）：清洗后立即自愈写回 */
+    window.theme.config = cleaned;
     写入文件Savor("/data/snippets/MiniVlook.config.json", JSON.stringify(window.theme.config, undefined, 4), funs);
   } else {
     window.theme.config = v;

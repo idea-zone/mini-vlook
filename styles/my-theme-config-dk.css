@@ -120,7 +120,7 @@ html[data-theme-mode="dark"] {
 
 
   --m-d-fc: var(--d-fc-dk);
-  --m-d-f-c: var(--v-d-f-c-dk);
+  --m-d-f-c: var(--v-d-f-c);
   --m-h-f: var(--h-f-dk);
   --m-d-bc: var(--d-bc-dk);
   --m-d-bi: var(--d-bi-dk);
@@ -140,8 +140,8 @@ html[data-theme-mode="dark"] {
   --m-v-f-w-title: var(--v-f-fm-title);
 
   --m-key-bg: var(--key-bg-dk);
-  --m-key-reflect: var(--key-reflect-dk);
-  --m-key-shadow: var(--key-shadow-dk);
+  --m-key-reflect: var(--kbd-reflect-dk);
+  --m-key-shadow: var(--kbd-sd-dk);
   --m-pn-c: var(--pn-c-dk);
   --m-pn-c-a: var(--pn-c-a-dk);
   --m-tbl-bd: var(--std-code-sd);
@@ -215,7 +215,7 @@ html[data-theme-mode="dark"] {
   --m-ac-bk: var(--ac-bk-dk);
   /*bk,black */
   --m-ac-bk-a: var(--ac-bk-a-dk);
-  --m-ac-bk-fade: var(--ac-bk-fade-dk);
+  --m-ac-bk-fade: var(--ac-bk-fd-bd-dk);
   --m-tbl-bd: var(--std-code-sd);
 
   /* 面包屑动态 padding（由 JS 动态计算） */
@@ -275,7 +275,7 @@ html[data-theme-mode="dark"] {
   --m-block-code-action: #aaafb4;
 
   /* 代码块设置 */
-  --m-block-code-color: var(--m-d-fc-dk);
+  --m-block-code-color: var(--m-d-fc);
   --m-block-code-bg-color: var(--code-bg-dk);
   --m-block-code-border: var(--m-tbl-bd);
   --m-block-code-radius: 6px;
@@ -294,7 +294,7 @@ html[data-theme-mode="dark"] {
   /* 粗体 */
   --m-inline-strong-font: var(--m-v-f-w-bd) 1em var(--m-v-f-fm-bd);
   /* --b3-protyle-inline-strong-color */
-  --m-inline-strong-color: .var(--m-d-fc);
+  --m-inline-strong-color: var(--m-d-fc);
   /* --b3-protyle-inline-strong-color */
 
   /* 斜体 */
@@ -353,7 +353,7 @@ html[data-theme-mode="dark"] {
   /* 主背景色 */
   /* 各个子项背景色 */
   /* --kbline-board-pa-color: #a1a2a5; */
-  --kbline-board-pa-color: var(--d-f-c-dk);
+  --kbline-board-pa-color: var(--d-f-c);
   /* --kbline-board-pa-bgcolor: var(--m-para-text-bg-color);  */
 
   /* 列表项的点 */
@@ -362,7 +362,7 @@ html[data-theme-mode="dark"] {
 
   --kbline-theme-hover2: #a68a8afc;
   /*鼠标悬浮的背景色*/
-  --kbline-theme-hover1: var(--d-f-c-dk);
+  --kbline-theme-hover1: var(--d-f-c);
   /*鼠标悬浮的前景色*/
 
   /* --kbline-border-normal: 1px solid var(--kbline-board-bg-color); */
@@ -380,8 +380,8 @@ html[data-theme-mode="dark"] {
   --kbline-board-border-color: var(--ac-t2);
 
 
-  /* --kbline-board-title-svg-color: var(--d-f-c-dk); */
-  --kbline-board-title-svg-color: var(--d-f-c-dk);
+  /* --kbline-board-title-svg-color: var(--d-f-c); */
+  --kbline-board-title-svg-color: var(--d-f-c);
   /* --kbline-board-title-svg-color: #2a3135; */
 
   /*符号·的前景色*/
@@ -399,12 +399,12 @@ html[data-theme-mode="dark"] {
   /*标题的背景色*/
   --kbline-board-title-bg4: rgba(152, 192, 152, 0.5);
 
-  --kbline-board-title-color: var(--d-f-c-dk);
+  --kbline-board-title-color: var(--d-f-c);
   /*标题的前景色*/
 
-  --kbline-board-item-color: var(--d-f-c-dk);
+  --kbline-board-item-color: var(--d-f-c);
   /*看板卡片前景色*/
-  --kbline-board-item-code-color: var(--d-f-c-dk);
+  --kbline-board-item-code-color: var(--d-f-c);
 
   /*调整下面参数，可能会产生一些渲染bug*/
   --kbline-bord-margin: 10px;

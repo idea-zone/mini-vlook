@@ -267,6 +267,70 @@ html[data-theme-mode="dark"] {
 
     /* 父块颜色 */
     --b3-parent-background: var(--b3-theme-background);
+
+    /* ============ 官方缺失补充（对照 midnight 3.8.9，ADR-002）============ */
+    /* 字体链 */
+    --b3-font-family-emoji-reset: "Emojis Additional", "Emojis Reset";
+    --b3-font-family-default: var(--m-v-f-fm-text), "Emojis Additional", emojis;
+
+    /* 界面 */
+    --b3-theme-on-surface-lighter: #545454;
+
+    /* 列表脑图父子连线 */
+    --b3-mindmap-line-color: var(--b3-border-color);
+    --b3-mindmap-line-width: 1.5;
+    --b3-mindmap-line-hover-color: initial;
+    --b3-mindmap-line-hover-width: auto;
+    --b3-mindmap-line-selected-color: initial;
+    --b3-mindmap-line-selected-width: auto;
+
+    /* 列表脑图关系线 */
+    --b3-mindmap-relation-color: var(--b3-theme-primary);
+    --b3-mindmap-relation-width: 1.5;
+    --b3-mindmap-relation-hover-color: initial;
+    --b3-mindmap-relation-hover-width: auto;
+    --b3-mindmap-relation-selected-color: initial;
+    --b3-mindmap-relation-selected-width: auto;
+
+    /* 思维导图概要线 */
+    --b3-mindmap-summary-color: var(--b3-border-color);
+    --b3-mindmap-summary-width: 1.5;
+    --b3-mindmap-summary-hover-color: initial;
+    --b3-mindmap-summary-hover-width: auto;
+    --b3-mindmap-summary-selected-color: initial;
+    --b3-mindmap-summary-selected-width: auto;
+
+    /* PDF（3.8.9 新后缀命名；取值沿用本主题旧名色板） */
+    --b3-pdf-selection-dark: #779170;
+    --b3-pdf-background1-light: var(--b3-theme-error);
+    --b3-pdf-background1-dark: var(--b3-theme-error);
+    --b3-pdf-background2-light: #f5822e;
+    --b3-pdf-background2-dark: #f5822e;
+    --b3-pdf-background3-light: #FACA5A;
+    --b3-pdf-background3-dark: #FACA5A;
+    --b3-pdf-background4-light: #7CC868;
+    --b3-pdf-background4-dark: #7CC868;
+    --b3-pdf-background5-light: #FC5C88;
+    --b3-pdf-background5-dark: #FC5C88;
+    --b3-pdf-background6-light: #69B0F2;
+    --b3-pdf-background6-dark: #69B0F2;
+    --b3-pdf-background7-light: #C885DA;
+    --b3-pdf-background7-dark: #C885DA;
+
+    /* 字体背景色 1-13（官方命名；主题化映射） */
+    --b3-font-background1: var(--b3-card-error-background);
+    --b3-font-background2: var(--b3-card-warning-background);
+    --b3-font-background3: var(--b3-card-info-background);
+    --b3-font-background4: var(--b3-card-success-background);
+    --b3-font-background5: var(--m-pn-c-a);
+    --b3-font-background6: var(--m-ac-bu-a);
+    --b3-font-background7: var(--m-ac-og-a);
+    --b3-font-background8: var(--m-ac-rd-a);
+    --b3-font-background9: var(--m-ac-pk-a);
+    --b3-font-background10: var(--m-ac-cy-a);
+    --b3-font-background11: var(--m-ac-gn-a);
+    --b3-font-background12: var(--m-ac-ye-a);
+    --b3-font-background13: var(--b3-theme-on-background);
 }
 
 html[data-theme-mode="dark"]:lang(zh-CN) {

@@ -285,7 +285,7 @@
     /* 粗体 */
     --m-inline-strong-font: var(--m-v-f-w-bd) 1em var(--m-v-f-fm-bd);
     /* --b3-protyle-inline-strong-color */
-    --m-inline-strong-color: .var(--m-d-fc);
+    --m-inline-strong-color: var(--m-d-fc);
     /* --b3-protyle-inline-strong-color */
 
     /* 斜体 */

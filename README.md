@@ -12,7 +12,7 @@
 
 # mini-vlook现在有什么
 
-1. 8 种配色方案随心切换:  *​`bug320配色`​*​、*​`Fancy配色`​*​、*​`Geek配色`​*​、*​`Hope配色`​*​、*​`Joint配色`​*​、*​`Owl配色`​*​、*​`Solaris配色`​*​、*​`Thinking配色`​*
+1. 11 种配色方案随心切换:  *​`bug320配色`​*​、*​`Aurora配色`​*​、*​`Frost配色`​*​、*​`Fancy配色`​*​、*​`Geek配色`​*​、*​`Hope配色`​*​、*​`Joint配色`​*​、*​`Note配色`​*​、*​`Owl配色`​*​、*​`Solaris配色`​*​、*​`Thinking配色`​*
 2. Siyuan主界面优化：仿OneNote主题彩虹文档树、大纲列表自动编号、仿Savor主题现代化的底栏、仿OneNote软件标签页样式；
 3. VLOOK27新版语法（推荐）：*​`微章`​*​ <kbd>CTRL</kbd>​+<kbd>W</kbd>​、*​`微章-复选框`​*​、*​`微章-计数任务`​*​、*​`注音`​*​<kbd>CTRL</kbd>​+<kbd>I</kbd>​+<kbd>H</kbd>​、*​`刮刮卡`​*​ <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>C</kbd>​、*​`进度条`​*​ <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>B</kbd>​、*​`步骤条`​*​<kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>S</kbd>​
 
@@ -285,6 +285,18 @@
 
 ![image](assets/image-20250128204954-i32xbwq.png)​
 
+# 变更记录
+
+## 3.7.3（2026-11-03）
+
+1. 新增 `Note 配色`（移植自 VLOOK 2026.10.1 note 家族），配色方案 10 → 11 种。
+2. 按 VLOOK 2026.10.1 同步 9 套配色值（fancy/geek/hope/joint/solaris/thinking ← released light+dark；x-bug320/x-aurora/x-frost ← 定制构建；owl 保持）。
+3. 修复新版主题变量链断裂：补回 `--tbl-h-bd/--tbl-td-bg/--h-box-shadow/--v-f-fm-title/--v-f-fm-subtitle/--d-f-c/--v-d-f-c` 等被消费但未定义的变量（修复标题顶边框、标题字体、引述块前景、分栏分隔线等失效问题）。
+4. 修复配置加载链：`/api/file/getFile` 错误响应体不再被当作配置持久化；配置载入自动清洗未知键并自愈写回（修复切换配色后重启不恢复）。
+5. 对照思源 3.8.9 官方主题补齐 50 个缺失 `--b3-*` 变量：思维导图连线/关系线/概要线 20 个、PDF 新命名色板 15 个、字体背景色 13 个、字体链与界面色 2+ 个（修复脑图连线回退默认色等问题）。
+6. 修复笔误：`--m-inline-strong-color: .var(...)`、`--m-block-code-color: var(--m-d-fc-dk)` 等悬空引用；去重 `--b3-table-even-background`、`--b3-graph-callout-point`。
+7. 新增工具：`tools/palette-sync.mjs`（补洞/同步/note 派生）、`tools/theme-check.mjs`（变量链三层覆盖校验）、`tools/palette-verify.mjs`（配色抽样比对）。
+
 # 参考/感谢
 
 * 参考/感谢
@@ -294,8 +306,7 @@
     * 配色、微章、引用分栏、注音、刮刮卡、封面等功能。
   * [Dark+](https://github.com/Zuoqiu-Yingyi/siyuan-theme-dark-plus)
 
-    * 项目结构、自定义菜单、链接图标等功能。
-  * [Zhang Light](https://github.com/UserZYF/zhang-light)
+    * 项目结构、自定义菜单、链接图标等功能。  * [Zhang Light](https://github.com/UserZYF/zhang-light)
 
     * 分割线、4栏菜单、竖排、列表转表格等功能。
   * [notion-theme](https://github.com/royc01/notion-theme "notion-theme")

@@ -84,7 +84,20 @@ async function 向思源请求数据Savor(url, data)  {
 async function 获取文件Savor(path, then = null, obj = null) {
   const url = '/api/file/getFile';
   await 向思源请求数据Savor(url, { path }).then((v) => {
-    if (then) then(v, obj);
+    let data = v;
+    /* /api/file/getFile 正常时返回文件原文；文件不存在等场景返回 HTTP 200 + 错误信封
+       {code:404,msg,...}，必须识别为失败（null），否则错误体会被当作配置内容使用 */
+    if (
+      data !== null &&
+      typeof data === 'object' &&
+      data.code !== undefined &&
+      data.code !== 0 &&
+      data.msg !== undefined
+    ) {
+      console.warn('[Mini-VLOOK] 读取文件失败:', data.msg, path);
+      data = null;
+    }
+    if (then) then(data, obj);
 });
 }
 
