@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * tools/palette-verify.mjs — 契约 C3 抽样验证：同步后配色值与源一致
- * 用法: node tools/palette-verify.mjs
+ * tools/palette-verify.mjs — 配色一致性验证（契约 C3）
+ * 用法:
+ *   node tools/palette-verify.mjs            # 抽样（15 变量/文件）
+ *   node tools/palette-verify.mjs --full     # 全量（SYNC_MAP 全部 ~250 变量/文件）
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -16,29 +18,72 @@ const CUSTOM = {
   'x-aurora': 'D:\\P04Archive\\a_installed\\Typora\\VLOOK-V2026.10\\vlook-x-siyuan-aurora.css',
   'x-frost': 'D:\\P04Archive\\a_installed\\Typora\\VLOOK-V2026.10\\vlook-x-siyuan-frost.css',
 };
-const SAMPLE = ['--d-bc-lg', '--d-fc-lg', '--d-fc-dk', '--pn-c-lg', '--ac-t1-lg', '--ac-t2-lg', '--ac-gd-lg', '--ac-bu-lg', '--ac-rd-lg', '--ac-gn-lg', '--ac-pk-lg', '--ac-ye-lg', '--code-t-lg', '--bq-bg-lg', '--h-bg-start-lg'];
 
-const families = ['fancy', 'geek', 'hope', 'joint', 'solaris', 'thinking', 'x-bug320', 'x-aurora', 'x-frost'];
+const ACCENTS = ['gd', 'pk', 'ye', 'lm', 'aq', 'la', 'bn', 'ro', 'rd', 'og', 'gn', 'cy', 'bu', 'vn', 'gy', 'pu', 'wn', 'ol', 'mn', 'se', 'wt', 'bk', 't1', 't2'];
+const SAMPLE = ['--d-bc-lg', '--d-fc-lg', '--d-fc-dk', '--pn-c-lg', '--ac-t1-lg', '--ac-t2-lg', '--ac-gd-lg', '--ac-bu-lg', '--ac-rd-lg', '--ac-gn-lg', '--ac-pk-lg', '--ac-ye-lg', '--code-t-lg', '--bq-bg-lg', '--h-bg-start-lg'];
+// 全量清单：与 palette-sync SYNC_MAP 一致 + 额外的块级覆盖（-fd/-fd-bd/-tt/-a 变体常在非锚点块）
+function fullList() {
+  const base = [
+    '--d-bc-lg', '--d-bc-dk', '--d-fc-lg', '--d-fc-dk', '--d-fc-a-lg', '--d-fc-a-dk',
+    '--d-cb-lg', '--d-cb-dk', '--d-bi-lg', '--d-bi-dk',
+    '--pn-c-lg', '--pn-c-dk', '--pn-c-a-lg', '--pn-c-a-dk',
+    '--code-bg-lg', '--code-bg-dk', '--code-t-lg', '--code-t-dk',
+    '--bq-bg-lg', '--bq-bg-dk', '--toc-h-num-c-lg', '--toc-h-num-c-dk',
+    '--img-bd-invert-lg', '--img-bd-invert-dk', '--std-code-sd-lg', '--std-code-sd-dk',
+    '--h-bg-start-lg', '--h-bg-start-dk', '--h-bg-end-lg', '--h-bg-end-dk',
+    '--kbd-bg-lg', '--kbd-bg-dk',
+  ];
+  for (const a of ACCENTS) {
+    for (const suf of ['-lg', '-dk', '-a-lg', '-a-dk', '-fd-lg', '-fd-dk', '-fd-bd-lg', '-fd-bd-dk', '-tt-lg', '-tt-dk']) {
+      base.push(`--ac-${a}${suf}`);
+    }
+  }
+  return base;
+}
+
+const FULL = process.argv.includes('--full');
+const LIST = FULL ? fullList() : SAMPLE;
+
+/** 与 palette-sync 的引用翻译对齐：cur 里的旧体系引用名 → 新体系名（仅用于值比对归一化） */
+const TRANSLATE = [
+  ['--d-fc-a-lg', '--df-a-lg'], ['--d-fc-a-dk', '--df-a-dk'],
+  ['--d-fc-lg', '--df-lg'], ['--d-fc-dk', '--df-dk'],
+  ['--d-fc', '--df'],
+  ['--d-bc-lg', '--db-lg'], ['--d-bc-dk', '--db-dk'],
+  ['--d-bc', '--db'],
+];
+function normalize(value) {
+  let v = value.replace(/\s+/g, ' ').trim();
+  for (const [from, to] of TRANSLATE) {
+    v = v.replace(new RegExp('(?<![\\w-])' + from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'g'), to);
+  }
+  return v;
+}
+
+const families = ['fancy', 'geek', 'hope', 'joint', 'solaris', 'thinking', 'note', 'x-bug320', 'x-aurora', 'x-frost'];
 let fail = 0;
 for (const f of families) {
   const cur = readFileSync(join(VLOOK_DIR, `vlook-30-${f}.css`), 'utf8');
   const srcPath = CUSTOM[f] ?? join(REL, `vlook-${f}-light.css`);
-  const src = readFileSync(srcPath, 'utf8');
+  const srcDarkPath = CUSTOM[f] ?? join(REL, `vlook-${f}-dark.css`);  const src = readFileSync(srcPath, 'utf8');
+  const srcDark = readFileSync(srcDarkPath, 'utf8');
   const mismatches = [];
   let checked = 0;
-  for (const name of SAMPLE) {
+  for (const name of LIST) {
     const srcName = name.replace(/^--d-bc/, '--db').replace(/^--d-fc/, '--df');
     const cv = extractVar(cur, name);
-    const sv = extractVar(src, srcName);
+    const sv = extractVar(name.endsWith('-dk') ? srcDark : src, srcName);
     if (cv == null || sv == null) continue;
     checked++;
-    if (cv.replace(/\s+/g, ' ').trim() !== sv.replace(/\s+/g, ' ').trim()) {
-      mismatches.push(`${name}: cur=${cv} src=${sv}`);
+    if (normalize(cv) !== normalize(sv)) {
+      mismatches.push(`${name}: cur=${cv.slice(0, 40)} src=${sv.slice(0, 40)}`);
     }
   }
-  const ok = mismatches.length === 0 && checked >= 10;
+  const minChecked = FULL ? 200 : 10;
+  const ok = mismatches.length === 0 && checked >= minChecked;
   if (!ok) fail++;
-  console.log(`${ok ? 'PASS' : 'FAIL'} ${f} (checked=${checked}${mismatches.length ? ', mismatch=' + mismatches.length : ''})`);
-  for (const m of mismatches) console.log('   ' + m);
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${f}${FULL ? ' [full]' : ''} (checked=${checked}${mismatches.length ? ', mismatch=' + mismatches.length : ''})`);
+  for (const m of mismatches.slice(0, 8)) console.log('   ' + m);
+  if (mismatches.length > 8) console.log(`   ... 共 ${mismatches.length} 条`);
 }
 process.exit(fail ? 1 : 0);

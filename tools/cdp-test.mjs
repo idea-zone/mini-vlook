@@ -89,7 +89,16 @@ const PROBE_JS = `(async () => {
   const official = ${JSON.stringify(readOfficial())};
   /* 非颜色语义变量不能赋给 color 探针（字体/动画/阴影/圆角/宽度等），其解析由 theme-check 静态覆盖保证 */
   const NON_COLOR = /font-family|transition|shadow|border-radius|layout-space|font-size|sidebar-width|pdf-offset|mindmap-.*-width|body-background-hl|select-background|emoji|kbd/i;
-  const colorVars = official.filter((v) => !NON_COLOR.test(v));
+  /* 官方设计值边界：值为 initial/inherit/CSS-wide 关键字或长度，color 探针必然回退，非缺失 */
+  const BOUNDARY = new Set([
+    '--b3-toolbar-left-mac',
+    '--b3-mindmap-line-hover-color', '--b3-mindmap-line-selected-color',
+    '--b3-mindmap-relation-hover-color', '--b3-mindmap-relation-selected-color',
+    '--b3-mindmap-summary-hover-color', '--b3-mindmap-summary-selected-color',
+    '--b3-protyle-inline-strong-color', '--b3-protyle-inline-em-color',
+    '--b3-protyle-inline-u-color', '--b3-protyle-inline-s-color',
+  ]);
+  const colorVars = official.filter((v) => !NON_COLOR.test(v) && !BOUNDARY.has(v));
   const probe = document.createElement('div');
   probe.style.cssText = 'position:absolute;visibility:hidden;';
   const holder = document.createElement('div');

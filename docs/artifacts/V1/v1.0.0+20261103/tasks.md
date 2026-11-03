@@ -16,6 +16,7 @@
 | T008 | CDP 断言脚本 + bug320 基线测试（亮/暗 × 四区域） | T001-T004 | 串行 | DONE（smoke/ui/blocks/settings 命令） |
 | T009 | 全矩阵测试（11 配色 × 亮/暗）+ 截图证据 + 回归（重启恢复） | T006、T007、T008 | 串行 | DONE（22 格探针 0 未解析，regress pass，24+ 张截图） |
 | T010 | theme.json 3.7.3 + README 变更记录 + spec_index 转正式 | T009 | 串行 | DONE（3.7.3 已写入，spec_index 随本行更新） |
+| T011 | 复查轮：工具缺陷修复（R1-R7）+ 全量验证 + 重测 | T010 | 串行 | DONE（见 notes 复查轮记录；全量 verify 10/10、矩阵 22 格 exit 0、regress pass） |
 
 状态注记规则：实现完成后把 TODO 更新为 DONE 并在「验证标准」后补实测命令与结果摘要；BLOCKED 必须注明阻塞条件。
 

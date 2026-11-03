@@ -18,6 +18,9 @@
 # 任务日志
 .task_log/
 
+# 工具备份（tools/palette-sync.mjs 写入的写前备份）
+tools/.backup/
+
 # AI 相关
 .claude/
 .agents/

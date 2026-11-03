@@ -93,16 +93,22 @@ function insertIntoBlock(text, selectorRe, anchorVar, lines) {
   // 前一条声明可能省略行尾分号（CSS 允许块内最后一条省略），
   // 若 target.close 前最后一个非空白字符不是 ; { }，需先补分号再插入，
   // 否则新增行会被并入前一条声明的值，导致两败俱伤。
-  let insertAt = target.close;
-  let semicolon = '';
-  for (let i = target.close - 1; i >= 0; i--) {
-    const c = text[i];
-    if (c === ' ' || c === '\t' || c === '\n' || c === '\r') continue;
-    if (c !== ';' && c !== '{' && c !== '}') semicolon = ';';
-    break;
+  // 前一条声明可能省略行尾分号（CSS 允许块内最后一条省略），
+  // 若 target.close 前最后一个非空白字符不是 ; { }，需把分号追加到该行末尾再插入，
+  // 否则新增行会被并入前一条声明的值，导致两败俱伤。
+  let k = target.close - 1;
+  while (k >= 0 && (text[k] === ' ' || text[k] === '\t' || text[k] === '\n' || text[k] === '\r')) k--;
+  let head = '';
+  if (k >= 0 && text[k] !== ';' && text[k] !== '{' && text[k] !== '}') {
+    head = text.slice(k + 1, target.close); // 保留原有行尾空白/换行
+    // 分号直接追加到最后一个非空白字符之后，避免产生孤立的 ";" 行
+    return {
+      text: text.slice(0, k + 1) + ';' + head + lines.map((l) => '  ' + l).join('\n') + '\n' + text.slice(target.close),
+      where: text.slice(0, target.open).split('\n').length,
+    };
   }
-  const insertion = semicolon + '\n' + lines.map((l) => '  ' + l).join('\n') + '\n';
-  return { text: text.slice(0, insertAt) + insertion + text.slice(insertAt), where: text.slice(0, target.open).split('\n').length };
+  const insertion = '\n' + lines.map((l) => '  ' + l).join('\n') + '\n';
+  return { text: text.slice(0, target.close) + insertion + text.slice(target.close), where: text.slice(0, target.open).split('\n').length };
 }
 
 function backup(path) {
@@ -341,7 +347,7 @@ const SOURCES = {
   },
 };
 
-/** 在所有匹配选择器的块（优先含 anchorVar 的块先处理）内做「同名定义值替换」 */
+/** 在所有匹配选择器的块内做「同名定义值替换」（按文档位置从后往前，偏移不失效；anchorVar 仅作日志用途） */
 function replaceInBlock(text, selectorRe, anchorVar, pairs) {
   const re = new RegExp(selectorRe, 'g');
   const blocks = [];
@@ -358,10 +364,10 @@ function replaceInBlock(text, selectorRe, anchorVar, pairs) {
     blocks.push({ open, close: i, body, anchor: !!(anchorVar && body.includes(anchorVar)) });
   }
   if (!blocks.length) return { text, replaced: 0 };
-  // 含 anchor 的块优先（保持既有行为），其余块也参与替换
-  blocks.sort((a, b) => (b.anchor ? 1 : 0) - (a.anchor ? 1 : 0));
+  // 关键：按文档位置降序（从后往前）处理。
+  // 每次替换会改变文本长度；从后往前时，更靠前的块偏移不受影响。
+  blocks.sort((a, b) => b.open - a.open);
   let replaced = 0;
-  // 从后往前替换，避免偏移失效
   for (const b of blocks) {
     let seg = text.slice(b.open, b.close);
     let segReplaced = 0;

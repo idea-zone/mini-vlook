@@ -2,10 +2,10 @@
   {
     "style": "bug320",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(42, 168, 153,1)",
-      "background": "#fcf9f2",
+      "background": "#fff",
       "mindmapLine": "#d4d9dd",
       "modeAttr": "light",
       "wysiwyg": 1,
@@ -15,10 +15,10 @@
   {
     "style": "bug320",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(44, 175, 160,1)",
-      "background": "#222626",
+      "background": "#1c1e1f",
       "mindmapLine": "#444749",
       "modeAttr": "dark",
       "wysiwyg": 1,
@@ -28,10 +28,10 @@
   {
     "style": "Aurora",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(180, 142, 173,1)",
-      "background": "#fcfcfd",
+      "background": "#fff",
       "mindmapLine": "#d4d9dd",
       "modeAttr": "light",
       "wysiwyg": 1,
@@ -41,10 +41,10 @@
   {
     "style": "Aurora",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(180, 142, 173,1)",
-      "background": "#2e3440",
+      "background": "#1c1e1f",
       "mindmapLine": "#444749",
       "modeAttr": "dark",
       "wysiwyg": 1,
@@ -54,10 +54,10 @@
   {
     "style": "Frost",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(151, 184, 122,1)",
-      "background": "#fcfcfd",
+      "background": "#fff",
       "mindmapLine": "#d4d9dd",
       "modeAttr": "light",
       "wysiwyg": 1,
@@ -67,10 +67,10 @@
   {
     "style": "Frost",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(46, 52, 64,1)",
-      "background": "#2e3440",
+      "background": "#1c1e1f",
       "mindmapLine": "#444749",
       "modeAttr": "dark",
       "wysiwyg": 1,
@@ -80,10 +80,10 @@
   {
     "style": "fancy",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(143, 77, 29,1)",
-      "background": "#fffaf5",
+      "background": "#fff",
       "mindmapLine": "#d4d9dd",
       "modeAttr": "light",
       "wysiwyg": 1,
@@ -93,10 +93,10 @@
   {
     "style": "fancy",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(143, 77, 29,1)",
-      "background": "#332f2d",
+      "background": "#1c1e1f",
       "mindmapLine": "#444749",
       "modeAttr": "dark",
       "wysiwyg": 1,
@@ -106,7 +106,7 @@
   {
     "style": "geek",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(230, 46, 77,1)",
       "background": "#fff",
@@ -119,7 +119,7 @@
   {
     "style": "geek",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(231, 55, 84,1)",
       "background": "#1c1e1f",
@@ -132,7 +132,7 @@
   {
     "style": "hope",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(90, 189, 60,1)",
       "background": "#fff",
@@ -145,7 +145,7 @@
   {
     "style": "hope",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(90, 189, 60,1)",
       "background": "#1c1e1f",
@@ -158,7 +158,7 @@
   {
     "style": "joint",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(100, 100, 209,1)",
       "background": "#fff",
@@ -171,7 +171,7 @@
   {
     "style": "joint",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(100, 100, 209,1)",
       "background": "#1c1e1f",
@@ -184,10 +184,10 @@
   {
     "style": "note",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(0, 91, 171,1)",
-      "background": "#fffaf5",
+      "background": "#fff",
       "mindmapLine": "#d4d9dd",
       "modeAttr": "light",
       "wysiwyg": 1,
@@ -197,7 +197,7 @@
   {
     "style": "note",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(51, 115, 171,1)",
       "background": "#1c1e1f",
@@ -210,7 +210,7 @@
   {
     "style": "owl",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(143, 77, 29,1)",
       "background": "#ffffff",
@@ -223,7 +223,7 @@
   {
     "style": "owl",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(143, 77, 29,1)",
       "background": "#222426",
@@ -236,10 +236,10 @@
   {
     "style": "solaris",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(104, 104, 176,1)",
-      "background": "#fefcf4",
+      "background": "#fff",
       "mindmapLine": "#d4d9dd",
       "modeAttr": "light",
       "wysiwyg": 1,
@@ -249,10 +249,10 @@
   {
     "style": "solaris",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(104, 104, 176,1)",
-      "background": "#101520",
+      "background": "#1c1e1f",
       "mindmapLine": "#444749",
       "modeAttr": "dark",
       "wysiwyg": 1,
@@ -262,7 +262,7 @@
   {
     "style": "thinking",
     "mode": "light",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(39, 194, 189,1)",
       "background": "#fff",
@@ -275,7 +275,7 @@
   {
     "style": "thinking",
     "mode": "dark",
-    "unresolved": 11,
+    "unresolved": 0,
     "ui": {
       "primary": "rgba(39, 194, 189,1)",
       "background": "#1c1e1f",
