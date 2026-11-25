@@ -52,12 +52,12 @@ html[data-theme-mode="dark"] {
 /* ------------------------------------------------------文档树--------------------------------------- */
 /* 文档树引用数字的颜色 */
 .counter {
-    color: var(--m-theme2-on-background);
+    color: var(--m-ui-on-counter);
     background: var(--m-theme2-alt-0-8);
 }
 
 .counter:hover {
-    color: var(--m-theme1-on-background);
+    color: var(--m-ui-on-counter-hover);
     background: var(--m-theme1-alt-0-8);
 }
 
@@ -72,21 +72,6 @@ html[data-theme-mode="dark"] {
 }
 
 /* ————————————————————————————dock栏和顶部图标放大动效—————————————————————— */
-.dock--vertical .dock__item:hover svg,
-.toolbar__item:hover svg {
-    transform: scale(1.1);
-    transition: all 0.1s ease-in-out;
-}
-
-.block__icon:hover svg {
-    transform: scale(0.9) !important;
-}
-
-.dock--vertical .dock__item svg,
-.toolbar__item svg,
-.block__icon svg {
-    transition: all 0.1s ease-in-out;
-}
 
 /* ————————————————————————文档树区分有子文档和无子文档的文档—————————————————————— */
 .b3-list-item.b3-list-item--hide-action .b3-list-item__toggle.fn__hidden::before {
@@ -97,6 +82,27 @@ html[data-theme-mode="dark"] {
     transition: var(--b3-transition);
     margin-bottom: 2px;
     color: #80808042;
+}
+
+/* MV-BUG-0049: hidden leaf toggles must not punch gray dots into the rail. */
+.sy__file .b3-list-item.b3-list-item--hide-action .b3-list-item__toggle.fn__hidden::before {
+    content: none;
+    display: none;
+}
+
+/* MV-BUG-0049: separate disclosure controls from the 12px notebook cap.
+   Keep host depth padding and open-arrow transforms on the original nodes. */
+.sy__file .b3-list-item > .b3-list-item__toggle {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 24px;
+    margin-inline-start: 12px;
+}
+.sy__file .b3-list-item > .b3-list-item__toggle > .b3-list-item__arrow {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
 }
 
 /* ——————————————————————————————取消默认的隐藏效果———————————————————————— */
@@ -164,157 +170,70 @@ div.sy__file .b3-list-item__icon:hover {
     box-shadow: -5px 0px 5px rgba(136, 136, 136, 0.2) inset;
 }
 
-/* 针对不同的位置，设置不同的颜色 */
-.b3-list:nth-of-type(8n+1)>[data-type="navigation-root"]::before {
-    background-color: #e84c22 !important;
+/* MV-BUG-0049: identity-based colors support both nested and virtual trees. */
+.sy__file [data-mv-notebook-color="1"] { --mv-tree-cap: #e84c22; --mv-tree-line: var(--b3-filetree-border-color1); --mv-tree-bg: var(--b3-filetree-background1); }
+.sy__file [data-mv-notebook-color="2"] { --mv-tree-cap: #ed7d31; --mv-tree-line: var(--b3-filetree-border-color2); --mv-tree-bg: var(--b3-filetree-background2); }
+.sy__file [data-mv-notebook-color="3"] { --mv-tree-cap: #ffc000; --mv-tree-line: var(--b3-filetree-border-color3); --mv-tree-bg: var(--b3-filetree-background3); }
+.sy__file [data-mv-notebook-color="4"] { --mv-tree-cap: #70ad47; --mv-tree-line: var(--b3-filetree-border-color4); --mv-tree-bg: var(--b3-filetree-background4); }
+.sy__file [data-mv-notebook-color="5"] { --mv-tree-cap: #1ec3b4; --mv-tree-line: var(--b3-filetree-border-color5); --mv-tree-bg: var(--b3-filetree-background5); }
+.sy__file [data-mv-notebook-color="6"] { --mv-tree-cap: #5b9bd5; --mv-tree-line: var(--b3-filetree-border-color6); --mv-tree-bg: var(--b3-filetree-background6); }
+.sy__file [data-mv-notebook-color="7"] { --mv-tree-cap: #8064a2; --mv-tree-line: var(--b3-filetree-border-color7); --mv-tree-bg: var(--b3-filetree-background7); }
+.sy__file [data-mv-notebook-color="8"] { --mv-tree-cap: #7a878b; --mv-tree-line: var(--b3-filetree-border-color8); --mv-tree-bg: var(--b3-filetree-background8); }
+.sy__file ul.b3-list { border-left: 0 !important; }
+.sy__file .b3-list-item[data-mv-notebook-color] {
+    position: relative;
+    margin-inline: 0;
+}
+.sy__file ul:has(> [data-type="navigation-root"][data-mv-notebook-color]) ul {
+    margin-inline: 0 !important;
+    padding-inline: 0;
+}
+.sy__file [data-type="navigation-root"][data-mv-notebook-color] { margin-inline: 0; }
+.sy__file .b3-list-item[data-mv-notebook-color]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 3px;
+    height: auto;
+    background: var(--mv-tree-line);
+    border-radius: 0 !important;
+    box-shadow: none;
+    pointer-events: none;
+}
+.sy__file [data-type="navigation-root"][data-mv-notebook-color]::before {
+    width: 12px;
+    background: linear-gradient(var(--mv-tree-cap), var(--mv-tree-cap)) 0 1px / 12px calc(100% - 2px) no-repeat,
+        linear-gradient(var(--mv-tree-line), var(--mv-tree-line)) 0 0 / 3px 100% no-repeat;
+}
+.sy__file .b3-list-item[data-mv-notebook-color]:is(:hover, .b3-list-item--focus) {
+    background-color: var(--mv-tree-bg) !important;
+}
+.sy__file .b3-list-item[data-mv-notebook-color].b3-list-item--focus {
+    outline: 1px solid var(--mv-tree-line);
+    outline-offset: -1px;
 }
 
-.b3-list:nth-of-type(8n+2)>[data-type="navigation-root"]::before {
-    background-color: #ed7d31 !important;
+/* MV-BUG-0049: continue the final notebook rail through unused panel space,
+   with a 32px fade. Virtual spacers and long lists consume that space first. */
+.sy__file > .file-tree__items:has(> ul[role="tree"][data-mv-notebook-color]) {
+    display: flex;
+    flex-direction: column;
 }
-
-.b3-list:nth-of-type(8n+3)>[data-type="navigation-root"]::before {
-    background-color: #ffc000 !important;
+.sy__file > .file-tree__items > ul[role="tree"][data-mv-notebook-color] {
+    flex: 1 0 auto;
 }
-
-.b3-list:nth-of-type(8n+4)>[data-type="navigation-root"]::before {
-    background-color: #70ad47 !important;
+.sy__file > .file-tree__items > ul[role="tree"][data-mv-notebook-color]::after {
+    content: "";
+    display: block;
+    flex: 1 0 0;
+    align-self: flex-start;
+    width: 3px;
+    min-height: 0;
+    background: linear-gradient(to bottom, var(--mv-tree-line) max(0px, calc(100% - 32px)), transparent);
+    pointer-events: none;
 }
-
-.b3-list:nth-of-type(8n+5)>[data-type="navigation-root"]::before {
-    background-color: #1ec3b4 !important;
-}
-
-.b3-list:nth-of-type(8n+6)>[data-type="navigation-root"]::before {
-    background-color: #5b9bd5 !important;
-}
-
-.b3-list:nth-of-type(8n+7)>[data-type="navigation-root"]::before {
-    background-color: #8064a2 !important;
-}
-
-.b3-list:nth-of-type(8n)>[data-type="navigation-root"]::before {
-    background-color: #7a878b !important;
-}
-
-
-/* 给不同位置笔记本添加不同颜色(不包含文档和关闭的笔记本） */
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n+1) {
-    border-left: 3px solid var(--b3-filetree-border-color1) !important;
-}
-
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n+2) {
-    border-left: 3px solid var(--b3-filetree-border-color2) !important;
-}
-
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n+3) {
-    border-left: 3px solid var(--b3-filetree-border-color3) !important;
-}
-
-
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n+4) {
-    border-left: 3px solid var(--b3-filetree-border-color4) !important;
-}
-
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n+5) {
-    border-left: 3px solid var(--b3-filetree-border-color5) !important;
-}
-
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n+6) {
-    border-left: 3px solid var(--b3-filetree-border-color6) !important;
-}
-
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n+7) {
-    border-left: 3px solid var(--b3-filetree-border-color7) !important;
-}
-
-div.sy__file ul:not(ul ul):not(ul.b3-list.fn__flex-column):nth-of-type(8n) {
-    border-left: 3px solid var(--b3-filetree-border-color8) !important;
-}
-
-/* 文档树不同位置鼠标悬浮时，条目背景颜色不同 */
-div.sy__file ul:nth-of-type(8n+1) li.b3-list-item.b3-list-item--hide-action:hover
-{
-    background-color: var(--b3-filetree-background1) !important;
-}
-
-div.sy__file ul:nth-of-type(8n+2) li.b3-list-item.b3-list-item--hide-action:hover {
-    background-color: var(--b3-filetree-background2) !important;
-}
-
-div.sy__file ul:nth-of-type(8n+3) li.b3-list-item.b3-list-item--hide-action:hover {
-    background-color: var(--b3-filetree-background3) !important;
-}
-
-div.sy__file ul:nth-of-type(8n+4) li.b3-list-item.b3-list-item--hide-action:hover {
-    background-color: var(--b3-filetree-background4) !important;
-}
-
-div.sy__file ul:nth-of-type(8n+5) li.b3-list-item.b3-list-item--hide-action:hover {
-    background-color: var(--b3-filetree-background5) !important;
-}
-
-div.sy__file ul:nth-of-type(8n+6) li.b3-list-item.b3-list-item--hide-action:hover {
-    background-color: var(--b3-filetree-background6) !important;
-}
-
-div.sy__file ul:nth-of-type(8n+7) li.b3-list-item.b3-list-item--hide-action:hover {
-    background-color: var(--b3-filetree-background7) !important;
-}
-
-div.sy__file ul:nth-of-type(8n) li.b3-list-item.b3-list-item--hide-action:hover {
-    background-color: var(--b3-filetree-background8) !important;
-}
-
-/* 文档树不同位置鼠标选中时，边框背景色不一样 */
-div.sy__file ul:nth-of-type(8n+1) li.b3-list-item--focus
-{
-    border: 1px solid var(--b3-filetree-border-color1) !important;
-    background-color: var(--b3-filetree-background1) !important;
-}
-
-div.sy__file ul:nth-of-type(8n+2) li.b3-list-item--focus {
-    border: 1px solid var(--b3-filetree-border-color2) !important;
-    background-color: var(--b3-filetree-background2) !important;
-
-}
-
-div.sy__file ul:nth-of-type(8n+3) li.b3-list-item--focus {
-    border: 1px solid var(--b3-filetree-border-color3) !important;
-    background-color: var(--b3-filetree-background3) !important;
-
-}
-
-div.sy__file ul:nth-of-type(8n+4) li.b3-list-item--focus {
-    border: 1px solid var(--b3-filetree-border-color4) !important;
-    background-color: var(--b3-filetree-background4) !important;
-
-}
-
-div.sy__file ul:nth-of-type(8n+5) li.b3-list-item--focus {
-    border: 1px solid var(--b3-filetree-border-color5) !important;
-    background-color: var(--b3-filetree-background5) !important;
-
-}
-
-div.sy__file ul:nth-of-type(8n+6) li.b3-list-item--focus {
-    border: 1px solid var(--b3-filetree-border-color6) !important;
-    background-color: var(--b3-filetree-background6) !important;
-
-}
-
-div.sy__file ul:nth-of-type(8n+7) li.b3-list-item--focus {
-    border: 1px solid var(--b3-filetree-border-color7) !important;
-    background-color: var(--b3-filetree-background7) !important;
-
-}
-
-div.sy__file ul:nth-of-type(8n) li.b3-list-item--focus {
-    border: 1px solid var(--b3-filetree-border-color8) !important;
-    background-color: var(--b3-filetree-background8) !important;
-
-}
-
 
 .b3-list--background .b3-list-item {
    border-radius:0px;

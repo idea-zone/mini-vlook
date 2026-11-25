@@ -1,12 +1,4 @@
 /* #region *************************** 输入/交互控件 ************************************* */
-:root{
-
-    --m-menu-item-bg-color-2: var(--v-menu-item-bg-color-2);
-    --m-menu-item-color-2: var(--v-menu-item-color-2);
-    --m-menu-item-bg-color-1: var(--v-menu-item-bg-color-1);
-    --m-menu-item-color-1: var(--v-menu-item-color-1);
-}
-
 html[data-theme-mode="dark"] .layout-tab-container,
 html[data-theme-mode="dark"] .layout-tab-container .block__icons {
     background: var(--m-left-panel-bg-color);
@@ -21,49 +13,18 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
 }
 
 
-/* 菜单项 */
-.b3-menu__item,
-.b3-menu__submenu,
-.b3-menu__submenu .b3-menu__label,
-.b3-menu__item .b3-menu__submenu .b3-menu__label,
-.b3-menu__item:hover .b3-menu__submenu .b3-menu__label,
-.b3-menu__item .b3-menu__label{
-    color: var(--b3-theme-on-background)  !important;
-    background-color: var(--b3-menu-background) !important;
+/* MV-BUG-0022: each native menu row owns its state; children do not paint blocks. */
+.b3-menu__submenu {
+    color: var(--b3-theme-on-background);
+    background-color: var(--b3-menu-background);
 }
-
- .b3-menu__item--current,
- .b3-menu__item--current .b3-menu__label{
-    background-color: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
+.b3-menu__item--selected {
+    font-weight: 600;
 }
-
-
-.b3-menu__item:hover,
-.b3-menu__submenu .b3-menu__item:hover > .b3-menu__label,
-.b3-menu__item:hover > .b3-menu__label{
-    background-color: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
+.b3-menu__item--warning:not(.b3-menu__item--disabled):is(:hover, .b3-menu__item--current) {
+    color: var(--b3-theme-error);
 }
-
-.b3-menu__item:has( [data-type="set-layout"]):hover,
-.b3-menu__item:hover [data-type="set-layout"]
-{
-    background-color:var(--b3-menu-background) !important;
-    color:var(--b3-theme-on-background) !important;
-}
-
-.b3-menu__item--custom:hover,
-.b3-menu__item--custom:hover > .b3-menu__label{
-    color: var(--b3-theme-on-background)  !important;
-    background-color: var(--b3-menu-background) !important;
-}
-
-.b3-menu__item:hover [data-type="set-layout"]:hover{
-    background-color: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
-}
-
+.b3-menu__item--disabled { cursor: not-allowed; }
 
 /* 搜索框 */
 .b3-text-field:not(.b3-text-field--text):focus, .pcr-app .pcr-interaction .pcr-result:not(.b3-text-field--text):focus {
@@ -90,7 +51,6 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
 /* #region *************************** 编辑器区域 ************************************* */
 
  /* .layout__center, 中间整个区域，排除侧边栏、左侧文档树、分隔线外*/
-.layout-tab-bar, /*文档选项卡*/
 .protyle  /* 标题区域(.protyle-top)，编辑区域(.protyle-wysiwyg,)和右侧的滚动条*/
 ,.protyle-breadcrumb  /*面包屑*/
 {
@@ -101,15 +61,10 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
 }
 
 
+
+
 /* 标题Item */
-.layout-tab-bar .item__close svg{
-    background: var(--m-menu-item-bg-color-1) !important;
-    color: var(--m-menu-item-color-1) !important;
-}
-.layout-tab-bar [data-type="tab-header"]:hover svg{
-    background: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
-}
+
 /* 按钮 */
 /* .layout-tab-bar span[data-type="new"],
 .layout-tab-bar span[data-type="more"]{
@@ -124,29 +79,6 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
 }
 
 /* 面包屑: 文档标题 */
-.protyle-breadcrumb  .protyle-breadcrumb__item--active{
-    color: var(--m-menu-item-color-2);
-    background: var(--m-menu-item-bg-color-2) !important;
-}
-
-.protyle-breadcrumb  .protyle-breadcrumb__item--active svg{
-    color: var(--m-menu-item-color-2) !important;
-}
-.protyle-breadcrumb  .protyle-breadcrumb__item--active:hover{
-    color: var(--m-menu-item-bg-color-2) !important;
-    background: var(--m-menu-item-color-2) !important;
-}
-.protyle-breadcrumb  .protyle-breadcrumb__item--active:hover svg {
-    color: var(--m-menu-item-bg-color-2) !important;
-}
-.protyle-breadcrumb  .protyle-breadcrumb__text:hover{
-    color: var(--m-menu-item-bg-color-2);
-    background: var(--m-menu-item-color-2);
-}
-.protyle-breadcrumb  .block__icon:hover{
-    background: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
-}
 
 
 /* 按钮 */
@@ -154,26 +86,7 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
     color: var(--m-menu-item-bg-color-1) !important;
 } */
 
-.protyle-breadcrumb .block__icon:hover svg{
-    color: var(--m-menu-item-color-2) !important;
-    background-color: var(--m-theme2-alt-0-4) !important;
-}
-
  /* 退出聚焦按钮  */
- .protyle-breadcrumb__icon {
-    background-color: var(--m-menu-item-color-2) !important;
-    color: var(--m-theme2-alt-0-8) !important;
-}
-
-.protyle-breadcrumb__icon:hover {
-    color: var(--m-menu-item-color-2) !important;
-    background-color: var(--m-theme2-alt-0-4) !important;
-}
-.protyle-breadcrumb  .protyle-breadcrumb__item .popover__block:hover svg
-{
-    color: var(--m-menu-item-color-2) !important;
-    background-color: var(--m-theme2-alt-0-4) !important;
-}
 
 /* 按钮 */
 .protyle-icon {
@@ -181,16 +94,8 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
     line-height: 14px;
     cursor: pointer;
     padding: 5px;
-    transition: var(--b3-transition);
-    background-color: var(--m-theme2-alt-0-8);
     height: 24px;
-    color: var(--m-menu-item-color-2);
     box-sizing: border-box;
-}
-
-.protyle-icon:hover {
-    background-color: var(--m-theme1-alt-0-8);
-    color:var(--m-menu-item-color-1);
 }
 
 /* 悬浮提示 */
@@ -198,25 +103,11 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
     border: 1px solid var(--m-menu-item-bg-color-2) !important;
 }
 
-.protyle-toolbar .protyle-toolbar__item:hover{
-    background: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
-}
-.protyle-toolbar .protyle-toolbar__item--current{
-    color: var(--m-menu-item-bg-color-1) !important;
-}
-
 .protyle-toolbar  .protyle-toolbar__divider{
     border-left: 1px solid var(--m-menu-item-bg-color-2) !important;
 }
 
-.protyle-background .b3-button{
-    color: var(--m-menu-item-bg-color-1) !important;
-}
 
-.protyle-background .b3-button:hover{
-    color: var(--m-menu-item-bg-color-2) !important;
-}
 
 /* 头图-链接 */
 [data-key="dialog-backgroundrandom"] .b3-dialog__header,
@@ -258,10 +149,7 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
     color: var(--m-menu-item-color-2) !important;
 }
 
-.protyle-background__action:hover [data-type="tag"]{
-    color: var(--m-menu-item-color-1) !important;
-    background: var(--m-menu-item-bg-color-1) !important;
-}
+
 
 /* 头图上的链接 */
 
@@ -276,7 +164,7 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
 
 /* 标题的反链 */
 .protyle-attr--refcount{
-    color: var(--m-menu-item-color-2);
+    color: var(--m-ui-on-tab);
     background: var(--m-theme2-alt-0-6);
 
 
@@ -311,72 +199,36 @@ html[data-theme-mode="dark"] .layout-tab-container .b3-list--background .b3-list
 }
 
 /* 左/右/底部 侧边栏按钮 */
-#dockLeft .dock__item--activefocus,
-#dockRight .dock__item--activefocus,
-#status .dock__item--activefocus {
-    background: var(--m-menu-item-bg-color-1) !important;
-    color: var(--m-menu-item-color-1) !important;
-}
-#dockLeft .dock__item--activefocus:hover,
-#dockRight .dock__item--activefocus:hover,
-#status .dock__item:hover  {
-    background: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
-}
-
-#dockLeft .dock__item.ariaLabel:hover,
-#dockRight .dock__item.ariaLabel:hover,
-#status .toolbar__item:hover {
-    background: var(--m-menu-item-bg-color-2) !important;
-    color:  var(--m-menu-item-color-2) !important;
-}
 
 /* .layout__wnd--active  */
 .layout-tab-bar .item--focus:after {
     background-color: transparent !important;
 }
 
-/* 插件添加按钮 */
-#toolbar [data-menu="true"]{
-    color: var(--m-menu-item-bg-color-1) !important;
-    background:var(--m-menu-item-color-1);
-}
-#dockRight [data-type*="::dock"],
-#dockRight [data-type*="::dock"],
-#status [data-type*="::dock"]
-{
-    background:var(--m-menu-item-color-2);
-}
+/* MV-BUG-0024: plugin names/data-menu do not determine button colors. */
 
 /* #region *************************** 顶部Dock ************************************* */
 
-html[data-frontend="desktop"] #toolbar{
+html:is([data-frontend="desktop"], [data-frontend="browser-desktop"]) #toolbar{
     background: var(--m-menu-item-bg-color-1);
     color: var(--m-menu-item-color-1);
-    margin-bottom: 6px;
 }
 
 /* 按钮 */
-html[data-frontend="desktop"] #toolbar .toolbar__item{
-    color: var(--m-menu-item-color-1);
-}
-html[data-frontend="desktop"] #toolbar .toolbar__item:hover{
-    background: var(--m-menu-item-bg-color-2);
-    color: var(--m-menu-item-color-2);
-}
 
 /* 工作空间： [REN](Savor主题)  */
-html[data-frontend="desktop"] body.body--win32:not(.body--window) #barWorkspace {
+html:is([data-frontend="desktop"], [data-frontend="browser-desktop"]) body:not(.body--window) #barWorkspace {
     font-family: var(--m-v-f-fm-subtitle);
     border-radius: 4px;
     font-weight: bold;
     padding: 5px 5px 5px 8px;
     margin: 0px 5px 0px 5px;
-    background-color:var(--m-menu-item-color-1);
-    color:  var(--m-menu-item-bg-color-1);
+    /* SiYuan samples this parent's color for native Windows caption glyphs. */
     text-transform: uppercase;
+    transition: none;
 }
-html[data-frontend="desktop"] body.body--win32:not(.body--window) #barWorkspace svg.toolbar__svg {
+html:is([data-frontend="desktop"], [data-frontend="browser-desktop"]) body:not(.body--window) #barWorkspace svg.toolbar__svg {
+    transition: transform .1s ease-in-out;
     margin-left: 2px;
     padding: 0px 5px 5px 5px;
 }
@@ -410,7 +262,7 @@ html[data-frontend="desktop"] body.body--win32:not(.body--window) #barWorkspace 
     margin-right: 8px;
     /* 上边 | 右边 | 下边 | 左边 */
     padding: 0px;
-    background: var(--m-pn-c-a) var(--m-d-bc) !important;
+    background: var(--m-left-panel-bg-color);
     /* border-bottom: 2px solid ; */
 }
 
@@ -423,20 +275,8 @@ html[data-frontend="desktop"] body.body--win32:not(.body--window) #barWorkspace 
     padding: 6px;
     margin-left: 10px;
 }
-.block__logo:hover{
-    background: var(--m-menu-item-bg-color-2);
-    color: var(--m-menu-item-color-2);
-}
 
 /* 侧边栏标题区域的大图标 旁边的按钮 */
-.block__icons .block__icon{
-    background: var(--m-theme1-alt-0-8) !important;
-    color: var(--m-pn-c-a);
-}
-.block__icons .block__icon:hover{
-    background: var(--m-theme2-alt-0-8) !important;
-    color: var(--m-pn-c-a) !important;
-}
 
 /* 侧边栏标题区域  下方的每个子项 */
 .layout-tab-container .b3-list-item{
@@ -478,7 +318,7 @@ html[data-frontend="desktop"] body.body--win32:not(.body--window) #barWorkspace 
 /* #region *************************** 右侧边栏 ************************************* */
 
 .block__icons{
-    background: var(--m-pn-c);
+    background: var(--m-left-panel-bg-color);
 }
 /* 关系图、全局关系图、反链区域的面板背景色 */
 #layouts .layout-tab-container .graph__svg {
@@ -527,165 +367,81 @@ html[data-frontend="desktop"] body.body--win32:not(.body--window) #barWorkspace 
 
 html[data-frontend^="desktop"] body.body--win32 .fullscreen>.protyle-breadcrumb,
 html[data-frontend^="desktop"] body.body--win32 .fullscreen>.block__icons {
-    padding-left: 10px; 
-    padding-right: 10px; 
+    padding-left: 10px;
+    /* MV-BUG-0051: right padding belongs to the host caption/WCO reservation. */
 }
 
 /* #endregion *************************** 右侧边栏 */
 
 /* #region *************************** 底侧边栏: 仿 Savor ************************************* */
-.status {
-	height: 25px;
-	background-color: transparent;
-	margin-top: -30px;
-	margin-bottom: 8px;
-	position: absolute;
-	right: 0px;
-	bottom: 0px;
-	border: 0;
+/* C76 / MV-BUG-0026,0034: Savor-inspired persistent capsule.
+   Source: royc01/notion-theme@7ec13b0, style/module/status.css.
+   Geometry and colors are adapted to mini-vlook; native nodes stay intact. */
+#status {
+    position: fixed;
+    inset: auto var(--mv-status-right, 8px) var(--mv-status-bottom, 14px) auto;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    max-width: var(--mv-status-max-width, calc(100vw - 16px));
+    min-width: 0;
+    height: 24px;
+    min-height: 24px;
+    line-height: 24px;
+    padding: 0 5px;
+    margin: 0;
+    gap: 4px;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 12px;
+    color: var(--m-control-dock-idle-fg);
+    background: var(--m-control-dock-idle-bg);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--b3-theme-on-background) 16%, transparent);
+    z-index: 6;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
 }
-/* .body--win32>.fn__flex-1 {
-	overflow: visible;
-} */
-.status__counter:not(:empty) {
-	border-radius: 5px;
-	/* background-color: var(--b3-theme-primary);
-	color: var(--b3-dock-stats-counter-color) !important; */
-    color: var(--m-menu-item-color-1) !important;
-    background: var(--m-menu-item-bg-color-1) !important;
-	padding: 0px 8px;
-	margin: 0px;
-	position: relative;
-	right:25px;
-	height: 26px;
-	line-height: 26px;
+#status::-webkit-scrollbar { display: none; }
+#status > :not(.status__msg, .status__backgroundtask) { flex-shrink: 0; }
+#status > .fn__flex-1 { display: none; }
+#status :is(.status__msg, .status__backgroundtask) {
+    min-width: 0;
+    max-width: 240px;
+    flex: 0 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-
-.status__counter:not(:empty) span {
-	color: var(--m-menu-item-color-1) !important;
+#status .status__msg:empty { display: none; }
+#status .status__counter:not(:empty) { padding: 0 4px; color: inherit; }
+#status > .toolbar__item {
+    box-sizing: border-box;
+    height: 24px;
+    min-height: 24px;
+    min-width: 24px;
+    margin: 0;
+    padding: 2px;
+    border-radius: 12px;
 }
-
-.status__msg:not(:empty) {
-	opacity: 0.5;
-	animation: statusmsg 5s ease-in-out;
-	max-width: 100px;
-	padding: 0px 8px;
-	border-radius: 5px;
-	background: var(--m-menu-item-bg-color-1) !important;
-	color: var(--m-menu-item-color-1) !important;
-	margin: 0px 7px 7px 7px;
-	transition: max-width 300ms, opacity 300ms;
-	transition-delay: 2000ms;
-	position: relative;
-	right:25px !important;
-	height: 26px;
-	line-height: 26px;
+#status > .toolbar__item svg { width: 12px; height: 12px; padding: 0; }
+#status > .toolbar__item:hover { background: var(--m-control-dock-hover-bg); color: var(--m-control-dock-hover-fg); }
+#status > .toolbar__item:focus-visible { outline: 2px solid var(--m-control-dock-focus-ring); outline-offset: -2px; }
+#status > #barDock {
+    order: 2147483647;
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    background: var(--m-control-dock-idle-bg);
 }
-
-.status__msg:not(:empty):before {
-	content: "📢";
-	font-size: 12px;
-}
-
-.status__msg:not(:empty):hover {
-	opacity: 1;
-	max-width: 400px;
-	transition: max-width 500ms ease-out;
-}
-.layout#layouts .fn__flex-column:not(.fn__flex-shrink)>.fn__flex-1>.fn__flex>.layout-tab-container>.fn__flex-column {
-	padding-bottom: 30px;
-}
-.status #statusHelp {
-	position: relative;
-	right: 45px;
-}
-.status #barDock {
-	position: absolute;
-	right: 0px;
-	z-index: 8;
-}
-
-.status>.fn__flex-1 {
-	position: relative !important;
-	width: 0px !important;
-	right: 0px;
-	flex: 0;
-}
-
-.status #barDock .b3-menu {
-	left: unset !important;
-	right: 4px;
-	bottom: 30px !important;
-}
-
-.status #barDock:before {
-	right: unset !important;
-	left: 0px;
-	transform: rotateY(180deg);
-}
-
-.status #barDock:after {
-	left: unset !important;
-	right: 100%;
-}
-
-
-/*底栏适配调整测试 TODO:  */
-.status .toolbar__item {
-	margin: 7px 5px 6px 5px;
-	padding: 1px;
-}
-
-.status .toolbar__item svg {
-	padding: 5px;
-}
-
-/* .body--win32>.fn__flex-1 {
-	overflow: visible;
-} */
-
-.status #statusHelp {
-	color: var(--m-menu-item-color-1) !important;
-    background: var(--m-menu-item-bg-color-1) !important;
-
-	border-top-left-radius: 0px !important;
-	border-bottom-left-radius: 0px !important;
-
-    height: 26px !important;
-    right: 40px;
-}
-
-.status__counter:not(:empty) {
-	border-top-right-radius: 0px !important;
-	border-bottom-right-radius: 0px !important;
-}
-.status #barDock {
-	/* background: var(--m-menu-item-bg-color-1) !important; */
-	/* color: var(--m-menu-item-color-1) !important; */
-	right: 3px;
-
-}
-
-.status{
-    background-color: transparent !important;
-}
-
-/* 把最有一个向上移动 */
-.dock#dockRight .dock__item:last-child {
-	bottom: 0px;
-}
-
-#status [data-location].toolbar__item {
-	margin-right: 40px !important;
-}
-
-/* 右侧 Docker 和底部状态栏保持一定距离 */
-.layout__dockr:not(.layout--float)  .fn__flex .block__icons~.fn__flex-1:not(.backlinkList) {
-    padding-bottom: 26px;
-}
-/* toolbar下方整体 */
-body > div.fn__flex-1.fn__flex{
- padding-bottom: 6px;
+#status > #barDock:hover { background: var(--m-control-dock-hover-bg); }
+/* Only the host's status switch is overridden; absent/hidden Dock stays absent. */
+#status.fn__none:has(> #barDock:not(.fn__none):not([hidden])) { display: flex !important; }
+#status.fn__none > :not(#barDock) { display: none !important; }
+#status .b3-menu { position: fixed; }
+.protyle-content > .protyle-wysiwyg[data-mv-status-clearance] {
+    padding-bottom: max(46px, var(--mv-status-editor-padding, 0px)) !important;
 }
 
 /* #endregion *************************** 底侧边栏   */
@@ -713,7 +469,7 @@ body > div.fn__flex-1.fn__flex{
 .inboxDetails
 {
     color: var(--m-pn-c-a)  !important;
-    background: var(--m-pn-c-a) var(--m-d-bc) !important;
+    background: var(--m-left-panel-bg-color);
 }
 
 /* #endregion *************************** 收集箱 */
@@ -746,195 +502,23 @@ body > div.fn__flex-1.fn__flex{
 }
 
 
-/* 新窗口 */
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) #layouts .fn__flex .layout-tab-bar,
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) #layouts .tab-header .item > .item__text
-/* ,html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) .layout__wnd--active .layout-tab-bar .item--focus>.item__text */
-{
-    background: var(--m-menu-item-bg-color-1) !important;
-    color: var(--m-menu-item-color-1) !important;
-}
-
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) .layout__wnd--active .layout-tab-bar .item--focus>.item__text{
-    color: var(--m-menu-item-color-1) !important;
-}
-
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) [data-type="wnd"] .layout-tab-bar .item>.item__text{
-    color: var(--m-menu-item-color-1) !important;
-}
-
-
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) [data-type="wnd"]  .dock--vertical .dock__item svg,
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) .toolbar__item svg,
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) .block__icon svg{
-    color: var(--m-menu-item-color-1) !important;
-}
-
-.protyle-breadcrumb .block__icon svg{
-    color: var(--b3-theme-on-surface-light) !important;
-}
+/* 新窗口：页签沿用统一底色与前景，尺寸由宿主决定。 */
 
 .toolbar__window{
     background-color: var(--m-menu-item-bg-color-1);
     color:  var(--m-menu-item-color-1);
-    height: 44.5px;
 }
 
-.toolbar__window .toolbar__item{
-     height: 30px;
-     padding: 10px 13.5px 10px 13.5px;
-}
-
-html[data-frontend="desktop-window"]  .toolbar__item:hover,
-html[data-frontend="desktop-window"]  .toolbar__item svg:hover{
-    background-color: var(--m-menu-item-bg-color-2) !important;
-    color:  var(--m-menu-item-bg-color-2) !important;
-}
-
-
- html[data-frontend="desktop-window"]  .layout-tab-bar{
-    height: 42px;
-}
-
- html[data-frontend="desktop-window"] .layout-tab-bar .item
- {
-    margin: 0px 0px;
- }
-
-/* html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar)) [data-type="wnd"] .fn__flex .layout-tab-bar,
-.body--window [data-type="wnd"] .fn__flex .tab-header .item__text
-{
-    background: var(--m-menu-item-bg-color-1) !important;
-    color: var(--m-menu-item-color-1) !important;
-}
-
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar))   [data-type="wnd"] .layout-tab-bar .item>.item__text{
-    color: var(--m-menu-item-color-1) !important;
-}
-
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar))  [data-type="wnd"]  .dock--vertical .dock__item svg, .toolbar__item svg, .block__icon svg{
-    color: var(--m-menu-item-color-1) !important;
-}
-
-html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar))  .protyle-breadcrumb .block__icon svg{
-    color: var(--m-d-fc) !important;
-} */
 
 /* #region *************************** 菜单 ************************************* */
 
-/* #commonMenu .b3-menu__item:hover, */
-#commonMenu .b3-menu__item:hover > .b3-menu__icon,
-#commonMenu .b3-menu__item:hover > .b3-menu__accelerator{
-    background: var(--m-menu-item-bg-color-2) !important;
-    color: var(--m-menu-item-color-2) !important;
-}
+/* MV-BUG-0022: commonMenu uses the same row-owned states as plugin menus. */
 
 .counter:hover{
     background: var(--m-theme1-alt-0-8) !important;
-    color: var(--m-menu-item-color-1) !important;
-}
-
-
-
-.b3-list-item:hover .b3-list-item__action{
-    background: var(--m-theme2-alt-0-4) !important;
-    color: var(--m-menu-item-color-2) !important;
-}
-
-.b3-list-item:hover .b3-list-item__action:hover{
-    background: var(--m-theme1-alt-0-8) !important;
-    color: var(--m-menu-item-color-1) !important;
+    color: var(--m-ui-on-counter-hover) !important;
 }
 /* #endregion *************************** 菜单 */
-
-/* #region *************************** 标题栏标签仿 OneNote软件 *************************** */
-
-/* 整个标题区域下方的线条、子项的布局及内外边框 */
-[data-type="wnd"]>.fn__flex  .layout-tab-bar{
-    align-items: self-end !important;
-    border-bottom: 3px solid var(--m-head-item-bgcolor);
-    margin-bottom: 0px !important;
-    padding-bottom: 0px !important;
-}
-[data-type="wnd"]>.fn__flex  .layout-tab-bar .item--readonly{
-    align-items: self-end !important;
-    padding-left: 3px !important;
-    margin-bottom: 0px !important;
-}
-
-/* 标题块默认高度和颜色 */
-[data-type="wnd"]>.fn__flex .item:not(.item--readonly){
-    background: var(--m-head-item-bgcolor) !important;
-    border-radius: 5px 5px 0px 0px;
-    min-height: 24px !important;
-
-    padding-top: 0px !important;
-    padding-bottom: 0px !important;
-    margin-top: 0px !important;
-    margin-bottom: 0px !important;
-    margin-left: 3px !important;
-}
-/* 选中标题块后：变高 */
-[data-type="wnd"]>.fn__flex  .item--focus:not(.item--readonly)
-{
-    min-height: 32px !important;
-    background: var(--m-head-item-focus-bgcolor) !important;
-}
-
-/* 标题块左侧的空白区域*/
-[data-type="wnd"]>.fn__flex  .item--readonly{
-    min-height: 42px !important;
-}
-
-/* 标题块对应的图标、文本和关闭按钮*/
-[data-type="wnd"]>.fn__flex  .item:not(.item--readonly) .item__icon{
-    padding:  0px 0px 0px 8px;
-    margin:   0px;
-}
-[data-type="wnd"]>.fn__flex  .item:not(.item--readonly) .item__text
-{
-    padding:  0px 8px 0px 8px;
-    margin:   0px;
-    color: var(--m-head-item-color) !important;
-}
-[data-type="wnd"]>.fn__flex  .item:not(.item--readonly) .item__close
-{
-    padding:  0px 8px 0px 0px;
-    margin:   0px;
-}
-[data-type="wnd"]>.fn__flex  .item--focus:not(.item--readonly) .item__text
-{
-    /* color: var(--m-head-item-focus-bgcolor) !important; */
-}
-/* 标题块左侧的空白区域的按钮*/
-[data-type="wnd"]>.fn__flex  .item--readonly .block__icon{
-
-    align-items: center !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-    margin-bottom: 0px !important;
-
-    background-color: var(--m-head-item-bgcolor);
-    border-radius: 5px 5px 0px 0px;
-}
-/* [data-type="wnd"]>.fn__flex  .item--readonly .block__icon svg{
-    color: var(--m-head-item-color) !important;
-} */
-
-/* #endregion *************************** 标题栏标签仿 OneNote软件 */
-
-/*配置项标题区域*/
-.config__tab-wrap .layout-tab-bar .item
-{
-    background: var(--m-theme1-alt-0-4) !important;
-}
-.config__tab-wrap .layout-tab-bar .item--focus
-{
-    background: var(--m-theme1-alt-0-8) !important;
-}
-.config__tab-wrap .layout-tab-bar .item .item__text{
-    color: var(--m-menu-item-color-1) !important;
-}
 
 /* #region *************************** 集市悬浮样式 ****************************/
 
@@ -959,10 +543,6 @@ html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar))  .pro
 .b3-card:hover{
 	box-shadow: var(--b3-theme-primary-light) 0px 0px 0px 1px, var(--b3-theme-primary-light) 0px 2px 4px;
 	background-color:transparent;
-}
-
-.b3-card .block__icon svg{
-    color: var(--m-theme2-alt-0-8) !important;
 }
 
 .b3-card .block__icon .ft__pink{
@@ -1023,10 +603,7 @@ html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar))  .pro
     color: var(--m-ac-ye) !important;
 }
 
-/* #region *************************** 弹出分栏 ****************************/
-
-/* REN： 基于 Savor 主题的弹出分栏，有修改 */
-
+/* Slash grid is scoped by the lifecycle controller; other hints retain host layout. */
 .protyle-hint {
     position: fixed;
     border-radius: var(--b3-border-radius-b);
@@ -1042,141 +619,121 @@ html[data-frontend="desktop-window"] body.body--window:not(:has(#toolbar))  .pro
     min-width: 320px;
     max-width: 50vw;
 }
-
-.hint--menu{
-	animation: menu 0.2s ease-in-out;
-	padding: 0px !important;
-	min-width: 52vw;
-	border-radius: 6px !important;
-    max-height: 600px !important;
+.protyle-hint[data-mv-slash-menu] {
+    position: fixed;
+    box-sizing: border-box;
+    width: var(--mv-slash-width) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: var(--mv-slash-height, 420px) !important;
+    left: var(--mv-slash-left) !important;
+    top: var(--mv-slash-top) !important;
+    padding: 6px !important;
+    overflow: hidden !important;
+    border: 1px solid var(--b3-border-color);
+    border-radius: 6px;
+    background: var(--b3-menu-background);
+    color: var(--m-d-fc);
+    box-shadow: var(--b3-dialog-shadow);
 }
-.hint--menu > div{
-    column-width: 180px !important;
-    column-count: 5 !important;   /*适配*/
-    column-rule: 1px outset var(--b3-border-color);
-    column-fill: auto;
-	max-height: 420px !important;  /* 430px  350px*/
+.protyle-hint[data-mv-slash-menu] > div {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    max-height: calc(var(--mv-slash-height, 420px) - 14px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    column-count: auto !important;
+    column-width: auto !important;
+    column-rule: none !important;
 }
-.hint--menu .b3-list-item{
-	margin:0 !important;
-	width: 95% !important;   /*影响宽度*/
-    /* border: 1px solid var(--b3-border-color) !important; */
+.protyle-hint[data-mv-slash-menu="grid"] > div {
+    display: grid;
+    grid-template-columns: repeat(var(--mv-slash-count, 4), minmax(0, 1fr));
+    grid-auto-flow: row;
+    align-content: start;
+    gap: 2px 8px;
 }
-.hint--menu .b3-list-item__text{
-	margin:0 0 0 2px !important;
-}
-.hint--menu .b3-list-item__graphic,.hint--menu .color__square {
-	margin:0px !important;
-	width:10px !important;
-	height:12px!important;
-	border:1px solid var(--b3-border-color)!important;
-	padding: 2px 4px !important;
-    border-radius: 3px!important;
-	box-shadow:none!important;
-}
-.hint--menu  .b3-list-item {
+.protyle-hint[data-mv-slash-menu] > div > .b3-list-item {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 30px !important;
+    height: 30px;
     line-height: 28px !important;
-    min-height: 28px !important;
-    padding: 0 4px !important;
-    display: flex !important;
-    cursor: pointer !important;
-    align-items: center !important;
-    position: relative !important;
-    text-align: left !important;
-    border: 0;
-    margin: 1px 8px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    overflow: hidden;
+    border: 1px solid transparent !important;
+    border-radius: 4px;
 }
-/* .hint--menu .b3-list-item {
-    line-height: 28px;
-    min-height: 28px;
-    padding: 0 4px;
-    display: flex;
-    cursor: pointer;
-    align-items: center;
-    position: relative;
-    background-color: rgba(0,0,0,0);
-    text-align: left;
-    border: 0;
-    color: var(--b3-theme-on-background);
-    margin: 1px 8px;
-} */
-
-.hint--menu  .b3-list-item--two .b3-list-item__first {
+.protyle-hint[data-mv-slash-menu] .b3-list-item__first {
     display: flex;
     align-items: center;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+.protyle-hint[data-mv-slash-menu] .b3-list-item__text {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.protyle-hint[data-mv-slash-menu] .b3-list-item__meta {
+    min-width: 0;
+    max-width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.protyle-hint[data-mv-slash-menu] .b3-list-item__graphic,
+.protyle-hint[data-mv-slash-menu] .color__square {
+    flex-shrink: 0;
+}
+.protyle-hint[data-mv-slash-menu] > div > :not(.b3-list-item) {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    min-width: 0;
+}
+.protyle-hint[data-mv-slash-menu] > div > .b3-menu__separator {
+    width: 100%;
+    height: 1px;
+    min-height: 1px;
+    margin: 4px 0;
+    padding: 0;
+    background: var(--b3-border-color);
+    border: 0;
+}
+.protyle-hint[data-mv-slash-menu] .b3-list-item:hover,
+.protyle-hint[data-mv-slash-menu] .b3-list-item--focus {
+    color: var(--m-control-popup-selected-fg, var(--b3-theme-on-background)) !important;
+    background: var(--m-control-popup-selected-bg, var(--b3-list-hover)) !important;
+    border-color: var(--b3-border-color) !important;
 }
 
-[data-id="template"].b3-list-item--focus{
-    background-color: var(--b3-menu-background) !important;
-    color: var(--b3-theme-on-background)  !important;
-    border: 0  !important;
-}
-/* 分栏时的 */
-
-.hint--menu .b3-list-item:hover {
-    line-height: 28px !important;
-    min-height: 28px  !important;
-    padding: 0 4px !important;
-    display: flex !important;
-    cursor: pointer !important;
-    align-items: center !important;
-    position: relative !important;
-    /* background-color: rgba(0,0,0,0); */
-    text-align: left !important;
-    border: 0 !important;
-    /* color: var(--b3-theme-on-background); */
-    margin: 1px 8px !important;
-
-
-    color: var(--m-menu-item-color-2)!important;
-    background: var(--m-menu-item-bg-color-2)!important;
-    border: 1px solid var(--m-menu-item-bg-color-1) !important;
-}
-
-@media screen and (max-width: 1280px) {
-	.hint--menu>div{
-	columns:unset!important;
-}
-	.hint--menu{
-	columns:unset!important;
-	min-width: unset !important;
-}
-}
-
-@media screen and (max-width: 780px) {
-	.hint--menu>div{
-	columns:unset !important;
-}
-	.hint--menu{
-	columns:unset!important;
-	min-width: unset !important;
-}
-}
-
-
-[data-id="template"].b3-list-item--focus {
-    background: var(--m-pn-c) !important;
-    border: 1px solid var(--m-menu-item-bg-color-1) !important;
-    /* color: var(--m-menu-item-color-2)!important;
-    background: var(--m-menu-item-bg-color-2)!important; */
-}
-/* #endregion *************************** 弹出分栏 */
 
 
 
 /* #region *************************** 闪卡 ***************************  */
 
-.card__main .block__icons{
-    background: var(--m-theme1-alt-0-8) !important;
+.card__main > .block__icons{
+    background: var(--m-control-toolbar-idle-bg) !important;
     margin: 0px;
     border-radius: 10px 10px 0px 0px;
     padding-right: 24px;
     padding-left: 16px;
 }
 
-html[data-frontend="desktop-window"] body.body--window .card__main .block__icons{
+html[data-frontend="desktop-window"] body.body--window .card__main:not(.fullscreen) > .block__icons{
     background-color: var(--b3-theme-background) !important;
 }
+
+/* Fullscreen review joins the native caption strip; keep C62's host reserve. */
+.card__main.fullscreen > .block__icons { border-radius: 0; }
 
 .card__main .block__icons .block__logo
 {
@@ -1224,17 +781,7 @@ html[data-frontend="desktop-window"] body.body--window .card__main .block__icons
     color: var(--m-menu-item-color-2);
 }
 
-
-[data-key="dialog-viewcards"] .b3-dialog__body .block__icons.block__icon{
-    background: var(--m-theme1-alt-0-8);
-    color: var(--m-menu-item-color-2) !important;
-}
-
 /* 闪卡管理-按钮 */
-
-[data-key="dialog-viewcards"] .b3-dialog__body .block__icons .block__icon{
-    color: var(--m-ac-rd) !important;
-}
 
 /* 闪卡管理-页数 */
 
@@ -1306,83 +853,8 @@ html[data-frontend="desktop-window"] body.body--window .card__main .block__icons
 /* #endregion *************************** 最近的文档   */
 
 
-/* #region *************************** 历史数据 ***************************  */
-/* dialog-historycompare */
+/* MV-BUG-0041: history styling is scoped in v-management-surfaces.css. */
 
-
-[data-key="dialog-history"] .layout-tab-bar .item
-{
-    background: var(--m-theme1-alt-0-4) !important;
-}
-[data-key="dialog-historycompare"] .b3-dialog__header,
-[data-key="dialog-historycompare"] .block__icons{
-    background: var(--m-menu-item-bg-color-2) !important;
-
-}
-
-[data-key="dialog-historycompare"] .layout-tab-bar .item--focus,
-[data-key="dialog-history"] .layout-tab-bar .item--focus
-{
-    background: var(--m-theme1-alt-0-8) !important;
-}
-[data-key="dialog-historycompare"] .layout-tab-bar .item .item__text,
-    [data-key="dialog-history"] .layout-tab-bar .item .item__text{
-    color: var(--m-menu-item-color-1) !important;
-}
-
-[data-key="dialog-history"] .block__icons{
-    margin: 0px;
-    border-radius: 10px 10px 0px 0px;
-    padding-right: 24px;
-    padding-left: 16px;
-}
-
-
-[data-key="dialog-historycompare"] .block__icons .block__logo,
-[data-key="dialog-history"] .block__icons .block__logo
-{
-    background-color: var(--m-menu-item-color-1);
-    border-radius: var(--m-v-r-s);
-    color: var(--m-menu-item-bg-color-1);
-    padding: 2px 5px;
-    margin-left: 8px;
-}
-
-/* 最近的文档  下方的每个子项 */
-[data-key="dialog-historycompare"]  .b3-list-item,
-    [data-key="dialog-history"]  .b3-list-item{
-    line-height: 28px;
-    min-height: 28px;
-    padding: 0 4px;
-    display: flex;
-    cursor: pointer;
-    align-items: center;
-    position: relative;
-    background-color: rgba(0,0,0,0);
-    text-align: left;
-    border: 0;
-    color: var(--b3-theme-on-background);
-    margin: 1px 8px;
-}
-[data-key="dialog-historycompare"]  .b3-list-item:hover,
-    [data-key="dialog-history"]  .b3-list-item:hover{
-    /* background: red !important; */
-    background: var(--m-pn-c-a);
-}
-/* 最近的文档  下方的每个子项（选中的） */
-[data-key="dialog-historycompare"]  .layout__tab--active .b3-list--background .b3-list-item--focus,
-[data-key="dialog-historycompare"]  .b3-list-item--focus,
-[data-key="dialog-historycompare"]  .b3-list--background .b3-list-item:hover:not(.b3-list-item--focus):not(.dragover):not(.dragover__top):not(.dragover__bottom),
-[data-key="dialog-historycompare"]  .b3-list--background .b3-list-item--focus:not(.dragover)
-[data-key="dialog-history"]  .layout__tab--active .b3-list--background .b3-list-item--focus,
-[data-key="dialog-history"]  .b3-list-item--focus,
-[data-key="dialog-history"]  .b3-list--background .b3-list-item:hover:not(.b3-list-item--focus):not(.dragover):not(.dragover__top):not(.dragover__bottom),
-[data-key="dialog-history"]  .b3-list--background .b3-list-item--focus:not(.dragover)
-{
-    background: var(--m-pn-c);
-    border: 1px solid var(--m-menu-item-bg-color-1);
-}
-/* #endregion *************************** 历史数据   */
 
 /* #region *************************** CTRL+F界面 ***************************   */
 
@@ -1502,14 +974,6 @@ html[data-frontend="desktop-window"] body.body--window .card__main .block__icons
 }
 
 /* 侧边栏标题区域的大图标 旁边的按钮 */
-.protyle-uti .block__icons .block__icon{
-    background: var(--m-theme2-alt-0-8) !important;
-    color: var(--m-pn-c-a);
-}
-.protyle-uti .block__icons .block__icon:hover{
-    background: var(--m-theme2-alt-0-8) !important;
-    color: var(--m-pn-c-a) !important;
-}
 
 
 .protyle-wysiwyg--select::after, .protyle-wysiwyg--hl::after {
@@ -1529,11 +993,3 @@ html[data-frontend="desktop-window"] body.body--window .card__main .block__icons
 
 /* #region *************************** AI界面 ****************************/
 /* #endregion *************************** AI界面 ****************************   */
-
-
-/* 解决更多按钮右下角始终是圆角的问题 */
-.layout-tab-bar.layout-tab-bar--readonly > .item.item--readonly,
-.layout-tab-bar.layout-tab-bar--readonly > .item.item--readonly > .block__icon[data-type="more"],
-.layout-tab-bar.layout-tab-bar--readonly > .item.item--readonly > .block__icon[data-type="more"] > svg {
-    border-radius: 5px 5px 0 0 !important;
-}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html data-theme-mode="light" data-frontend="browser-desktop" lang="zh-CN">
+<meta charset="utf-8"><title>mini-vlook 插件兼容夹具</title>
+<!-- Focused 3.8.9 host geometry/overflow fixture, not an actual SiYuan screenshot. -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:14px sans-serif}
+.fn__flex{display:flex}.fn__flex-1{flex:1;min-width:0;min-height:0}.fn__none,[hidden]{display:none!important}
+.toolbar{display:flex;align-items:center;flex-shrink:0;height:42px;overflow:hidden}
+.toolbar__item{display:flex;align-items:center;justify-content:center;flex-shrink:0;border:0;border-radius:6px;padding:6px;margin:0 3px;height:28px;min-width:28px;background:transparent;cursor:pointer}
+svg{width:16px;height:16px;flex-shrink:0;fill:currentColor}.toolbar>[data-entry-hidden=true],.toolbar>[data-topbar-empty=true],.status>[data-entry-hidden=true]{display:none!important}
+.av__header .item{color:var(--b3-theme-on-background)}.av__header .item--focus{background:var(--b3-theme-primary-lightest)}
+#drag{flex:1;min-width:0;height:100%}#windowControls{display:flex;flex-shrink:0;width:132px}#windowControls>*{flex:1}
+.layout{display:flex;flex:1;min-height:0}#layouts{min-height:100%}.dock{display:flex;flex-direction:column;flex-shrink:0;width:42px;overflow-y:auto;min-height:0}
+.dock__items{display:flex;flex-direction:column}.dock__split{flex:1}.dock__item{flex-shrink:0;display:flex;justify-content:center;align-items:center;height:32px;margin:3px;border-radius:6px}
+.layout__dockl,.layout__dockr{width:180px;border-radius:12px;overflow:hidden}.layout__center{flex:1;min-width:148px;border-radius:12px;overflow:hidden}.layout__resize{width:6px;flex-shrink:0;cursor:col-resize}
+.block__icons{height:42px;display:flex;align-items:center}.layout-tab-bar{height:42px;display:flex;padding:0;margin:0;list-style:none}.item{padding:10px}.layout-tab-container{height:calc(100% - 42px);padding:16px}
+.status{display:flex;align-items:center;height:32px;line-height:32px;padding:0 7px}.status__msg{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.status__counter{display:flex;flex-shrink:0}
+.b3-menu{position:fixed;z-index:503;min-width:230px;padding:5px;background:var(--b3-menu-background);border-radius:8px;box-shadow:var(--b3-dialog-shadow)}.b3-menu__item{display:flex;align-items:center;min-height:32px;padding:5px 8px;border:0;border-radius:4px;gap:8px}.b3-menu__label{flex:1}.b3-menu__item--disabled{opacity:.38}.b3-menu__action{opacity:0}.b3-menu__item:hover>.b3-menu__action{opacity:1}
+.fixture-actions{position:fixed;left:52px;bottom:50px;display:flex;gap:8px;z-index:1}.fixture-custom{display:flex;align-items:center;gap:6px;width:460px}.fixture-custom input{min-width:80px;flex:1}.fixture-custom select{width:100px}
+</style>
+<link rel="stylesheet" href="../../theme.css">
+<svg style="position:absolute;width:0;height:0"><symbol id="iconFixture" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM8 8v8h8V8z"/></symbol></svg>
+<div id="toolbar" class="toolbar"><div id="barWorkspace" class="toolbar__item"><span class="toolbar__text">测试空间</span></div><div id="drag"></div><button id="barPlugins" class="toolbar__item" data-topbar-entry="barPlugins" aria-label="插件"><svg><use href="#iconFixture"/></svg></button><div id="barMore" class="toolbar__item" aria-label="更多"><svg><use href="#iconFixture"/></svg></div><div id="windowControls"><button class="toolbar__item">−</button><button class="toolbar__item">□</button><button class="toolbar__item">×</button></div></div>
+<div id="layouts" class="layout"><div id="dockLeft" class="dock"><div class="dock__items"></div><div class="dock__split"></div><div class="dock__items"></div></div><div class="layout__dockl"><div class="block__icons">文档树</div><div class="layout-tab-container">文档区域</div></div><div class="layout__resize"></div><div class="layout__center"><div data-type="wnd"><div class="fn__flex"><div class="layout-tab-bar"><div class="item item--focus"><span class="item__text">当前文档</span></div></div></div><div class="layout-tab-container"><div class="protyle-wysiwyg">编辑区域</div><button id="outside">菜单外部</button><div class="av__header"><div class="layout-tab-bar"><div class="item item--focus"><span class="item__text">数据库视图</span></div></div></div></div></div></div><div class="layout__resize"></div><div class="layout__dockr"><div class="block__icons">右侧面板</div><div class="layout-tab-container">内容区域</div></div><div id="dockRight" class="dock"><div class="dock__items"></div><div class="dock__split"></div><div class="dock__items"></div></div></div>
+<div id="status" class="status"><button id="barDock" class="toolbar__item">Dock</button><div class="status__msg">完整消息与提示</div><div class="fn__flex-1"></div><span class="status__counter">统计 1234</span><button id="statusHelp" class="toolbar__item">帮助</button></div>
+<div id="commonMenu"><div id="nativeMenu" class="b3-menu fn__none" data-name="tabList" style="top:80px;left:240px"><button class="b3-menu__item b3-menu__item--selected b3-menu__item--custom"><svg class="b3-menu__icon"><use href="#iconFixture"/></svg><span class="b3-menu__label">当前文档</span><span class="b3-menu__action">×</span></button><button class="b3-menu__item"><span class="b3-menu__label">其他文档</span></button><button class="b3-menu__item b3-menu__item--disabled" disabled><span class="b3-menu__label">禁用菜单</span></button><button class="b3-menu__item b3-menu__item--warning"><span class="b3-menu__label">删除操作</span></button></div>
+</div>
+<div id="childMenu" class="b3-menu fn__none" data-name="fixture-plugin" style="right:30px;top:70px"><button class="b3-menu__item" id="childAction">插件子菜单</button></div>
+<script type="module">
+import {createToolbarOverflow} from '../../script/toolbar-overflow.js';
+window.theme={config:{},eventTarget:new EventTarget(),languageMode:'zh_CN'};
+const {createPalette}=await import('../../script/theme-palette.js');
+const {themeColorOptions}=await import('../../script/theme-load-switchbutton.js');
+const toolbar=document.getElementById('toolbar');window.fixtureToolbar=toolbar;window.counts={};window.originals=new Map();window.hostReflows=0;
+// Mirrors the installed host's hide/reset order, excluding caption balancing only.
+window.hostLayout=()=>{
+ // The real host reorders registered entries before its overflow scan. Theme
+ // nodes are unregistered and used to be stranded before drag by this step.
+ const nativeOrder=[...toolbar.children].filter(n=>n.id==='drag'||n.hasAttribute('data-topbar-entry'));
+ nativeOrder.forEach(n=>document.getElementById('barMore').before(n));
+ hostReflows++;const more=document.getElementById('barMore'),drag=document.getElementById('drag');more.classList.remove('fn__none');more.removeAttribute('data-hideids');
+ toolbar.querySelectorAll('[data-hide="true"]').forEach(n=>{n.classList.remove('fn__none');n.removeAttribute('data-hide')});
+ const ids=[];let n=drag.nextElementSibling;
+ while(toolbar.scrollWidth>toolbar.clientWidth+2&&n&&n.id!=='barMore'&&n.id!=='windowControls'){
+  if(!n.classList.contains('fn__none')&&n.dataset.entryHidden!=='true'&&n.dataset.topbarEmpty!=='true'){ids.push(n.id);n.classList.add('fn__none');n.dataset.hide='true'}n=n.nextElementSibling;
+ }
+ n=drag.previousElementSibling;
+ while(toolbar.scrollWidth>toolbar.clientWidth+2&&n&&n.id!=='barWorkspace'){
+  if(!n.classList.contains('fn__none')&&n.dataset.entryHidden!=='true'&&n.dataset.topbarEmpty!=='true'){ids.push(n.id);n.classList.add('fn__none');n.dataset.hide='true'}n=n.previousElementSibling;
+ }
+ more.classList.toggle('fn__none',ids.length===0);more.dataset.hideids=ids.join(',');
+};
+window.addEventListener('siyuan-topbar-change',hostLayout);window.addEventListener('resize',hostLayout);
+window.addFixtureButton=(side,index,{custom=false,child=false}={})=>{
+ const n=document.createElement(custom?'div':'button');n.id=`plugin_fixture_${side}_${index}`;n.dataset.location=side;n.dataset.topbarEntry=n.id;n.setAttribute('aria-label',`${side==='left'?'左':'右'}侧插件 ${index}`);
+ if(custom){n.dataset.topbarCustom='true';n.className='fixture-custom';n.innerHTML='<input aria-label="插件输入" value="保留状态"><select aria-label="插件下拉"><option value="one">选项一</option><option value="two">选项二</option></select>'}
+ else {n.className='toolbar__item';n.dataset.menu='true';n.innerHTML='<svg><use href="#iconFixture"/></svg>';n.onclick=()=>{counts[n.id]=(counts[n.id]||0)+1;if(child)document.getElementById('childMenu').classList.remove('fn__none')}}
+ (side==='left'?document.getElementById('drag'):document.getElementById('barPlugins')).before(n);originals.set(n.id,n);return n;
+};
+window.configure=(count,custom=false)=>{
+ toolbar.querySelectorAll('[id^="plugin_fixture_"]').forEach(n=>n.remove());originals.clear();
+ for(let i=0;i<count;i++){addFixtureButton('left',i);addFixtureButton('right',i)}
+ if(custom)addFixtureButton('right','custom',{custom:true});hostLayout();
+};
+window.configureBottom=(count,hidden=false)=>{
+ document.querySelectorAll('.fixture-status,.fixture-dock').forEach(n=>n.remove());
+ for(let i=0;i<count;i++)for(const side of ['left','right']){
+  const status=document.createElement('button');status.className='toolbar__item fixture-status';status.dataset.location=side;status.textContent=`${side} ${i}`;
+  const bar=document.getElementById('status');side==='left'?bar.prepend(status):bar.append(status);
+  const dock=document.createElement('button');dock.className='dock__item fixture-dock';dock.dataset.type=`fixture::dock${i}`;dock.textContent=String(i);document.querySelector(`#dock${side==='left'?'Left':'Right'} .dock__items`).append(dock);
+ }
+ document.getElementById('status').classList.toggle('fn__none',hidden);
+};
+document.getElementById('childAction').onclick=()=>document.getElementById('childMenu').classList.add('fn__none');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('childMenu').classList.add('fn__none')});
+configure(Number(new URLSearchParams(location.search).get('count')||0),new URLSearchParams(location.search).has('custom'));configureBottom(3);
+window.overflow=createToolbarOverflow(toolbar);
+window.palette=createPalette(themeColorOptions);await palette.restore();
+const {createShellLayout}=await import('../../script/shell-layout.js');
+window.shell=createShellLayout(document.getElementById('layouts'),document.getElementById('toolbar'));
+window.ready=true;
+</script>
+</html>

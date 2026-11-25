@@ -1,0 +1,93 @@
+/* MV-BUG-0023: flush panel joins; host splitter hit areas stay unchanged. */
+:root {
+    --mini-vlook-separator-start: 0px;
+    --mini-vlook-corner-bl: 0px;
+    --mini-vlook-corner-br: 0px;
+}
+/* C77 / MV-BUG-0026: Savor leaves 8px outside its content cards.
+   Apply once to the desktop layout so splits, sidebars and bottom docks end
+   together; editor padding remains independent of this outer breathing room. */
+html:not([data-frontend="mobile"], [data-frontend="browser-mobile"]) body:not(.body--mobile) #layouts {
+    min-height: 0;
+    margin-bottom: 8px;
+}
+/* MV-BUG-0034: the status surface is independent of the accent title bar. */
+#layouts :is(.layout__dockl, .layout__dockr, .layout__dockb, .layout__center):not(.layout--float),
+#layouts [data-type="wnd"] > .layout-tab-container {
+    border-radius: 0 0 var(--mini-vlook-corner-br) var(--mini-vlook-corner-bl);
+}
+#layouts .layout--float { border-radius: var(--m-ui-panel-radius); }
+#layouts .layout__resize { position: relative; }
+#layouts .layout__resize::after {
+    content: '';
+    position: absolute;
+    inset: var(--mini-vlook-separator-start) auto 0 calc(50% - .5px);
+    width: 1px;
+    /* MV-BUG-0033: host height:100% plus top offset overflowed the resize
+       area, letting wheel/focus scroll the entire layout into the toolbar. */
+    height: auto;
+    background: var(--b3-border-color);
+    pointer-events: none;
+}
+#layouts .layout__resize[data-mini-vlook-separator="horizontal"]::after {
+    inset: calc(50% - .5px) 0 auto;
+    width: auto;
+    height: 1px;
+}
+
+/* Reserve host drag/tab space so the native overflow calculation can shrink sides. */
+#toolbar #drag { min-width: 48px; }
+body.body--toolbar-hide #toolbar #drag { min-width: 148px; }
+
+/* C44: keep the host's own reserve and add the real right-side control boundary. */
+body.body--toolbar-hide [data-mini-vlook-tab-reserve] {
+    margin-right: max(var(--mini-vlook-host-tab-reserve, 0px), var(--mini-vlook-tab-reserve, 0px)) !important;
+}
+[data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) { min-width: 0; }
+
+/* MV-BUG-0025: original nodes remain descendants of their original toolbar. */
+#toolbar > #minivlookToolbarOverflow {
+    position: fixed;
+    z-index: 502;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-sizing: border-box;
+    width: min(340px, calc(100vw - 16px));
+    max-height: calc(100vh - 16px);
+    padding: 6px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--b3-border-color);
+    border-radius: var(--b3-border-radius-b);
+    box-shadow: var(--b3-dialog-shadow);
+    color: var(--b3-theme-on-background);
+    background: var(--b3-menu-background);
+    -webkit-app-region: no-drag;
+}
+#toolbar > #minivlookToolbarOverflow[hidden] { display: none; }
+#minivlookToolbarOverflow > .minivlook-overflow__entry {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+#minivlookToolbarOverflow > .minivlook-overflow__entry.fn__none { display: flex !important; }
+#minivlookToolbarOverflow > .toolbar__item:not([data-topbar-custom="true"]) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: auto;
+    min-height: 32px;
+    margin: 0;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: var(--b3-border-radius);
+    font: inherit;
+    cursor: pointer;
+}
+#minivlookToolbarOverflow > .minivlook-overflow__entry:focus-visible {
+    outline: 2px solid var(--b3-theme-primary);
+    outline-offset: -2px;
+}
+.minivlook-overflow__label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
