@@ -1,0 +1,78 @@
+{
+  "geometry": {
+    "density": "standard",
+    "documentTitle": "projects1",
+    "dpr": 1,
+    "height": 908,
+    "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+    "mergedToolbar": true,
+    "mode": "light",
+    "palette": "Aurora",
+    "statusVisible": true,
+    "t1": "#d08770",
+    "t2": "#b48ead",
+    "toolbarHeight": 42,
+    "viewportScale": 1,
+    "width": 1304,
+    "zoom": "1"
+  },
+  "dom": {
+    "dockRight": [
+      {
+        "active": false,
+        "parent": "top",
+        "type": "agentChat"
+      },
+      {
+        "active": false,
+        "parent": "top",
+        "type": "graph"
+      },
+      {
+        "active": false,
+        "parent": "top",
+        "type": "globalGraph"
+      },
+      {
+        "active": false,
+        "parent": "bottom",
+        "type": "mini-databases-copyworkspace"
+      },
+      {
+        "active": false,
+        "parent": "bottom",
+        "type": "backlink"
+      }
+    ],
+    "panels": [
+      {
+        "class": "fn__flex-column layout__dockl",
+        "visible": true
+      },
+      {
+        "class": "fn__flex-column layout__dockr",
+        "visible": false
+      },
+      {
+        "class": "fn__flex layout__dockb",
+        "visible": false
+      }
+    ],
+    "root": [
+      {
+        "avIds": [
+          "20261029154122-be164d4"
+        ],
+        "id": "20261029234122-sinpyo0",
+        "title": "projects1"
+      }
+    ],
+    "tabs": [
+      "notes1",
+      "projects1"
+    ]
+  },
+  "file": "restored-default-final-1793786761748-14.png",
+  "viewportOverride": "reset",
+  "browserVisible": false
+}

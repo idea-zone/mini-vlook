@@ -1,0 +1,123 @@
+{
+  "appearance": {
+    "lockScreenWallpaper": false,
+    "compactMode": false,
+    "menuMouseScroll": true,
+    "pdfTheme": {
+      "light": "light",
+      "dark": "dark",
+      "annoColor": "var(--b3-pdf-background1)"
+    },
+    "outlineKeepCurrentExpand": false,
+    "mobileBars": {
+      "autoHide": true,
+      "sidebarSwipe": true,
+      "sidebarButtons": true
+    },
+    "bodyGradient": null,
+    "globalFontFamilies": [],
+    "mode": 0,
+    "modeOS": true,
+    "darkThemes": [
+      {
+        "name": "midnight",
+        "label": "midnight（默认主题）",
+        "frontends": [
+          "all"
+        ]
+      },
+      {
+        "name": "mini-vlook",
+        "label": "mini-vlook（简洁版vlook） (mini-vlook)"
+      }
+    ],
+    "lightThemes": [
+      {
+        "name": "daylight",
+        "label": "daylight（默认主题）",
+        "frontends": [
+          "all"
+        ]
+      },
+      {
+        "name": "mini-vlook",
+        "label": "mini-vlook（简洁版vlook） (mini-vlook)"
+      }
+    ],
+    "themeDark": "mini-vlook",
+    "themeLight": "mini-vlook",
+    "themeVer": "3.7.5",
+    "icons": [
+      {
+        "name": "litheness",
+        "label": "litheness（默认图标）"
+      }
+    ],
+    "icon": "litheness",
+    "iconVer": "1.0.0",
+    "codeBlockThemeLight": "github",
+    "codeBlockThemeDark": "base16/dracula",
+    "lang": "zh-CN",
+    "themeJS": true,
+    "closeButtonBehavior": 0,
+    "hideToolbar": true,
+    "hideStatusBar": false,
+    "statusBar": {
+      "version": 1,
+      "msgTaskDatabaseIndexCommitDisabled": false,
+      "msgTaskHistoryDatabaseIndexCommitDisabled": false,
+      "msgTaskAssetDatabaseIndexCommitDisabled": false,
+      "msgTaskHistoryGenerateFileDisabled": false,
+      "msgDataSyncDisabled": false
+    },
+    "notifications": {
+      "docTreeMaxList": true,
+      "tagMaxList": true,
+      "workspaceNotSSD": true,
+      "browserCompatibility": true,
+      "selectAllTip": true,
+      "selectAllIncompleteTip": true,
+      "formatPainterTip": true
+    },
+    "entryVisibility": {
+      "version": 7,
+      "active": "60a87ef5-2a85-4b50-a616-fb27e3adaed8",
+      "profiles": [
+        {
+          "id": "60a87ef5-2a85-4b50-a616-fb27e3adaed8",
+          "name": "自定义方案",
+          "defaults": "simple",
+          "entries": {},
+          "orders": {
+            "dock.order.BottomLeft": [],
+            "dock.order.BottomRight": [],
+            "dock.order.LeftBottom": [
+              "bookmark",
+              "tag",
+              "plugin:siyuan-av-migrator:tasks"
+            ],
+            "dock.order.LeftTop": [
+              "file",
+              "outline",
+              "inbox"
+            ],
+            "dock.order.RightBottom": [
+              "plugin:mini-databases-copy:workspace",
+              "backlink"
+            ],
+            "dock.order.RightTop": [
+              "agentChat",
+              "graph",
+              "globalGraph"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "fontSize": 16,
+    "fontFamily": "",
+    "fullWidth": true
+  }
+}

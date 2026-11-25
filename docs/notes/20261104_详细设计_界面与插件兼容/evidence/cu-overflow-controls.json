@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:49189/appearance/themes/mini-vlook/tools/fixtures/shell.html?count=50&custom",
+  "closed": {
+    "hidden": true,
+    "input": "更多弹层保留输入",
+    "parent": "toolbar",
+    "select": "two"
+  },
+  "reopened": {
+    "hidden": false,
+    "input": "更多弹层保留输入",
+    "parent": "minivlookToolbarOverflow",
+    "select": "two"
+  },
+  "scope": "Computer Use on fixture, not an installed real plugin",
+  "captureNote": "fullPage/clip screenshot triggers resize and closes popup; ordinary screenshot retains popup"
+}

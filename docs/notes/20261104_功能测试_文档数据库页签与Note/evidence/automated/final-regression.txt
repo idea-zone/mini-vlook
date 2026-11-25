@@ -1,0 +1,41 @@
+✔ MV-BUG-0020/0031/0032: 22 palettes have readable quiet actions, tab states and solid scoped grids (10247.8045ms)
+✔ MV-BUG-0031: actual popup lifetime marks only its trigger; command and input identity survive (755.7491ms)
+✔ MV-BUG-0032: selection, editable values, frozen surfaces and attribute colors remain distinct (736.2927ms)
+✔ MV-BUG-0023/0033: measured lines preserve hit areas across density, toolbar, mutation and unload (1126.4048ms)
+✔ MV-BUG-0008: Note/Thinking switch and reload use distinct source colors and the original IDs (1146.6914ms)
+✔ MV-BUG-0031/32/33: new runtime gates reject absent required targets and invalid decoration (556.6163ms)
+✔ final source definitions and dark scope override earlier values (2.5368ms)
+✔ data URLs, quoted structural characters and comments survive replacement (1.8949ms)
+✔ old truncated URL tails are rejected instead of passing partial values (1.0435ms)
+✔ all shipped palettes have balanced syntax and complete bitmap values (72.6179ms)
+✔ MV-BUG-0008: Note identity, legacy aliases and dark switches follow its own sources (123.0608ms)
+✔ MV-BUG-0008: required source gaps, shared-source disagreement and missing targets fail (186.5503ms)
+✔ MV-BUG-0008: deriving Note is idempotent, including mode-specific replacements (133.0658ms)
+✔ default, real labels, keyboard navigation, same selection, outside close and viewport scrolling (4955.8258ms)
+✔ successful selection saves one complete snapshot and reload restores it (1505.5317ms)
+✔ CSS load failure and stale completion preserve the active theme; last request wins (964.8512ms)
+✔ a stalled stylesheet times out without changing colors or config and can be retried (10809.2074ms)
+✔ serialized writes, failed persistence retry and lifecycle cleanup (709.1122ms)
+✔ runtime checks reject missing settings, content samples, obscured and overflowing menus (643.2281ms)
+✔ 11 palettes × 2 modes resolve source colors, readable menu and keycaps in Chromium (13673.9907ms)
+✔ detached title bar keeps host density and readable tabs in every palette and mode (3320.7758ms)
+✔ host tab geometry aligns the sidebar and editor at both densities without selected-tab jumps (837.1716ms)
+✔ 11 palettes × 2 modes have quiet idle tabs/buttons and readable hover, focus, press and open states (21138.7127ms)
+✔ delayed detached toolbar mounts once and unloading cancels the pending observer (442.7268ms)
+✔ MV-BUG-0024/25: both sides 0/5/20/50 preserve one row and every original command is reachable (49943.228ms)
+✔ MV-BUG-0025: custom input/select retain identity, values, focus and editing keys in the popup (696.2741ms)
+✔ MV-BUG-0025: nested plugin menu keeps its anchor, and Escape dismisses the inner popup first (626.1388ms)
+✔ MV-BUG-0025: dynamic deletion, user visibility, resize and unload restore only surviving controls (854.2513ms)
+✔ MV-BUG-0025: keyboard traversal preserves order, supports div commands, and cleans temporary attributes (531.236ms)
+✔ MV-BUG-0022/23/24: menu child surfaces, panel joins and ordinary/custom toolbar styles (581.9731ms)
+✔ MV-BUG-0026: arbitrary status/dock nodes, full/partial hidden status, and scrolling without collisions (586.0159ms)
+✔ MV-BUG-0029/30: content views stay readable in 22 palettes, and theme commands use native overflow (1757.4851ms)
+✔ MV-BUG-0027: absent prerequisites, occlusion, bounds and collisions are real audit failures (543.2723ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60115.9839

@@ -1,0 +1,173 @@
+{
+  "appearance": {
+    "compact": false,
+    "fontSize": "16",
+    "hideStatus": false,
+    "hideToolbar": true,
+    "mode": "2",
+    "palette": "主题配色：Aurora 配色",
+    "viewport": {
+      "height": 720,
+      "width": 1280
+    }
+  },
+  "settingsAudit": {
+    "failures": [],
+    "measurements": {
+      "caption": {
+        "background": "rgb(208, 135, 112)",
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.381538937913989,
+        "sampleId": "barWorkspace"
+      },
+      "database-tab-0": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.97,
+        "rect": {
+          "bottom": 231.75,
+          "height": 19,
+          "left": 341.5,
+          "right": 385.5,
+          "top": 212.75,
+          "width": 44,
+          "x": 341.5,
+          "y": 212.75
+        }
+      },
+      "dock": {
+        "bottom": 688,
+        "height": 646,
+        "left": 0,
+        "right": 42,
+        "top": 42,
+        "width": 42,
+        "x": 0,
+        "y": 42
+      },
+      "frontend": "browser-desktop",
+      "settings": {
+        "focus": "b3-list-item b3-list-item--focus",
+        "focusShadow": "none",
+        "rect": {
+          "bottom": 684,
+          "height": 648,
+          "left": 190,
+          "right": 1090,
+          "top": 36,
+          "width": 900,
+          "x": 190,
+          "y": 36
+        }
+      },
+      "settings-description": {
+        "color": "color(srgb 0.301569 0.321569 0.362157)",
+        "contrast": 6.68,
+        "rect": {
+          "bottom": 177,
+          "height": 40,
+          "left": 449.078125,
+          "right": 831,
+          "top": 137,
+          "width": 381.921875,
+          "x": 449.078125,
+          "y": 137
+        }
+      },
+      "settings-input": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 12.18,
+        "rect": {
+          "bottom": 126,
+          "height": 28,
+          "left": 211,
+          "right": 388.078125,
+          "top": 98,
+          "width": 177.078125,
+          "x": 211,
+          "y": 98
+        }
+      },
+      "settings-navigation": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.35,
+        "rect": {
+          "bottom": 254,
+          "height": 32,
+          "left": 245,
+          "right": 384.078125,
+          "top": 222,
+          "width": 139.078125,
+          "x": 245,
+          "y": 222
+        }
+      },
+      "settings-select": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "bottom": 1041,
+          "height": 28,
+          "left": 839,
+          "right": 1039,
+          "top": 1013,
+          "width": 200,
+          "x": 839,
+          "y": 1013
+        }
+      },
+      "settings-selected-option": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.41,
+        "rect": {
+          "bottom": 0,
+          "height": 0,
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "width": 0,
+          "x": 0,
+          "y": 0
+        }
+      },
+      "tab-0": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.24,
+        "rect": {
+          "bottom": 31.5,
+          "height": 22,
+          "left": 325.5,
+          "right": 383.546875,
+          "top": 9.5,
+          "width": 58.046875,
+          "x": 325.5,
+          "y": 9.5
+        }
+      },
+      "toolbar": {
+        "bottom": 42,
+        "height": 42,
+        "left": 0,
+        "right": 1280,
+        "top": 0,
+        "width": 1280,
+        "x": 0,
+        "y": 0
+      },
+      "workspace-label": {
+        "color": "rgb(208, 135, 112)",
+        "contrast": 7.38,
+        "rect": {
+          "bottom": 27.75,
+          "height": 13.5,
+          "left": 18,
+          "right": 66,
+          "top": 14.25,
+          "width": 48,
+          "x": 18,
+          "y": 14.25
+        }
+      }
+    },
+    "ok": true
+  }
+}

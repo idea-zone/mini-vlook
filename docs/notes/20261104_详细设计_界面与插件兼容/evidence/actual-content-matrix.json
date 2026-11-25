@@ -1,0 +1,3390 @@
+[
+  {
+    "palette": "Bug320",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(128, 100, 169)",
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.868298634981795,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.9,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.22,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(128, 100, 169)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Bug320 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-bug320-light-top.jpg",
+      "actual-blocks-bug320-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Aurora",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(208, 135, 112)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.381538937913989,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 9.35,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.38,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 9.24,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(208, 135, 112)",
+          "contrast": 7.38,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Aurora 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-aurora-light-top.jpg",
+      "actual-blocks-aurora-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Frost",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(129, 161, 193)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.801424190503597,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 11.21,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.8,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 9.71,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(129, 161, 193)",
+          "contrast": 7.8,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Frost 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-frost-light-top.jpg",
+      "actual-blocks-frost-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Fancy",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(217, 119, 87)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.726697032162961,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.39,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.73,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.47,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(217, 119, 87)",
+          "contrast": 6.73,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Fancy 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-fancy-light-top.jpg",
+      "actual-blocks-fancy-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Geek",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(7, 193, 96)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.805925504347902,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.58,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.14,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(7, 193, 96)",
+          "contrast": 8.81,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Geek 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-geek-light-top.jpg",
+      "actual-blocks-geek-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Hope",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(11, 80, 217)",
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.637913746404399,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 11.64,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -25.078125,
+            "height": 23,
+            "left": 727.75,
+            "right": 823.21875,
+            "top": -48.078125,
+            "width": 95.46875,
+            "x": 727.75,
+            "y": -48.078125
+          }
+        },
+        "tab-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.73,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(11, 80, 217)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Hope 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-hope-light-top.jpg",
+      "actual-blocks-hope-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Joint",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(250, 187, 12)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 12.17823713594258,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.18,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 13.49,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(250, 187, 12)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Joint 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-joint-light-top.jpg",
+      "actual-blocks-joint-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Owl",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(4, 170, 194)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.534060931789408,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.74,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 8.9,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 9.16,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(4, 170, 194)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Owl 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-owl-light-top.jpg",
+      "actual-blocks-owl-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Note",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(0, 117, 222)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.599301210920301,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.7,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.6,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.29,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(0, 117, 222)",
+          "contrast": 4.6,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Note 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-note-light-top.jpg",
+      "actual-blocks-note-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Solaris",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(178, 77, 122)",
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.95800509673462,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.15,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -24.578125,
+            "height": 20,
+            "left": 727.75,
+            "right": 820.65625,
+            "top": -44.578125,
+            "width": 92.90625,
+            "x": 727.75,
+            "y": -44.578125
+          }
+        },
+        "tab-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.96,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.96,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(178, 77, 122)",
+          "contrast": 4.96,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Solaris 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-solaris-light-top.jpg",
+      "actual-blocks-solaris-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Thinking",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(41, 139, 204)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.659257563639097,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 11,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 11.09,
+          "rect": {
+            "bottom": -24.859375,
+            "height": 20,
+            "left": 731.515625,
+            "right": 819,
+            "top": -44.859375,
+            "width": 87.484375,
+            "x": 731.515625,
+            "y": -44.859375
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.66,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(41, 139, 204)",
+          "contrast": 5.66,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "light",
+      "palette": "主题配色：Thinking 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-thinking-light-top.jpg",
+      "actual-blocks-thinking-light-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Bug320",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(134, 107, 173)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.720170546136085,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.55,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.72,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.8,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(134, 107, 173)",
+          "contrast": 4.72,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Bug320 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-bug320-dark-top.jpg",
+      "actual-blocks-bug320-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Aurora",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(208, 135, 112)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.381538937913989,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.37,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.38,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.64,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(208, 135, 112)",
+          "contrast": 7.38,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Aurora 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-aurora-dark-top.jpg",
+      "actual-blocks-aurora-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Frost",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(136, 192, 208)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.497516104141502,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.67,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.5,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.73,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(136, 192, 208)",
+          "contrast": 10.5,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Frost 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-frost-dark-top.jpg",
+      "actual-blocks-frost-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Fancy",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(217, 119, 87)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.726697032162961,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.73,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.73,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.84,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(217, 119, 87)",
+          "contrast": 6.73,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Fancy 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-fancy-dark-top.jpg",
+      "actual-blocks-fancy-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Geek",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(7, 193, 96)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.805925504347902,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.81,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.37,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(7, 193, 96)",
+          "contrast": 8.81,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Geek 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-geek-dark-top.jpg",
+      "actual-blocks-geek-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Hope",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(11, 80, 217)",
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.637913746404399,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.22,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 11.09,
+          "rect": {
+            "bottom": -25.078125,
+            "height": 23,
+            "left": 727.75,
+            "right": 823.21875,
+            "top": -48.078125,
+            "width": 95.46875,
+            "x": 727.75,
+            "y": -48.078125
+          }
+        },
+        "tab-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 8.23,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(11, 80, 217)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Hope 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-hope-dark-top.jpg",
+      "actual-blocks-hope-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Joint",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(250, 187, 12)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 12.17823713594258,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.5,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.35,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(250, 187, 12)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Joint 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-joint-dark-top.jpg",
+      "actual-blocks-joint-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Owl",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(4, 170, 194)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.534060931789408,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.72,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 11.11,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 729.859375,
+            "right": 825.328125,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 729.859375,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.48,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(4, 170, 194)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Owl 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-owl-dark-top.jpg",
+      "actual-blocks-owl-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Note",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(0, 117, 222)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.599301210920301,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.44,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 11.09,
+          "rect": {
+            "bottom": -24.5,
+            "height": 23,
+            "left": 731.96875,
+            "right": 827.4375,
+            "top": -47.5,
+            "width": 95.46875,
+            "x": 731.96875,
+            "y": -47.5
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.6,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.99,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(0, 117, 222)",
+          "contrast": 4.6,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Note 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-note-dark-top.jpg",
+      "actual-blocks-note-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Solaris",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(184, 91, 133)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.873194647624361,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.72,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.578125,
+            "height": 20,
+            "left": 727.75,
+            "right": 820.65625,
+            "top": -44.578125,
+            "width": 92.90625,
+            "x": 727.75,
+            "y": -44.578125
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.51,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(184, 91, 133)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Solaris 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-solaris-dark-top.jpg",
+      "actual-blocks-solaris-dark-bottom.jpg"
+    ]
+  },
+  {
+    "palette": "Thinking",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 720,
+              "height": 678,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(51, 149, 214)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.41074782142957,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.68,
+          "rect": {
+            "bottom": 427,
+            "height": 22,
+            "left": 235.3125,
+            "right": 258,
+            "top": 405,
+            "width": 22.6875,
+            "x": 235.3125,
+            "y": 405
+          }
+        },
+        "dock": {
+          "bottom": 720,
+          "height": 678,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "frontend": "browser-desktop",
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -24.859375,
+            "height": 20,
+            "left": 731.515625,
+            "right": 819,
+            "top": -44.859375,
+            "width": 87.484375,
+            "x": 731.515625,
+            "y": -44.859375
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.41,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.7,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 577.546875,
+            "top": 9.5,
+            "width": 164,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(51, 149, 214)",
+          "contrast": 6.41,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "state": {
+      "doc": "20261104111722-aa1933j",
+      "mode": "dark",
+      "palette": "主题配色：Thinking 配色",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    },
+    "shots": [
+      "actual-blocks-thinking-dark-top.jpg",
+      "actual-blocks-thinking-dark-bottom.jpg"
+    ]
+  }
+]

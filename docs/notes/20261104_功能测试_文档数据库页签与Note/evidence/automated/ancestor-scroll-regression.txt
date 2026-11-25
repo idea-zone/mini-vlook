@@ -1,0 +1,33 @@
+✔ MV-BUG-0020/0031/0032: 22 palettes have readable quiet actions, tab states and solid scoped grids (5991.4695ms)
+✔ MV-BUG-0031: actual popup lifetime marks only its trigger; command and input identity survive (717.3523ms)
+✔ MV-BUG-0032: selection, editable values, frozen surfaces and attribute colors remain distinct (583.4595ms)
+✖ MV-BUG-0023/0033: measured lines preserve hit areas across density, toolbar, mutation and unload (806.8647ms)
+✔ MV-BUG-0008: Note/Thinking switch and reload use distinct source colors and the original IDs (972.5236ms)
+✔ MV-BUG-0031/32/33: new runtime gates reject absent required targets and invalid decoration (509.4512ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10413.3851
+
+✖ failing tests:
+
+test at tools\tests\appearance-browser.test.mjs:98:1
+✖ MV-BUG-0023/0033: measured lines preserve hit areas across density, toolbar, mutation and unload (806.8647ms)
+  AssertionError [ERR_ASSERTION]: ancestor scroll updates clipping without a size change
+  
+  42 !== 50
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:117:12)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 42,
+    expected: 50,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

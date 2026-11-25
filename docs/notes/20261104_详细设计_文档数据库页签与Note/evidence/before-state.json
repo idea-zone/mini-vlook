@@ -1,0 +1,47 @@
+{
+  "body": "fn__flex-column body--windows body--win32-browser body--toolbar-hide",
+  "dpr": 1,
+  "float": [],
+  "height": 720,
+  "mode": "light",
+  "palette": "主题配色：Aurora 配色",
+  "tabs": [
+    {
+      "current": false,
+      "title": "\n                \n                \n                \n            "
+    },
+    {
+      "current": false,
+      "title": "\n                \n                \n                \n            "
+    },
+    {
+      "current": false,
+      "title": "notes1\n"
+    },
+    {
+      "current": true,
+      "title": "projects1\n"
+    },
+    {
+      "current": false,
+      "title": "\n                \n                \n                \n            "
+    },
+    {
+      "current": false,
+      "title": "\n                \n                \n                \n            "
+    },
+    {
+      "current": false,
+      "title": "\n                \n                \n                \n            "
+    },
+    {
+      "current": false,
+      "title": "\n                \n                \n                \n            "
+    },
+    {
+      "current": false,
+      "title": "\n                \n                \n                \n            "
+    }
+  ],
+  "width": 1280
+}

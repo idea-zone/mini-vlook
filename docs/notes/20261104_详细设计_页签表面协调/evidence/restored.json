@@ -1,0 +1,104 @@
+{
+  "actual": {
+    "density": "standard",
+    "documentTitle": "projects1",
+    "dpr": 1,
+    "height": 720,
+    "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+    "mergedToolbar": true,
+    "mode": "light",
+    "palette": "note",
+    "statusVisible": true,
+    "t1": "#0075de",
+    "t2": "#005bab",
+    "toolbarHeight": 42,
+    "viewportScale": 1,
+    "width": 1280,
+    "zoom": "1"
+  },
+  "audit": {
+    "failures": [],
+    "measurements": {
+      "caption": {
+        "background": "rgb(0, 117, 222)",
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.599301210920301,
+        "sampleId": "barWorkspace"
+      },
+      "database-current-tab": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 15.45,
+        "rect": {
+          "bottom": 230.75,
+          "height": 19,
+          "left": 412.5,
+          "right": 456.5,
+          "top": 211.75,
+          "width": 44,
+          "x": 412.5,
+          "y": 211.75
+        }
+      },
+      "database-group-tab-0": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 15.45,
+        "rect": {
+          "bottom": 230.75,
+          "height": 19,
+          "left": 412.5,
+          "right": 456.5,
+          "top": 211.75,
+          "width": 44,
+          "x": 412.5,
+          "y": 211.75
+        }
+      },
+      "document-current-tab": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 4.86,
+        "rect": {
+          "bottom": 31.5,
+          "height": 22,
+          "left": 413.546875,
+          "right": 486.359375,
+          "top": 9.5,
+          "width": 72.8125,
+          "x": 413.546875,
+          "y": 9.5
+        }
+      },
+      "document-group-tab-0": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.6,
+        "rect": {
+          "bottom": 31.5,
+          "height": 22,
+          "left": 325.5,
+          "right": 383.546875,
+          "top": 9.5,
+          "width": 58.046875,
+          "x": 325.5,
+          "y": 9.5
+        }
+      },
+      "document-group-tab-1": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 4.86,
+        "rect": {
+          "bottom": 31.5,
+          "height": 22,
+          "left": 413.546875,
+          "right": 486.359375,
+          "top": 9.5,
+          "width": 72.8125,
+          "x": 413.546875,
+          "y": 9.5
+        }
+      }
+    },
+    "ok": true
+  },
+  "modeOS": "selected follow-system to restore the prior recorded session baseline; this turn did not capture the initial modeOS field",
+  "contentEditing": "none",
+  "viewportOverride": "not changed this turn"
+}

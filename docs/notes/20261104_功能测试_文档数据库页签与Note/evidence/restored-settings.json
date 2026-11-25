@@ -1,0 +1,53 @@
+{
+  "appearance": {
+    "compactMode": false,
+    "mode": 0,
+    "modeOS": true,
+    "themeDark": "mini-vlook",
+    "themeLight": "mini-vlook",
+    "hideToolbar": true,
+    "hideStatusBar": false,
+    "entryVisibility": {
+      "version": 7,
+      "active": "60a87ef5-2a85-4b50-a616-fb27e3adaed8",
+      "profiles": [
+        {
+          "id": "60a87ef5-2a85-4b50-a616-fb27e3adaed8",
+          "name": "自定义方案",
+          "defaults": "simple",
+          "entries": {},
+          "orders": {
+            "dock.order.BottomLeft": [],
+            "dock.order.BottomRight": [],
+            "dock.order.LeftBottom": [
+              "bookmark",
+              "tag",
+              "plugin:siyuan-av-migrator:tasks"
+            ],
+            "dock.order.LeftTop": [
+              "file",
+              "outline",
+              "inbox"
+            ],
+            "dock.order.RightBottom": [
+              "plugin:mini-databases-copy:workspace",
+              "backlink"
+            ],
+            "dock.order.RightTop": [
+              "agentChat",
+              "graph",
+              "globalGraph"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "editor": {
+    "fontSize": 16,
+    "fontFamily": "",
+    "fullWidth": true,
+    "spellcheck": false
+  },
+  "appearanceDifferences": []
+}

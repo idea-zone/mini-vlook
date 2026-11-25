@@ -1,0 +1,56 @@
+[
+  {
+    "countPerSide": 0,
+    "height": 720,
+    "hiddenCount": 0,
+    "moreVisible": false,
+    "pluginCount": 0,
+    "toolbar": {
+      "bottom": 42,
+      "height": 42,
+      "left": 0,
+      "right": 1280,
+      "top": 0,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "width": 1280
+  },
+  {
+    "countPerSide": 5,
+    "height": 720,
+    "hiddenCount": 0,
+    "moreVisible": false,
+    "pluginCount": 10,
+    "toolbar": {
+      "bottom": 42,
+      "height": 42,
+      "left": 0,
+      "right": 1280,
+      "top": 0,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "width": 1280
+  },
+  {
+    "countPerSide": 20,
+    "height": 720,
+    "hiddenCount": 12,
+    "moreVisible": true,
+    "pluginCount": 40,
+    "toolbar": {
+      "bottom": 42,
+      "height": 42,
+      "left": 0,
+      "right": 1280,
+      "top": 0,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "width": 1280
+  }
+]

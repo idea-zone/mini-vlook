@@ -1,0 +1,12 @@
+{
+  "status": "CLEANED",
+  "docId": "20261104072951-fa33479",
+  "avId": "20261104072951-5798777",
+  "assets": [
+    "assets/cover_027-20261104171741-qv2ir8r.webp",
+    "assets/cover_018-20261104162659-4tdh0xn.webp"
+  ],
+  "documentRemoved": true,
+  "databaseRemoved": true,
+  "extraAssetEvidence": "Previously observed fixture-only cover; zero current references verified before removal"
+}

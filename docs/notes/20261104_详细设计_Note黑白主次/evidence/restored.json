@@ -1,0 +1,18 @@
+{
+  "density": "standard",
+  "documentTitle": "projects1",
+  "dpr": 1,
+  "height": 720,
+  "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+  "mergedToolbar": true,
+  "mode": "light",
+  "palette": "note",
+  "statusVisible": true,
+  "t1": "#0075de",
+  "t2": "#005bab",
+  "toolbarHeight": 42,
+  "viewportScale": 1,
+  "width": 1280,
+  "zoom": "1",
+  "modeSelection": "themeOS"
+}

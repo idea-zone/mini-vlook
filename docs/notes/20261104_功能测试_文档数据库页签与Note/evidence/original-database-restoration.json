@@ -1,0 +1,16 @@
+{
+  "status": "RESTORED",
+  "removed": {
+    "av": "20261029154122-be164d4",
+    "block": "20261029234122-6ug42hh",
+    "root": "20261029234122-sinpyo0",
+    "view": "20261104164832-ycowqb6",
+    "key": "20261104164836-1070le3",
+    "row": "20261104164838-iywczpk"
+  },
+  "originalRows": 2,
+  "originalFields": 3,
+  "views": 1,
+  "originalDataMatchesPrior": true,
+  "hostSpec": 10
+}

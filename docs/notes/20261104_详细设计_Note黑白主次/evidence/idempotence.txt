@@ -1,0 +1,4 @@
+== D. Note explicit source migration ==
+  [unchanged] derive note (426 explicit source mappings; no inherited color fallback)
+
+applied: 0, skipped: 2, warnings: 0

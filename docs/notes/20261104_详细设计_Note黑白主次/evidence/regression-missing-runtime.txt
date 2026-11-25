@@ -1,0 +1,109 @@
+node:internal/modules/cjs/loader:1517
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'playwright'
+Require stack:
+- D:\Code\Bug320\SiyuanPlugins\siyuan-av-migrator\tests\siyuan_workspace\data\themes\mini-vlook\tools\tests\appearance-browser.test.mjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:11:48
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\tools\\tests\\appearance-browser.test.mjs'
+  ]
+}
+
+Node.js v24.19.0
+✖ tools\tests\appearance-browser.test.mjs (344.8405ms)
+✔ final source definitions and dark scope override earlier values (4.1671ms)
+✔ data URLs, quoted structural characters and comments survive replacement (3.2745ms)
+✔ old truncated URL tails are rejected instead of passing partial values (1.328ms)
+✔ all shipped palettes have balanced syntax and complete bitmap values (81.2708ms)
+✔ MV-BUG-0035: wrong, offscreen and ambiguous editors fail the identity gate (1.949ms)
+✔ MV-BUG-0035: batch rejects an unverified page before any UI action (2.1895ms)
+✔ MV-BUG-0035: repeated screenshots preserve both evidence files (23.9668ms)
+✔ MV-BUG-0008: Note identity, legacy aliases and dark switches follow its own sources (125.4318ms)
+✔ MV-BUG-0008: unsuffixed and cover consumers use independent Note colors and assets (287.9825ms)
+✔ MV-BUG-0008: required source gaps, shared-source disagreement and missing targets fail (124.6045ms)
+✔ MV-BUG-0008: deriving Note is idempotent, including mode-specific replacements (93.885ms)
+✔ MV-BUG-0008/C25: Note shell is neutral without erasing source blue accents (197.9463ms)
+node:internal/modules/cjs/loader:1517
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'playwright'
+Require stack:
+- D:\Code\Bug320\SiyuanPlugins\siyuan-av-migrator\tests\siyuan_workspace\data\themes\mini-vlook\tools\tests\palette-browser.test.mjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/palette-browser.test.mjs:10:52
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\tools\\tests\\palette-browser.test.mjs'
+  ]
+}
+
+Node.js v24.19.0
+✖ tools\tests\palette-browser.test.mjs (204.6492ms)
+node:internal/modules/cjs/loader:1517
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'playwright'
+Require stack:
+- D:\Code\Bug320\SiyuanPlugins\siyuan-av-migrator\tests\siyuan_workspace\data\themes\mini-vlook\tools\tests\shell-browser.test.mjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1517:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1071:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1095:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1122:12)
+    at Module._load (node:internal/modules/cjs/loader:1294:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.require (node:internal/modules/cjs/loader:1617:12)
+    at require (node:internal/modules/helpers:153:16)
+    at file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/shell-browser.test.mjs:10:48
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\tools\\tests\\shell-browser.test.mjs'
+  ]
+}
+
+Node.js v24.19.0
+✖ tools\tests\shell-browser.test.mjs (196.7937ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 12
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1249.0827
+
+✖ failing tests:
+
+test at tools\tests\appearance-browser.test.mjs:1:1
+✖ tools\tests\appearance-browser.test.mjs (344.8405ms)
+  'test failed'
+
+test at tools\tests\palette-browser.test.mjs:1:1
+✖ tools\tests\palette-browser.test.mjs (204.6492ms)
+  'test failed'
+
+test at tools\tests\shell-browser.test.mjs:1:1
+✖ tools\tests\shell-browser.test.mjs (196.7937ms)
+  'test failed'

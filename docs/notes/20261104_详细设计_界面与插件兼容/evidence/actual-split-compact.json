@@ -1,0 +1,137 @@
+{
+  "failures": [],
+  "measurements": {
+    "bottom": {
+      "docks": [
+        {
+          "bottom": 692,
+          "height": 664,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        {
+          "bottom": 692,
+          "height": 664,
+          "left": 1246,
+          "right": 1280,
+          "top": 28,
+          "width": 34,
+          "x": 1246,
+          "y": 28
+        }
+      ],
+      "status": {
+        "bottom": 720,
+        "height": 28,
+        "left": 0,
+        "right": 1280,
+        "top": 692,
+        "width": 1280,
+        "x": 0,
+        "y": 692
+      }
+    },
+    "caption": {
+      "background": "rgb(208, 135, 112)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 7.381538937913989,
+      "sampleId": "barWorkspace"
+    },
+    "counter-0": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 405,
+        "height": 22,
+        "left": 227.3125,
+        "right": 250,
+        "top": 383,
+        "width": 22.6875,
+        "x": 227.3125,
+        "y": 383
+      }
+    },
+    "dock": {
+      "bottom": 692,
+      "height": 664,
+      "left": 0,
+      "right": 34,
+      "top": 28,
+      "width": 34,
+      "x": 0,
+      "y": 28
+    },
+    "frontend": "browser-desktop",
+    "overflow": {
+      "ids": [],
+      "more": {
+        "bottom": 0,
+        "height": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      },
+      "open": false
+    },
+    "tab-0": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.24,
+      "rect": {
+        "bottom": 55.5,
+        "height": 22,
+        "left": 277,
+        "right": 331.046875,
+        "top": 33.5,
+        "width": 54.046875,
+        "x": 277,
+        "y": 33.5
+      }
+    },
+    "tab-1": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.24,
+      "rect": {
+        "bottom": 55.5,
+        "height": 22,
+        "left": 765,
+        "right": 929,
+        "top": 33.5,
+        "width": 164,
+        "x": 765,
+        "y": 33.5
+      }
+    },
+    "toolbar": {
+      "bottom": 28,
+      "height": 28,
+      "left": 0,
+      "right": 1280,
+      "top": 0,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "workspace-label": {
+      "color": "rgb(208, 135, 112)",
+      "contrast": 7.38,
+      "rect": {
+        "bottom": 20.75,
+        "height": 13.5,
+        "left": 18,
+        "right": 66,
+        "top": 7.25,
+        "width": 48,
+        "x": 18,
+        "y": 7.25
+      }
+    }
+  },
+  "ok": true
+}

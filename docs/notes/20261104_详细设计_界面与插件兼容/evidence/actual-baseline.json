@@ -1,0 +1,15 @@
+{
+  "compact": false,
+  "hideStatus": false,
+  "hideToolbar": true,
+  "mode": "2",
+  "page": [
+    "notes1",
+    "表格"
+  ],
+  "palette": "主题配色：Aurora 配色",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  }
+}

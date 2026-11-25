@@ -1,0 +1,2530 @@
+[
+  {
+    "stem": "hope-light",
+    "scene": "menu",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#0b50d9",
+      "t2": "#77c750",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.07,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "hope-light",
+    "scene": "content",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#0b50d9",
+      "t2": "#77c750",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -157.328125,
+            "height": 23,
+            "left": 799.75,
+            "right": 895.21875,
+            "top": -180.328125,
+            "width": 95.46875,
+            "x": 799.75,
+            "y": -180.328125
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "hope-light",
+    "scene": "settings",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#0b50d9",
+      "t2": "#77c750",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "settings": {
+          "focus": "b3-text-field fn__flex-center fn__size200",
+          "focusShadow": "rgb(119, 199, 80) 0px 0px 0px 1px inset, rgba(119, 199, 80, 0.8) 0px 0px 0px 1px",
+          "rect": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          }
+        },
+        "settings-description": {
+          "color": "color(srgb 0.243333 0.25 0.253333)",
+          "contrast": 8.91,
+          "rect": {
+            "bottom": 157,
+            "height": 20,
+            "left": 449.078125,
+            "right": 1005,
+            "top": 137,
+            "width": 555.921875,
+            "x": 449.078125,
+            "y": 137
+          }
+        },
+        "settings-input": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 126,
+            "height": 28,
+            "left": 211,
+            "right": 388.078125,
+            "top": 98,
+            "width": 177.078125,
+            "x": 211,
+            "y": 98
+          }
+        },
+        "settings-navigation": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 11.71,
+          "rect": {
+            "bottom": 174,
+            "height": 32,
+            "left": 245,
+            "right": 384.078125,
+            "top": 142,
+            "width": 139.078125,
+            "x": 245,
+            "y": 142
+          }
+        },
+        "settings-select": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 564,
+            "height": 28,
+            "left": 839,
+            "right": 1039,
+            "top": 536,
+            "width": 200,
+            "x": 839,
+            "y": 536
+          }
+        },
+        "settings-selected-option": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.07,
+          "rect": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "hope-dark",
+    "scene": "menu",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#2469f3",
+      "t2": "#85c763",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.35,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "hope-dark",
+    "scene": "menu",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#2469f3",
+      "t2": "#85c763",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.35,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "hope-dark",
+    "scene": "content",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#2469f3",
+      "t2": "#85c763",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 11.09,
+          "rect": {
+            "bottom": -115.328125,
+            "height": 23,
+            "left": 563.75,
+            "right": 659.21875,
+            "top": -138.328125,
+            "width": 95.46875,
+            "x": 563.75,
+            "y": -138.328125
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "hope-dark",
+    "scene": "settings",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#2469f3",
+      "t2": "#85c763",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "settings": {
+          "focus": "b3-text-field fn__flex-center fn__size200",
+          "focusShadow": "rgb(133, 199, 99) 0px 0px 0px 1px inset, rgba(133, 199, 99, 0.8) 0px 0px 0px 1px",
+          "rect": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          }
+        },
+        "settings-description": {
+          "color": "color(srgb 0.803137 0.81098 0.814902)",
+          "contrast": 7.29,
+          "rect": {
+            "bottom": 157,
+            "height": 20,
+            "left": 449.078125,
+            "right": 1005,
+            "top": 137,
+            "width": 555.921875,
+            "x": 449.078125,
+            "y": 137
+          }
+        },
+        "settings-input": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 126,
+            "height": 28,
+            "left": 211,
+            "right": 388.078125,
+            "top": 98,
+            "width": 177.078125,
+            "x": 211,
+            "y": 98
+          }
+        },
+        "settings-navigation": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.22,
+          "rect": {
+            "bottom": 174,
+            "height": 32,
+            "left": 245,
+            "right": 384.078125,
+            "top": 142,
+            "width": 139.078125,
+            "x": 245,
+            "y": 142
+          }
+        },
+        "settings-select": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 564,
+            "height": 28,
+            "left": 839,
+            "right": 1039,
+            "top": 536,
+            "width": 200,
+            "x": 839,
+            "y": 536
+          }
+        },
+        "settings-selected-option": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 10.35,
+          "rect": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "joint-light",
+    "scene": "menu",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#fabb0c",
+      "t2": "#6464d1",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.9,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "joint-light",
+    "scene": "content",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#fabb0c",
+      "t2": "#6464d1",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -114.75,
+            "height": 23,
+            "left": 565.859375,
+            "right": 661.328125,
+            "top": -137.75,
+            "width": 95.46875,
+            "x": 565.859375,
+            "y": -137.75
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "joint-light",
+    "scene": "settings",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#fabb0c",
+      "t2": "#6464d1",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "settings": {
+          "focus": "b3-text-field fn__flex-center fn__size200",
+          "focusShadow": "rgb(100, 100, 209) 0px 0px 0px 1px inset, rgba(100, 100, 209, 0.8) 0px 0px 0px 1px",
+          "rect": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          }
+        },
+        "settings-description": {
+          "color": "color(srgb 0.243333 0.25 0.253333)",
+          "contrast": 8.91,
+          "rect": {
+            "bottom": 157,
+            "height": 20,
+            "left": 449.078125,
+            "right": 1005,
+            "top": 137,
+            "width": 555.921875,
+            "x": 449.078125,
+            "y": 137
+          }
+        },
+        "settings-input": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 126,
+            "height": 28,
+            "left": 211,
+            "right": 388.078125,
+            "top": 98,
+            "width": 177.078125,
+            "x": 211,
+            "y": 98
+          }
+        },
+        "settings-navigation": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.23,
+          "rect": {
+            "bottom": 174,
+            "height": 32,
+            "left": 245,
+            "right": 384.078125,
+            "top": 142,
+            "width": 139.078125,
+            "x": 245,
+            "y": 142
+          }
+        },
+        "settings-select": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 564,
+            "height": 28,
+            "left": 839,
+            "right": 1039,
+            "top": 536,
+            "width": 200,
+            "x": 839,
+            "y": 536
+          }
+        },
+        "settings-selected-option": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.9,
+          "rect": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "joint-dark",
+    "scene": "menu",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#f0b30c",
+      "t2": "#7171d5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.03,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "joint-dark",
+    "scene": "content",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#f0b30c",
+      "t2": "#7171d5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -114.75,
+            "height": 23,
+            "left": 565.859375,
+            "right": 661.328125,
+            "top": -137.75,
+            "width": 95.46875,
+            "x": 565.859375,
+            "y": -137.75
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "joint-dark",
+    "scene": "settings",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#f0b30c",
+      "t2": "#7171d5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "settings": {
+          "focus": "b3-text-field fn__flex-center fn__size200",
+          "focusShadow": "rgb(113, 113, 213) 0px 0px 0px 1px inset, rgba(113, 113, 213, 0.8) 0px 0px 0px 1px",
+          "rect": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          }
+        },
+        "settings-description": {
+          "color": "color(srgb 0.803137 0.81098 0.814902)",
+          "contrast": 7.29,
+          "rect": {
+            "bottom": 157,
+            "height": 20,
+            "left": 449.078125,
+            "right": 1005,
+            "top": 137,
+            "width": 555.921875,
+            "x": 449.078125,
+            "y": 137
+          }
+        },
+        "settings-input": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 126,
+            "height": 28,
+            "left": 211,
+            "right": 388.078125,
+            "top": 98,
+            "width": 177.078125,
+            "x": 211,
+            "y": 98
+          }
+        },
+        "settings-navigation": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.5,
+          "rect": {
+            "bottom": 174,
+            "height": 32,
+            "left": 245,
+            "right": 384.078125,
+            "top": 142,
+            "width": 139.078125,
+            "x": 245,
+            "y": 142
+          }
+        },
+        "settings-select": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 564,
+            "height": 28,
+            "left": 839,
+            "right": 1039,
+            "top": 536,
+            "width": 200,
+            "x": 839,
+            "y": 536
+          }
+        },
+        "settings-selected-option": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.03,
+          "rect": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "joint-dark",
+    "scene": "menu",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#f0b30c",
+      "t2": "#7171d5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [
+        "palette menu: required element missing or hidden (#minivlookPaletteMenu)"
+      ],
+      "measurements": {},
+      "ok": false
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "solaris-light",
+    "scene": "menu",
+    "file": "solaris-light-recapture-menu-015.png",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b24d7a",
+      "t2": "#6868b0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.01,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "solaris-light",
+    "scene": "content",
+    "file": "solaris-light-recapture-content-016.png",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b24d7a",
+      "t2": "#6868b0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": -114.828125,
+            "height": 20,
+            "left": 563.75,
+            "right": 656.65625,
+            "top": -134.828125,
+            "width": 92.90625,
+            "x": 563.75,
+            "y": -134.828125
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "solaris-light",
+    "scene": "settings",
+    "file": "solaris-light-recapture-settings-017.png",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b24d7a",
+      "t2": "#6868b0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "settings": {
+          "focus": "b3-text-field fn__flex-center fn__size200",
+          "focusShadow": "rgb(104, 104, 176) 0px 0px 0px 1px inset, rgba(104, 104, 176, 0.8) 0px 0px 0px 1px",
+          "rect": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          }
+        },
+        "settings-description": {
+          "color": "color(srgb 0.292745 0.265294 0.297255)",
+          "contrast": 6.18,
+          "rect": {
+            "bottom": 158,
+            "height": 20,
+            "left": 449.078125,
+            "right": 1005,
+            "top": 138,
+            "width": 555.921875,
+            "x": 449.078125,
+            "y": 138
+          }
+        },
+        "settings-input": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 14.16,
+          "rect": {
+            "bottom": 126,
+            "height": 28,
+            "left": 211,
+            "right": 388.078125,
+            "top": 98,
+            "width": 177.078125,
+            "x": 211,
+            "y": 98
+          }
+        },
+        "settings-navigation": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.08,
+          "rect": {
+            "bottom": 174,
+            "height": 32,
+            "left": 245,
+            "right": 384.078125,
+            "top": 142,
+            "width": 139.078125,
+            "x": 245,
+            "y": 142
+          }
+        },
+        "settings-select": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 565,
+            "height": 28,
+            "left": 839,
+            "right": 1039,
+            "top": 537,
+            "width": 200,
+            "x": 839,
+            "y": 537
+          }
+        },
+        "settings-selected-option": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.01,
+          "rect": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "solaris-light",
+    "scene": "menu",
+    "file": "solaris-light-recapture-menu-018.png",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b24d7a",
+      "t2": "#6868b0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.01,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(43, 36, 47)",
+          "contrast": 9.82,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "solaris-dark",
+    "scene": "menu",
+    "file": "solaris-dark-recapture-menu-019.png",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b85b85",
+      "t2": "#7272b5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "menu": {
+          "clientHeight": 338,
+          "rect": {
+            "bottom": 377,
+            "height": 340,
+            "left": 8,
+            "right": 184,
+            "top": 37,
+            "width": 176,
+            "x": 8,
+            "y": 37
+          },
+          "scrollHeight": 338
+        },
+        "mvButtonAurora": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 102,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 72,
+            "width": 166,
+            "x": 13,
+            "y": 72
+          }
+        },
+        "mvButtonBug320": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 72,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 42,
+            "width": 166,
+            "x": 13,
+            "y": 42
+          }
+        },
+        "mvButtonFancy": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 162,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 132,
+            "width": 166,
+            "x": 13,
+            "y": 132
+          }
+        },
+        "mvButtonFrost": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 132,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 102,
+            "width": 166,
+            "x": 13,
+            "y": 102
+          }
+        },
+        "mvButtonGeek": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 192,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 162,
+            "width": 166,
+            "x": 13,
+            "y": 162
+          }
+        },
+        "mvButtonHope": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 222,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 192,
+            "width": 166,
+            "x": 13,
+            "y": 192
+          }
+        },
+        "mvButtonJoint": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 252,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 222,
+            "width": 166,
+            "x": 13,
+            "y": 222
+          }
+        },
+        "mvButtonNote": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 312,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 282,
+            "width": 166,
+            "x": 13,
+            "y": 282
+          }
+        },
+        "mvButtonOwl": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 282,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 252,
+            "width": 166,
+            "x": 13,
+            "y": 252
+          }
+        },
+        "mvButtonSolaris": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.79,
+          "rect": {
+            "bottom": 342,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 312,
+            "width": 166,
+            "x": 13,
+            "y": 312
+          }
+        },
+        "mvButtonThinking": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 372,
+            "height": 30,
+            "left": 13,
+            "right": 179,
+            "top": 342,
+            "width": 166,
+            "x": 13,
+            "y": 342
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "solaris-dark",
+    "scene": "content",
+    "file": "solaris-dark-recapture-content-020.png",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b85b85",
+      "t2": "#7272b5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": -114.828125,
+            "height": 20,
+            "left": 563.75,
+            "right": 656.65625,
+            "top": -134.828125,
+            "width": 92.90625,
+            "x": 563.75,
+            "y": -134.828125
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  },
+  {
+    "stem": "solaris-dark",
+    "scene": "settings",
+    "file": "solaris-dark-recapture-settings-021.png",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b85b85",
+      "t2": "#7272b5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "settings": {
+          "focus": "b3-text-field fn__flex-center fn__size200",
+          "focusShadow": "rgb(114, 114, 181) 0px 0px 0px 1px inset, rgba(114, 114, 181, 0.8) 0px 0px 0px 1px",
+          "rect": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          }
+        },
+        "settings-description": {
+          "color": "color(srgb 0.871961 0.84451 0.824314)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 158,
+            "height": 20,
+            "left": 449.078125,
+            "right": 1005,
+            "top": 138,
+            "width": 555.921875,
+            "x": 449.078125,
+            "y": 138
+          }
+        },
+        "settings-input": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 14.16,
+          "rect": {
+            "bottom": 126,
+            "height": 28,
+            "left": 211,
+            "right": 388.078125,
+            "top": 98,
+            "width": 177.078125,
+            "x": 211,
+            "y": 98
+          }
+        },
+        "settings-navigation": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.57,
+          "rect": {
+            "bottom": 174,
+            "height": 32,
+            "left": 245,
+            "right": 384.078125,
+            "top": 142,
+            "width": 139.078125,
+            "x": 245,
+            "y": 142
+          }
+        },
+        "settings-select": {
+          "color": "rgb(254, 247, 239)",
+          "contrast": 8.87,
+          "rect": {
+            "bottom": 565,
+            "height": 28,
+            "left": 839,
+            "right": 1039,
+            "top": 537,
+            "width": 200,
+            "x": 839,
+            "y": 537
+          }
+        },
+        "settings-selected-option": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.79,
+          "rect": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "ok": true
+    },
+    "visualReview": "PENDING_MODEL_REVIEW"
+  }
+]

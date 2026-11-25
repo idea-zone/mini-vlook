@@ -1,0 +1,25 @@
+{
+  "docId": "20261104072951-fa33479",
+  "avId": "20261104072951-5798777",
+  "keyId": "20261104072951-9a8269e",
+  "rowIds": [
+    "20261104072951-f679d62",
+    "20261104072951-81e2ead"
+  ],
+  "title": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+  "notebook": "20261029234122-2vuy26y",
+  "created": true,
+  "removed": true,
+  "cleanup": {
+    "status": "CLEANED",
+    "docId": "20261104072951-fa33479",
+    "avId": "20261104072951-5798777",
+    "assets": [
+      "assets/cover_027-20261104171741-qv2ir8r.webp",
+      "assets/cover_018-20261104162659-4tdh0xn.webp"
+    ],
+    "documentRemoved": true,
+    "databaseRemoved": true,
+    "extraAssetEvidence": "Previously observed fixture-only cover; zero current references verified before removal"
+  }
+}

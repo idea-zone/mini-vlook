@@ -1,0 +1,552 @@
+[
+  {
+    "palette": "Bug320",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-bug320-light.jpg"
+  },
+  {
+    "palette": "Aurora",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": 465.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 442.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 442.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-aurora-light.jpg"
+  },
+  {
+    "palette": "Frost",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-frost-light.jpg"
+  },
+  {
+    "palette": "Fancy",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-fancy-light.jpg"
+  },
+  {
+    "palette": "Geek",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-geek-light.jpg"
+  },
+  {
+    "palette": "Hope",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.921875,
+            "height": 23,
+            "left": 316.5,
+            "right": 411.96875,
+            "top": 451.921875,
+            "width": 95.46875,
+            "x": 316.5,
+            "y": 451.921875
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-hope-light.jpg"
+  },
+  {
+    "palette": "Joint",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-joint-light.jpg"
+  },
+  {
+    "palette": "Owl",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 8.9,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-owl-light.jpg"
+  },
+  {
+    "palette": "Note",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-note-light.jpg"
+  },
+  {
+    "palette": "Solaris",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": 472.421875,
+            "height": 20,
+            "left": 316.5,
+            "right": 409.40625,
+            "top": 452.421875,
+            "width": 92.90625,
+            "x": 316.5,
+            "y": 452.421875
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-solaris-light.jpg"
+  },
+  {
+    "palette": "Thinking",
+    "mode": "light",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 11.09,
+          "rect": {
+            "bottom": 472.140625,
+            "height": 20,
+            "left": 316.359375,
+            "right": 403.84375,
+            "top": 452.140625,
+            "width": 87.484375,
+            "x": 316.359375,
+            "y": 452.140625
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-thinking-light.jpg"
+  },
+  {
+    "palette": "Bug320",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-bug320-dark.jpg"
+  },
+  {
+    "palette": "Aurora",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-aurora-dark.jpg"
+  },
+  {
+    "palette": "Frost",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-frost-dark.jpg"
+  },
+  {
+    "palette": "Fancy",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-fancy-dark.jpg"
+  },
+  {
+    "palette": "Geek",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 9.57,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-geek-dark.jpg"
+  },
+  {
+    "palette": "Hope",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 11.09,
+          "rect": {
+            "bottom": 474.921875,
+            "height": 23,
+            "left": 316.5,
+            "right": 411.96875,
+            "top": 451.921875,
+            "width": 95.46875,
+            "x": 316.5,
+            "y": 451.921875
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-hope-dark.jpg"
+  },
+  {
+    "palette": "Joint",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-joint-dark.jpg"
+  },
+  {
+    "palette": "Owl",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 11.11,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-owl-dark.jpg"
+  },
+  {
+    "palette": "Note",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(51, 51, 51)",
+          "contrast": 11.09,
+          "rect": {
+            "bottom": 474.5,
+            "height": 23,
+            "left": 316.890625,
+            "right": 412.359375,
+            "top": 451.5,
+            "width": 95.46875,
+            "x": 316.890625,
+            "y": 451.5
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-note-dark.jpg"
+  },
+  {
+    "palette": "Solaris",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 472.421875,
+            "height": 20,
+            "left": 316.5,
+            "right": 409.40625,
+            "top": 452.421875,
+            "width": 92.90625,
+            "x": 316.5,
+            "y": 452.421875
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-solaris-dark.jpg"
+  },
+  {
+    "palette": "Thinking",
+    "mode": "dark",
+    "result": {
+      "failures": [],
+      "measurements": {
+        "keycap": {
+          "color": "rgb(238, 238, 238)",
+          "contrast": 4.95,
+          "rect": {
+            "bottom": 472.140625,
+            "height": 20,
+            "left": 316.359375,
+            "right": 403.84375,
+            "top": 452.140625,
+            "width": 87.484375,
+            "x": 316.359375,
+            "y": 452.140625
+          }
+        }
+      },
+      "ok": true
+    },
+    "filename": "content-fixture-thinking-dark.jpg"
+  }
+]

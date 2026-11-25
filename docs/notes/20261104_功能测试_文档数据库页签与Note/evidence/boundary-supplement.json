@@ -1,0 +1,2306 @@
+[
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": false,
+      "mode": "dark",
+      "palette": "thinking",
+      "statusVisible": false,
+      "t1": "#3395d6",
+      "t2": "#27c2bd",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(51, 149, 214)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.41074782142957,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.68,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 557.25,
+            "width": 44,
+            "x": 404.5,
+            "y": 557.25
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 557.25,
+            "width": 44,
+            "x": 404.5,
+            "y": 557.25
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 482,
+            "right": 526,
+            "top": 557.25,
+            "width": 44,
+            "x": 482,
+            "y": 557.25
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 557.25,
+            "width": 44,
+            "x": 404.5,
+            "y": 557.25
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 482,
+            "right": 526,
+            "top": 557.25,
+            "width": 44,
+            "x": 482,
+            "y": 557.25
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(51, 149, 214)",
+          "contrast": 6.41,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "thinking-dark-compact-unmerged-status-hidden-1793786072029-4.png",
+    "visualReview": "PENDING"
+  },
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": false,
+      "mode": "dark",
+      "palette": "bug320",
+      "statusVisible": false,
+      "t1": "#866bad",
+      "t2": "#2cafa0",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(134, 107, 173)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.720170546136085,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.55,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 11.45,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 11.45,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 11.45,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 11.45,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(252, 249, 242)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(134, 107, 173)",
+          "contrast": 4.72,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "bug320-dark-compact-unmerged-status-hidden-1793786085440-5.png",
+    "visualReview": "PENDING"
+  },
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": false,
+      "mode": "dark",
+      "palette": "owl",
+      "statusVisible": false,
+      "t1": "#04b7d1",
+      "t2": "#935ed6",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(4, 170, 194)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.534060931789408,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 5.72,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(219, 221, 223)",
+          "contrast": 11.44,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(219, 221, 223)",
+          "contrast": 11.44,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(4, 183, 209)",
+          "contrast": 4.73,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(219, 221, 223)",
+          "contrast": 11.44,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(4, 183, 209)",
+          "contrast": 4.73,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(219, 221, 223)",
+          "contrast": 11.44,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(4, 183, 209)",
+          "contrast": 4.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(219, 221, 223)",
+          "contrast": 11.44,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(4, 183, 209)",
+          "contrast": 4.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(219, 221, 223)",
+          "contrast": 11.44,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(4, 170, 194)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "owl-dark-compact-unmerged-status-hidden-1793786097592-6.png",
+    "visualReview": "PENDING"
+  },
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": false,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": false,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(41, 139, 204)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 5.659257563639097,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 11,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 557.25,
+            "width": 44,
+            "x": 404.5,
+            "y": 557.25
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 557.25,
+            "width": 44,
+            "x": 404.5,
+            "y": 557.25
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 482,
+            "right": 526,
+            "top": 557.25,
+            "width": 44,
+            "x": 482,
+            "y": 557.25
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 557.25,
+            "width": 44,
+            "x": 404.5,
+            "y": 557.25
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 573.25,
+            "height": 16,
+            "left": 482,
+            "right": 526,
+            "top": 557.25,
+            "width": 44,
+            "x": 482,
+            "y": 557.25
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(41, 139, 204)",
+          "contrast": 5.66,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "thinking-light-compact-unmerged-status-hidden-1793786116256-7.png",
+    "visualReview": "PENDING"
+  },
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": false,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": false,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(128, 100, 169)",
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.868298634981795,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.9,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 13.87,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 13.87,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 13.87,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 13.87,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(128, 100, 169)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "bug320-light-compact-unmerged-status-hidden-1793786132451-8.png",
+    "visualReview": "PENDING"
+  },
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": false,
+      "mode": "light",
+      "palette": "owl",
+      "statusVisible": false,
+      "t1": "#04aac2",
+      "t2": "#7735cc",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(4, 170, 194)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.534060931789408,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.74,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 13.27,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 13.27,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 13.27,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 13.27,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(4, 170, 194)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "owl-light-compact-unmerged-status-hidden-1793786147275-9.png",
+    "visualReview": "PENDING"
+  },
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": false,
+      "mode": "light",
+      "palette": "note",
+      "statusVisible": false,
+      "t1": "#0075de",
+      "t2": "#005bab",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(0, 117, 222)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.599301210920301,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 4.7,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(0, 117, 222)",
+          "contrast": 4.6,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "note-light-compact-unmerged-status-hidden-1793786222146-10.png",
+    "visualReview": "PENDING"
+  },
+  {
+    "actual": {
+      "density": "compact",
+      "documentTitle": "mini-vlook 文档数据库验收 20261104072951-fa33479",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": false,
+      "mode": "dark",
+      "palette": "note",
+      "statusVisible": false,
+      "t1": "#4395de",
+      "t2": "#3373ab",
+      "toolbarHeight": 28,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 0,
+              "right": 34,
+              "top": 28,
+              "width": 34,
+              "x": 0,
+              "y": 28
+            },
+            {
+              "bottom": 1080,
+              "height": 1052,
+              "left": 1886,
+              "right": 1920,
+              "top": 28,
+              "width": 34,
+              "x": 1886,
+              "y": 28
+            }
+          ],
+          "status": {
+            "bottom": 0,
+            "height": 0,
+            "left": 0,
+            "right": 0,
+            "top": 0,
+            "width": 0,
+            "x": 0,
+            "y": 0
+          }
+        },
+        "caption": {
+          "background": "rgb(67, 149, 222)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.592422083704637,
+          "sampleId": "barWorkspace"
+        },
+        "counter-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.44,
+          "rect": {
+            "bottom": 405,
+            "height": 22,
+            "left": 227.3125,
+            "right": 250,
+            "top": 383,
+            "width": 22.6875,
+            "x": 227.3125,
+            "y": 383
+          }
+        },
+        "database-current-tab": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-group-tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 404.5,
+            "right": 448.5,
+            "top": 555.75,
+            "width": 44,
+            "x": 404.5,
+            "y": 555.75
+          }
+        },
+        "database-tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 574.75,
+            "height": 19,
+            "left": 482,
+            "right": 526,
+            "top": 555.75,
+            "width": 44,
+            "x": 482,
+            "y": 555.75
+          }
+        },
+        "dock": {
+          "bottom": 1080,
+          "height": 1052,
+          "left": 0,
+          "right": 34,
+          "top": 28,
+          "width": 34,
+          "x": 0,
+          "y": 28
+        },
+        "document-current-tab": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 266,
+              "right": 270,
+              "top": 28,
+              "width": 4,
+              "x": 266,
+              "y": 28
+            },
+            "top": "0px"
+          },
+          {
+            "direction": "vertical",
+            "expected": 0,
+            "rect": {
+              "bottom": 1076,
+              "height": 1048,
+              "left": 1562,
+              "right": 1566,
+              "top": 28,
+              "width": 4,
+              "x": 1562,
+              "y": 28
+            },
+            "top": "0px"
+          }
+        ],
+        "tab-0": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 9.81,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 277,
+            "right": 331.046875,
+            "top": 33.5,
+            "width": 54.046875,
+            "x": 277,
+            "y": 33.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(236, 238, 239)",
+          "contrast": 14.38,
+          "rect": {
+            "bottom": 55.5,
+            "height": 22,
+            "left": 359.046875,
+            "right": 523.046875,
+            "top": 33.5,
+            "width": 164,
+            "x": 359.046875,
+            "y": 33.5
+          }
+        },
+        "toolbar": {
+          "bottom": 28,
+          "height": 28,
+          "left": 0,
+          "right": 1920,
+          "top": 0,
+          "width": 1920,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(67, 149, 222)",
+          "contrast": 6.59,
+          "rect": {
+            "bottom": 20.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 7.25,
+            "width": 48,
+            "x": 18,
+            "y": 7.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "note-dark-compact-unmerged-status-hidden-1793786243798-11.png",
+    "visualReview": "PENDING"
+  }
+]

@@ -1,0 +1,56 @@
+✖ MV-BUG-0020/0031/0032: 22 palettes have readable quiet actions, tab states and solid scoped grids (1945.2745ms)
+✔ MV-BUG-0031: actual popup lifetime marks only its trigger; command and input identity survive (738.3518ms)
+✔ MV-BUG-0032: selection, editable values, frozen surfaces and attribute colors remain distinct (550.9039ms)
+✔ MV-BUG-0023/0033: measured lines preserve hit areas across density, toolbar, mutation and unload (971.3523ms)
+✔ MV-BUG-0008: Note/Thinking switch and reload use distinct source colors and the original IDs (1059.3034ms)
+✔ MV-BUG-0031/32/33: new runtime gates reject absent required targets and invalid decoration (540.5878ms)
+✖ MV-BUG-0024/25: both sides 0/5/20/50 preserve one row and every original command is reachable (1523.0729ms)
+✔ MV-BUG-0025: custom input/select retain identity, values, focus and editing keys in the popup (792.2209ms)
+✔ MV-BUG-0025: nested plugin menu keeps its anchor, and Escape dismisses the inner popup first (596.4915ms)
+✔ MV-BUG-0025: dynamic deletion, user visibility, resize and unload restore only surviving controls (781.176ms)
+✔ MV-BUG-0025: keyboard traversal preserves order, supports div commands, and cleans temporary attributes (463.4463ms)
+✔ MV-BUG-0022/23/24: menu child surfaces, panel joins and ordinary/custom toolbar styles (504.4986ms)
+✔ MV-BUG-0026: arbitrary status/dock nodes, full/partial hidden status, and scrolling without collisions (609.3948ms)
+✔ MV-BUG-0029/30: content views stay readable in 22 palettes, and theme commands use native overflow (1508.6649ms)
+✔ MV-BUG-0027: absent prerequisites, occlusion, bounds and collisions are real audit failures (430.4142ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 13
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8035.7824
+
+✖ failing tests:
+
+test at tools\tests\appearance-browser.test.mjs:42:1
+✖ MV-BUG-0020/0031/0032: 22 palettes have readable quiet actions, tab states and solid scoped grids (1945.2745ms)
+  AssertionError [ERR_ASSERTION]: bug320/dark: status foreground follows its own surface
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:57:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools\tests\shell-browser.test.mjs:38:1
+✖ MV-BUG-0024/25: both sides 0/5/20/50 preserve one row and every original command is reachable (1523.0729ms)
+  AssertionError [ERR_ASSERTION]: observer must settle
+  
+  3 !== 2
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/shell-browser.test.mjs:57:14)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
