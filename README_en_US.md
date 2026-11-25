@@ -12,9 +12,12 @@
 2. 集市的主题里，每个主题都有我喜欢的点。
 3. 有些自己想要的小众功能，但集市里的主题没有。
 
+
+> The VLOOK13 Render and Parse toolbar buttons have been removed. Use `Ctrl+Alt+0` to toggle automatic parsing and `Ctrl+0` to render all VLOOK13 labels on the current page. On macOS, use `⌘` instead of `Ctrl`. Automatic parsing is enabled by default.
+
 # mini-vlook现在有什么
 
-1. 8 种配色方案随心切换:  *​`bug320配色`​*​、*​`Fancy配色`​*​、*​`Geek配色`​*​、*​`Hope配色`​*​、*​`Joint配色`​*​、*​`Owl配色`​*​、*​`Solaris配色`​*​、*​`Thinking配色`​*
+1. 11 palettes: Bug320, Aurora, Frost, Fancy, Geek, Hope, Joint, Owl, Note, Solaris and Thinking.
 2. Siyuan主界面优化：仿OneNote主题彩虹文档树、大纲列表自动编号、仿Savor主题现代化的底栏、仿OneNote软件标签页样式；
 3. VLOOK27新版语法（推荐）：*​`微章`​*​ <kbd>CTRL</kbd>​+<kbd>W</kbd>​、*​`微章-复选框`​*​、*​`微章-计数任务`​*​、*​`注音`​*​<kbd>CTRL</kbd>​+<kbd>I</kbd>​+<kbd>H</kbd>​、*​`刮刮卡`​*​ <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>C</kbd>​、*​`进度条`​*​ <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>B</kbd>​、*​`步骤条`​*​<kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>S</kbd>​
 
@@ -286,6 +289,21 @@
 ‍
 
 ​![image](assets/image-20250128204954-i32xbwq.png)​
+
+# Changes
+
+## 3.7.5 (2026-11-03)
+
+- Restore host tab geometry and remove the 9px sidebar/editor offset with the hidden toolbar. Follow the host's 42px standard and 34px compact rows without selected-tab height jumps.
+- Use transparent idle tabs and theme buttons, with coordinated hover, selection and focus backgrounds and readable foregrounds. Preserve native caption colors and document textures.
+- Validation: 15 automated tests and 22 browser palette/mode top-bar and menu checks passed, with real settings, split editors, native 125% zoom and detached-window checks. Appearance was restored; restoration of the exact original native window size remains unverified. See the [test report](docs/notes/20261103_详细设计_顶部协调/功能测试报告_20261103.md) for coverage and limitations.
+
+## 3.7.4 (2026-11-03)
+
+- Restore host toolbar layouts, solid tab backgrounds and readable native window controls.
+- Show all 11 palettes in a keyboard accessible popup, including in detached windows. Apply styles only after successful loading, preserve the previous palette on failure, and save each successful selection once.
+- Update source colors and readable keycaps, tabs, settings, selected options and switch focus indicators while retaining Owl's historical palette.
+- Validation: 13 automated tests passed; Computer Use covered all 11 palettes in both modes in the browser, plus native and detached window compatibility, 1920×1080/1280×720 and 125% zoom. See the [test report](docs/notes/20261103_详细设计_布局与配色/功能测试报告_20261103.md) for exact coverage and evidence.
 
 # 参考/感谢
 

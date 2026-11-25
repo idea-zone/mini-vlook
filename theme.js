@@ -80,6 +80,10 @@ window.theme.log = (...args) => {
 
 /** 清除样式 **/
 window.destroyTheme = () => {
+  window.theme?.destroyContentStyle?.();
+  window.theme?.destroyShellLayout?.();
+  window.theme?.destroyOverflow?.();
+  window.theme?.destroyPalette?.();
   // 删除主题加载的额外样式
   var Sremove = document.querySelectorAll('[id^="theme-color-style"]');
   Sremove.forEach(function (Sremove) {

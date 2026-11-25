@@ -6,6 +6,10 @@ import { ClickMonitor } from "./theme-load-menubutton.js";
 import { VLookPluginEnter, setWzLabel } from "./theme-vlook-plugin.js";
 import {RenderVLook13} from "./vlook13/codelabel-custom.js"
 import { ThemeDialog } from "./ThemeDialog.js";
+import { mountToolbarOverflow } from "./toolbar-overflow.js";
+import { mountShellLayout } from "./shell-layout.js";
+import { mountContentStyle } from "./content-style.js";
+import { mountNotebookColors } from "./notebook-colors.js";
 
 export var config = {
   theme:{
@@ -68,16 +72,20 @@ function sanitizeMiniVlookConfig(v) {
  */
 获取文件Savor("/data/snippets/MiniVlook.config.json", async (v) => {
   let funs = () => {
-    setTimeout(() => {
+    setTimeout(async () => {
       const env = window.theme?.env;
       if (env?.isMobileLike || isPhone()) {
         window.theme?.log?.("skip desktop init on mobile", env);
         return;
       }
 
-      safeInit("applySavedThemeEffects", () => applySavedThemeEffects());
+      await safeInit("applySavedThemeEffects", () => applySavedThemeEffects());
       safeInit("themeButton", () => themeButton({ applySaved: false }));
+      safeInit("contentStyle", () => mountContentStyle());
       safeInit("appendToolbarBtn", () => appendToolbarBtn());
+      safeInit("toolbarOverflow", () => mountToolbarOverflow());
+      safeInit("shellLayout", () => mountShellLayout());
+      safeInit("notebookColors", () => mountNotebookColors());
 
       safeInit("selectionchange.appendToolbarBtn", () => {
         window.theme?.addEventListener?.(document, "selectionchange", async () => {

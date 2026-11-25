@@ -58,6 +58,12 @@
 /*@import url(./styles/custom-plugin13/tab-bqe.css);*/
 @import url(./styles/custom-plugin13/codelabel-pg.css);
 @import url(./styles/custom-plugin13/mult-tag-lv.css);
+@import url(./styles/v-dock-shell.css);
+@import url(./styles/v-ui-surfaces.css);
+@import url(./styles/v-management-surfaces.css);
+@import url(./styles/v-control-states.css);
+/* VLOOK content surfaces; paper texture has a separate opt-in attribute. */
+@import url(./styles/vlook-content.css);
 
 
 
