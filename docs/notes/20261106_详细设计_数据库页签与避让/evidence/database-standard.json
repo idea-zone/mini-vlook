@@ -1,0 +1,115 @@
+{
+  "failures": [],
+  "measurements": {
+    "database-current-tab": {
+      "color": "rgb(38, 119, 112)",
+      "contrast": 4.69,
+      "rect": {
+        "bottom": 264.9375,
+        "height": 19,
+        "left": 452.5,
+        "right": 496.5,
+        "top": 245.9375,
+        "width": 44,
+        "x": 452.5,
+        "y": 245.9375
+      }
+    },
+    "database-group-tab-0": {
+      "color": "rgb(38, 119, 112)",
+      "contrast": 4.69,
+      "rect": {
+        "bottom": 264.9375,
+        "height": 19,
+        "left": 452.5,
+        "right": 496.5,
+        "top": 245.9375,
+        "width": 44,
+        "x": 452.5,
+        "y": 245.9375
+      }
+    },
+    "databaseGutter": {
+      "expected": 12,
+      "left": 12,
+      "right": 12
+    },
+    "document-current-tab": {
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.83,
+      "policy": "requested-white-toolbar",
+      "rect": {
+        "bottom": 31.5,
+        "height": 22,
+        "left": 717.234375,
+        "right": 803.234375,
+        "top": 9.5,
+        "width": 86,
+        "x": 717.234375,
+        "y": 9.5
+      }
+    },
+    "document-group-tab-0": {
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.87,
+      "policy": "requested-white-toolbar",
+      "rect": {
+        "bottom": 31.5,
+        "height": 22,
+        "left": 314,
+        "right": 400,
+        "top": 9.5,
+        "width": 86,
+        "x": 314,
+        "y": 9.5
+      }
+    },
+    "document-group-tab-1": {
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.87,
+      "policy": "requested-white-toolbar",
+      "rect": {
+        "bottom": 31.5,
+        "height": 22,
+        "left": 457.234375,
+        "right": 557.234375,
+        "top": 9.5,
+        "width": 100,
+        "x": 457.234375,
+        "y": 9.5
+      }
+    },
+    "document-group-tab-2": {
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.87,
+      "policy": "requested-white-toolbar",
+      "rect": {
+        "bottom": 31.5,
+        "height": 22,
+        "left": 587.234375,
+        "right": 687.234375,
+        "top": 9.5,
+        "width": 100,
+        "x": 587.234375,
+        "y": 9.5
+      }
+    },
+    "document-group-tab-3": {
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.83,
+      "policy": "requested-white-toolbar",
+      "rect": {
+        "bottom": 31.5,
+        "height": 22,
+        "left": 717.234375,
+        "right": 803.234375,
+        "top": 9.5,
+        "width": 86,
+        "x": 717.234375,
+        "y": 9.5
+      }
+    },
+    "tabActionGap": 16
+  },
+  "ok": true
+}

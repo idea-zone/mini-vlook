@@ -1,0 +1,43 @@
+{
+  "actual": {
+    "density": "standard",
+    "documentTitle": "内容块类型",
+    "dpr": 1,
+    "height": 720,
+    "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+    "mergedToolbar": true,
+    "mode": "light",
+    "palette": "bug320",
+    "statusVisible": true,
+    "t1": "#8064a9",
+    "t2": "#2aa899",
+    "toolbarHeight": 42,
+    "viewportScale": 1,
+    "width": 1280,
+    "zoom": "1"
+  },
+  "view": {
+    "docks": [
+      "file",
+      "tag"
+    ],
+    "editors": [
+      {
+        "rect": {
+          "bottom": 688,
+          "height": 604,
+          "left": 306,
+          "right": 1228,
+          "top": 84,
+          "width": 922,
+          "x": 306,
+          "y": 84
+        },
+        "scroll": 44
+      }
+    ],
+    "right": [
+      0
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "doc": "内容块类型",
+  "docks": [
+    "file",
+    "tag",
+    "agentChat"
+  ],
+  "right": [
+    311
+  ],
+  "scroll": [
+    44,
+    0
+  ]
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "name": "dock-minimum",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "tabActionGap": 142.5
+      },
+      "ok": true
+    },
+    "actual": {
+      "height": 720,
+      "reserve": [
+        {
+          "host": "",
+          "reserve": "0px"
+        }
+      ],
+      "rightDock": {
+        "bottom": 688,
+        "height": 646,
+        "left": 977,
+        "right": 1228,
+        "top": 42,
+        "width": 251,
+        "x": 977,
+        "y": 42
+      },
+      "width": 1280
+    },
+    "file": "dock-minimum-1793956023159-30.jpg"
+  },
+  {
+    "name": "dock-wide",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "tabActionGap": 517.40625
+      },
+      "ok": true
+    },
+    "actual": {
+      "height": 720,
+      "reserve": [
+        {
+          "host": "",
+          "reserve": "0px"
+        }
+      ],
+      "rightDock": {
+        "bottom": 688,
+        "height": 646,
+        "left": 602,
+        "right": 1228,
+        "top": 42,
+        "width": 626,
+        "x": 602,
+        "y": 42
+      },
+      "width": 1280
+    },
+    "file": "dock-wide-1793956032652-31.jpg"
+  },
+  {
+    "name": "dock-closed",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "tabActionGap": 16
+      },
+      "ok": true
+    },
+    "actual": {
+      "height": 720,
+      "reserve": [
+        {
+          "host": "120.5px",
+          "reserve": "128.5px"
+        }
+      ],
+      "rightDock": {
+        "bottom": 688,
+        "height": 646,
+        "left": 1228,
+        "right": 1228,
+        "top": 42,
+        "width": 0,
+        "x": 1228,
+        "y": 42
+      },
+      "width": 1280
+    },
+    "file": "dock-closed-1793956034044-32.jpg"
+  },
+  {
+    "name": "1920-compact-dock",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "tabActionGap": 508.5
+      },
+      "ok": true
+    },
+    "actual": {
+      "height": 1080,
+      "reserve": [
+        {
+          "host": "",
+          "reserve": "0px"
+        }
+      ],
+      "rightDock": {
+        "bottom": 1052,
+        "height": 1018,
+        "left": 1250,
+        "right": 1876,
+        "top": 34,
+        "width": 626,
+        "x": 1250,
+        "y": 34
+      },
+      "width": 1920
+    },
+    "file": "1920-compact-dock-1793956547181-33.jpg"
+  },
+  {
+    "name": "1920-standard-nonmerged",
+    "audit": {
+      "failures": [],
+      "measurements": {},
+      "ok": true
+    },
+    "actual": {
+      "height": 1080,
+      "reserve": [
+        {
+          "host": "",
+          "reserve": "0px"
+        }
+      ],
+      "rightDock": {
+        "bottom": 1048,
+        "height": 1016,
+        "left": 1252,
+        "right": 1878,
+        "top": 32,
+        "width": 626,
+        "x": 1252,
+        "y": 32
+      },
+      "width": 1920
+    },
+    "file": "1920-standard-nonmerged-1793956667693-34.jpg"
+  },
+  {
+    "name": "1920-standard-dock320",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "tabActionGap": 211.5
+      },
+      "ok": true
+    },
+    "actual": {
+      "height": 1080,
+      "reserve": [
+        {
+          "host": "",
+          "reserve": "0px"
+        }
+      ],
+      "rightDock": {
+        "bottom": 1048,
+        "height": 1006,
+        "left": 1548,
+        "right": 1868,
+        "top": 42,
+        "width": 320,
+        "x": 1548,
+        "y": 42
+      },
+      "width": 1920
+    },
+    "file": "1920-standard-dock320-1793956755376-35.jpg"
+  }
+]

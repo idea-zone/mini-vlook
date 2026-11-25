@@ -1,0 +1,3113 @@
+{
+  "scope": "Document selected tabs; full images saved, top-tab visual review, 7 full rechecks. Not all content/settings acceptance.",
+  "rows": [
+    {
+      "id": "Bug320",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "bug320",
+        "statusVisible": true,
+        "t1": "#8064a9",
+        "t2": "#2aa899",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(38, 119, 112)",
+            "contrast": 4.69,
+            "rect": {
+              "bottom": 3400.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3381.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3381.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(38, 119, 112)",
+            "contrast": 4.69,
+            "rect": {
+              "bottom": 3400.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3381.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3381.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.83,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.87,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.87,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.87,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.83,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 192.5
+        },
+        "ok": true
+      },
+      "file": "Bug320-light-tabs-1793952664372-2.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Aurora",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "Aurora",
+        "statusVisible": true,
+        "t1": "#d08770",
+        "t2": "#b48ead",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(120, 102, 124)",
+            "contrast": 4.87,
+            "rect": {
+              "bottom": 3226.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3207.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3207.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(120, 102, 124)",
+            "contrast": 4.87,
+            "rect": {
+              "bottom": 3226.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3207.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3207.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.75,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.84,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.84,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.84,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.75,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 16
+        },
+        "ok": true
+      },
+      "file": "Aurora-light-full-recheck-1793957123477-36.jpg",
+      "visualReview": "REVIEWED full viewport; document tab focus",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Frost",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "Frost",
+        "statusVisible": true,
+        "t1": "#81a1c1",
+        "t2": "#97b87a",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(120, 102, 124)",
+            "contrast": 5.13,
+            "rect": {
+              "bottom": 3400.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3381.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3381.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(120, 102, 124)",
+            "contrast": 5.13,
+            "rect": {
+              "bottom": 3400.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3381.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3381.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.75,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.69,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.69,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.69,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.75,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Frost-light-tabs-1793952671709-4.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Fancy",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "fancy",
+        "statusVisible": true,
+        "t1": "#d97757",
+        "t2": "#629987",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(76, 115, 101)",
+            "contrast": 4.76,
+            "rect": {
+              "bottom": 3244.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3225.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3225.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(76, 115, 101)",
+            "contrast": 4.76,
+            "rect": {
+              "bottom": 3244.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3225.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3225.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.99,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.12,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.12,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.12,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.99,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 16
+        },
+        "ok": true
+      },
+      "file": "Fancy-light-full-recheck-1793957128327-37.jpg",
+      "visualReview": "REVIEWED full viewport; document tab focus",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Geek",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "geek",
+        "statusVisible": true,
+        "t1": "#07c160",
+        "t2": "#6467ef",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(90, 94, 209)",
+            "contrast": 4.77,
+            "rect": {
+              "bottom": 3244.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3225.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3225.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(90, 94, 209)",
+            "contrast": 4.77,
+            "rect": {
+              "bottom": 3244.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3225.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3225.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.02,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.38,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.38,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.38,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.02,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 16
+        },
+        "ok": true
+      },
+      "file": "Geek-light-full-recheck-1793957132754-38.jpg",
+      "visualReview": "REVIEWED full viewport; document tab focus",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Hope",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "hope",
+        "statusVisible": true,
+        "t1": "#0b50d9",
+        "t2": "#77c750",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(90, 94, 209)",
+            "contrast": 5.31,
+            "rect": {
+              "bottom": 3391.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3374.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3374.1875
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(90, 94, 209)",
+            "contrast": 5.31,
+            "rect": {
+              "bottom": 3391.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3374.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3374.1875
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.02,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 6.64,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 6.64,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 6.64,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.02,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Hope-light-tabs-1793952682800-7.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Joint",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "joint",
+        "statusVisible": true,
+        "t1": "#fabb0c",
+        "t2": "#6464d1",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(100, 100, 209)",
+            "contrast": 4.74,
+            "rect": {
+              "bottom": 3244.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3225.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3225.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(100, 100, 209)",
+            "contrast": 4.74,
+            "rect": {
+              "bottom": 3244.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3225.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3225.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 5.04,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 8.26,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 8.26,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 8.26,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 5.04,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 16
+        },
+        "ok": true
+      },
+      "file": "Joint-light-full-recheck-1793957154119-39.jpg",
+      "visualReview": "REVIEWED full viewport; document tab focus",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Owl",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "owl",
+        "statusVisible": true,
+        "t1": "#04aac2",
+        "t2": "#7735cc",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(100, 100, 209)",
+            "contrast": 4.9,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(100, 100, 209)",
+            "contrast": 4.9,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.63,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.79,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.79,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.79,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.63,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Owl-light-tabs-1793954325556-15.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Note",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "note",
+        "statusVisible": true,
+        "t1": "#0075de",
+        "t2": "#005bab",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(119, 53, 204)",
+            "contrast": 6.63,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(119, 53, 204)",
+            "contrast": 6.63,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(28, 30, 31)",
+            "contrast": 16.73,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 17.89,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 17.89,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 17.89,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(28, 30, 31)",
+            "contrast": 16.73,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Note-light-tabs-1793954328528-16.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Solaris",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "solaris",
+        "statusVisible": true,
+        "t1": "#b24d7a",
+        "t2": "#6868b0",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(0, 91, 171)",
+            "contrast": 6.41,
+            "rect": {
+              "bottom": 3431.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3414.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3414.1875
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(0, 91, 171)",
+            "contrast": 6.41,
+            "rect": {
+              "bottom": 3431.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3414.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3414.1875
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.19,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.96,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.96,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.96,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.19,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Solaris-light-tabs-1793954331449-17.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Thinking",
+      "mode": "light",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+        "mergedToolbar": true,
+        "mode": "light",
+        "palette": "thinking",
+        "statusVisible": true,
+        "t1": "#298bcc",
+        "t2": "#27c2bd",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(101, 101, 170)",
+            "contrast": 5.26,
+            "rect": {
+              "bottom": 3381.109375,
+              "height": 16,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3365.109375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3365.109375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(101, 101, 170)",
+            "contrast": 5.26,
+            "rect": {
+              "bottom": 3381.109375,
+              "height": 16,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3365.109375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3365.109375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.19,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.71,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.71,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.71,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.19,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Thinking-light-tabs-1793952891565-12.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Bug320",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "bug320",
+        "statusVisible": true,
+        "t1": "#866bad",
+        "t2": "#2cafa0",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(44, 175, 160)",
+            "contrast": 5.83,
+            "rect": {
+              "bottom": 3288.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3269.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3269.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(44, 175, 160)",
+            "contrast": 5.83,
+            "rect": {
+              "bottom": 3288.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3269.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3269.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.92,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.45,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.45,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.45,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.92,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 16
+        },
+        "ok": true
+      },
+      "file": "Bug320-dark-full-recheck-1793957163788-40.jpg",
+      "visualReview": "REVIEWED full viewport; document tab focus",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Aurora",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "Aurora",
+        "statusVisible": true,
+        "t1": "#d08770",
+        "t2": "#b48ead",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(44, 175, 160)",
+            "contrast": 4.61,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(44, 175, 160)",
+            "contrast": 4.61,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.75,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.84,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.84,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.84,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.75,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Aurora-dark-tabs-1793955383863-19.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Frost",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "Frost",
+        "statusVisible": true,
+        "t1": "#88c0d0",
+        "t2": "#97b87a",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(191, 159, 185)",
+            "contrast": 5.28,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(191, 159, 185)",
+            "contrast": 5.28,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.69,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.69,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Frost-dark-tabs-1793955386984-20.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Fancy",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "fancy",
+        "statusVisible": true,
+        "t1": "#d97757",
+        "t2": "#629987",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(151, 184, 122)",
+            "contrast": 7.92,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(151, 184, 122)",
+            "contrast": 7.92,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.99,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.12,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.12,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.12,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.99,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Fancy-dark-tabs-1793955390026-21.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Geek",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "geek",
+        "statusVisible": true,
+        "t1": "#e1ebe6",
+        "t2": "#6467ef",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(150, 154, 242)",
+            "contrast": 4.85,
+            "rect": {
+              "bottom": 3288.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3269.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3269.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(150, 154, 242)",
+            "contrast": 4.85,
+            "rect": {
+              "bottom": 3288.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3269.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3269.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.02,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.38,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.38,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.38,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 5.02,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 16
+        },
+        "ok": true
+      },
+      "file": "Geek-dark-full-recheck-1793957172798-42.jpg",
+      "visualReview": "REVIEWED full viewport; document tab focus",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Hope",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "hope",
+        "statusVisible": true,
+        "t1": "#2469f3",
+        "t2": "#85c763",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(150, 154, 242)",
+            "contrast": 6.54,
+            "rect": {
+              "bottom": 3435.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3418.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3418.1875
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(150, 154, 242)",
+            "contrast": 6.54,
+            "rect": {
+              "bottom": 3435.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3418.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3418.1875
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 5.18,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 6.64,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 6.64,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 6.64,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 5.18,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Hope-dark-tabs-1793955397912-23.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Joint",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "joint",
+        "statusVisible": true,
+        "t1": "#f0b30c",
+        "t2": "#7171d5",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(138, 138, 218)",
+            "contrast": 4.8,
+            "rect": {
+              "bottom": 3288.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3269.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3269.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(138, 138, 218)",
+            "contrast": 4.8,
+            "rect": {
+              "bottom": 3288.9375,
+              "height": 19,
+              "left": 452.5,
+              "right": 496.5,
+              "top": 3269.9375,
+              "width": 44,
+              "x": 452.5,
+              "y": 3269.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 5.39,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 8.26,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 8.26,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 8.26,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(48, 42, 29)",
+            "contrast": 5.39,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 16
+        },
+        "ok": true
+      },
+      "file": "Joint-dark-full-recheck-1793957167990-41.jpg",
+      "visualReview": "REVIEWED full viewport; document tab focus",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Owl",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "owl",
+        "statusVisible": true,
+        "t1": "#04b7d1",
+        "t2": "#935ed6",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(138, 138, 218)",
+            "contrast": 4.99,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(138, 138, 218)",
+            "contrast": 4.99,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.96,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.79,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.79,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 2.79,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.96,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Owl-dark-tabs-1793955457692-25.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Note",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "note",
+        "statusVisible": true,
+        "t1": "#4395de",
+        "t2": "#3373ab",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(169, 132, 217)",
+            "contrast": 5.57,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(169, 132, 217)",
+            "contrast": 5.57,
+            "rect": {
+              "bottom": 3444.9375,
+              "height": 19,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3425.9375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3425.9375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(236, 238, 239)",
+            "contrast": 14.38,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 11.42,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 11.42,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 11.42,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(236, 238, 239)",
+            "contrast": 14.38,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Note-dark-tabs-1793955461765-26.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Solaris",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "solaris",
+        "statusVisible": true,
+        "t1": "#b85b85",
+        "t2": "#7272b5",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(107, 152, 191)",
+            "contrast": 4.92,
+            "rect": {
+              "bottom": 3431.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3414.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3414.1875
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(107, 152, 191)",
+            "contrast": 4.92,
+            "rect": {
+              "bottom": 3431.1875,
+              "height": 17,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3414.1875,
+              "width": 44,
+              "x": 380.5,
+              "y": 3414.1875
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 4.69,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 4.87,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 4.87,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 4.87,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(0, 0, 0)",
+            "contrast": 4.69,
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Solaris-dark-tabs-1793955466001-27.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "id": "Thinking",
+      "mode": "dark",
+      "actual": {
+        "density": "standard",
+        "documentTitle": "内容块类型",
+        "dpr": 1,
+        "height": 720,
+        "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+        "mergedToolbar": true,
+        "mode": "dark",
+        "palette": "thinking",
+        "statusVisible": true,
+        "t1": "#3395d6",
+        "t2": "#27c2bd",
+        "toolbarHeight": 42,
+        "viewportScale": 1,
+        "width": 1280,
+        "zoom": "1"
+      },
+      "audit": {
+        "failures": [],
+        "measurements": {
+          "database-current-tab": {
+            "color": "rgb(149, 147, 196)",
+            "contrast": 5.78,
+            "rect": {
+              "bottom": 3425.109375,
+              "height": 16,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3409.109375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3409.109375
+            }
+          },
+          "database-group-tab-0": {
+            "color": "rgb(149, 147, 196)",
+            "contrast": 5.78,
+            "rect": {
+              "bottom": 3425.109375,
+              "height": 16,
+              "left": 380.5,
+              "right": 424.5,
+              "top": 3409.109375,
+              "width": 44,
+              "x": 380.5,
+              "y": 3409.109375
+            }
+          },
+          "databaseGutter": {
+            "expected": 12,
+            "left": 12,
+            "right": 12
+          },
+          "document-current-tab": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.61,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-0": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.28,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 314,
+              "right": 400,
+              "top": 9.5,
+              "width": 86,
+              "x": 314,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-1": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.28,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 457.234375,
+              "right": 557.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 457.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-2": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 3.28,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 587.234375,
+              "right": 687.234375,
+              "top": 9.5,
+              "width": 100,
+              "x": 587.234375,
+              "y": 9.5
+            }
+          },
+          "document-group-tab-3": {
+            "color": "rgb(255, 255, 255)",
+            "contrast": 4.61,
+            "policy": "requested-white-toolbar",
+            "rect": {
+              "bottom": 31.5,
+              "height": 22,
+              "left": 717.234375,
+              "right": 803.234375,
+              "top": 9.5,
+              "width": 86,
+              "x": 717.234375,
+              "y": 9.5
+            }
+          },
+          "tabActionGap": 202.5
+        },
+        "ok": true
+      },
+      "file": "Thinking-dark-tabs-1793955470254-28.jpg",
+      "visualReview": "REVIEWED top tabs",
+      "image": {
+        "format": "jpg",
+        "width": 1280,
+        "height": 720
+      }
+    }
+  ],
+  "rawCount": 35,
+  "passed": 22
+}

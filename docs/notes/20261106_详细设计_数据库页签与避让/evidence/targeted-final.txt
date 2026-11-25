@@ -1,0 +1,10 @@
+✔ MV-BUG-0044/0020: database gutters and distinct current document tiles adapt in 22 palettes (5733.8679ms)
+✔ MV-BUG-0045: tab switch tracks real toolbar controls across dock widths, density and unload (1401.9297ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7949.0812

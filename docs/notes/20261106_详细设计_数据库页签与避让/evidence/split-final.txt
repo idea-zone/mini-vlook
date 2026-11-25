@@ -1,0 +1,9 @@
+✔ MV-BUG-0045: tab switch tracks real toolbar controls across dock widths, density and unload (2301.8432ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3037.2413

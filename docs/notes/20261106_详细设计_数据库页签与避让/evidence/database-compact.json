@@ -1,0 +1,12 @@
+{
+  "failures": [],
+  "measurements": {
+    "databaseGutter": {
+      "expected": 8,
+      "left": 8,
+      "right": 8
+    },
+    "tabActionGap": 15.15625
+  },
+  "ok": true
+}
