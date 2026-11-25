@@ -1,0 +1,21 @@
+✔ final source definitions and dark scope override earlier values (1.5568ms)
+✔ data URLs, quoted structural characters and comments survive replacement (1.1897ms)
+✔ old truncated URL tails are rejected instead of passing partial values (0.6222ms)
+✔ all shipped palettes have balanced syntax and complete bitmap values (52.6175ms)
+✔ default, real labels, keyboard navigation, same selection, outside close and viewport scrolling (2129.2592ms)
+✔ successful selection saves one complete snapshot and reload restores it (809.9371ms)
+✔ CSS load failure and stale completion preserve the active theme; last request wins (581.3596ms)
+✔ a stalled stylesheet times out without changing colors or config and can be retried (10711.7871ms)
+✔ serialized writes, failed persistence retry and lifecycle cleanup (806.7341ms)
+✔ runtime checks reject missing settings, content samples, obscured and overflowing menus (728.6638ms)
+✔ 11 palettes × 2 modes resolve source colors, readable menu and keycaps in Chromium (12624.0019ms)
+✔ detached title bar keeps host density and readable tabs in every palette and mode (2185.3549ms)
+✔ delayed detached toolbar mounts once and unloading cancels the pending observer (528.668ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32097.7578

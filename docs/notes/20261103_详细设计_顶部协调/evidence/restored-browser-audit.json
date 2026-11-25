@@ -1,0 +1,230 @@
+{
+  "failures": [],
+  "measurements": {
+    "caption": {
+      "background": "rgb(208, 135, 112)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 7.381538937913989,
+      "sampleId": "barWorkspace"
+    },
+    "counter-0": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 602,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 580,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 580
+      }
+    },
+    "counter-1": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 631,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 609,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 609
+      }
+    },
+    "counter-10": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 892,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 870,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 870
+      }
+    },
+    "counter-2": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 660,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 638,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 638
+      }
+    },
+    "counter-3": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 689,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 667,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 667
+      }
+    },
+    "counter-4": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 718,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 696,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 696
+      }
+    },
+    "counter-5": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 747,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 725,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 725
+      }
+    },
+    "counter-6": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 776,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 754,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 754
+      }
+    },
+    "counter-7": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 805,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 783,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 783
+      }
+    },
+    "counter-8": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 834,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 812,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 812
+      }
+    },
+    "counter-9": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.35,
+      "rect": {
+        "bottom": 863,
+        "height": 22,
+        "left": 235.3125,
+        "right": 258,
+        "top": 841,
+        "width": 22.6875,
+        "x": 235.3125,
+        "y": 841
+      }
+    },
+    "dock": {
+      "bottom": 714,
+      "height": 672,
+      "left": 0,
+      "right": 42,
+      "top": 42,
+      "width": 42,
+      "x": 0,
+      "y": 42
+    },
+    "frontend": "browser-desktop",
+    "tab-0": {
+      "color": "rgb(0, 0, 0)",
+      "contrast": 9.24,
+      "rect": {
+        "bottom": 31.5,
+        "height": 22,
+        "left": 313.234375,
+        "right": 413.234375,
+        "top": 9.5,
+        "width": 100,
+        "x": 313.234375,
+        "y": 9.5
+      }
+    },
+    "toolbar": {
+      "bottom": 42,
+      "height": 42,
+      "left": 0,
+      "right": 1280,
+      "top": 0,
+      "width": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "topAlignment": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 714,
+          "height": 672,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "workspace-label": {
+      "color": "rgb(208, 135, 112)",
+      "contrast": 7.38,
+      "rect": {
+        "bottom": 27.75,
+        "height": 13.5,
+        "left": 18,
+        "right": 66,
+        "top": 14.25,
+        "width": 48,
+        "x": 18,
+        "y": 14.25
+      }
+    }
+  },
+  "ok": true
+}

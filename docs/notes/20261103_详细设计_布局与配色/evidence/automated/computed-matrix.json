@@ -1,0 +1,3874 @@
+[
+  {
+    "palette": "bug320",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.16,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.16,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(31, 28, 35)",
+        "contrast": 13.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "bug320",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.75,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.75,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(252, 249, 242)",
+        "contrast": 11.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "Aurora",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.41,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.41,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "Aurora",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.41,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 7.41,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "Frost",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(46, 52, 64)",
+        "contrast": 10.64,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "Frost",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.45,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(252, 252, 253)",
+        "contrast": 11.14,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "fancy",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 6.43,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 6.43,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(26, 25, 21)",
+        "contrast": 12.7,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "fancy",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 6.43,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 6.43,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(250, 249, 245)",
+        "contrast": 6.74,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "geek",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.73,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.73,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(36, 42, 40)",
+        "contrast": 10.06,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "geek",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.73,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.73,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(244, 250, 248)",
+        "contrast": 6.94,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "hope",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 10.07,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 10.07,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "hope",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 10.35,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 10.35,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "joint",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 4.9,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 4.9,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "joint",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 5.03,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 5.03,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "owl",
+    "mode": "light",
+    "compared": 0,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 6.63,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 6.63,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(34, 36, 38)",
+        "contrast": 13.27,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "owl",
+    "mode": "dark",
+    "compared": 0,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(219, 221, 223)",
+        "contrast": 8.39,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "note",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 6.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 6.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "note",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 5.02,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 5.02,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "solaris",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 5.01,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(255, 255, 255)",
+        "contrast": 5.01,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(43, 36, 47)",
+        "contrast": 9.82,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "solaris",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.79,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 4.79,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(254, 247, 239)",
+        "contrast": 8.87,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "thinking",
+    "mode": "light",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.54,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(28, 30, 31)",
+        "contrast": 14.26,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.54,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  },
+  {
+    "palette": "thinking",
+    "mode": "dark",
+    "compared": 7,
+    "ok": true,
+    "measurements": {
+      "menu": {
+        "rect": {
+          "x": 957.34375,
+          "y": 37,
+          "width": 176,
+          "height": 338,
+          "top": 37,
+          "right": 1133.34375,
+          "bottom": 375,
+          "left": 957.34375
+        },
+        "scrollHeight": 338,
+        "clientHeight": 338
+      },
+      "mvButtonBug320": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.54,
+        "rect": {
+          "x": 961.34375,
+          "y": 41,
+          "width": 168,
+          "height": 30,
+          "top": 41,
+          "right": 1129.34375,
+          "bottom": 71,
+          "left": 961.34375
+        }
+      },
+      "mvButtonAurora": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 71,
+          "width": 168,
+          "height": 30,
+          "top": 71,
+          "right": 1129.34375,
+          "bottom": 101,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFrost": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 101,
+          "width": 168,
+          "height": 30,
+          "top": 101,
+          "right": 1129.34375,
+          "bottom": 131,
+          "left": 961.34375
+        }
+      },
+      "mvButtonFancy": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 131,
+          "width": 168,
+          "height": 30,
+          "top": 131,
+          "right": 1129.34375,
+          "bottom": 161,
+          "left": 961.34375
+        }
+      },
+      "mvButtonGeek": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 161,
+          "width": 168,
+          "height": 30,
+          "top": 161,
+          "right": 1129.34375,
+          "bottom": 191,
+          "left": 961.34375
+        }
+      },
+      "mvButtonHope": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 191,
+          "width": 168,
+          "height": 30,
+          "top": 191,
+          "right": 1129.34375,
+          "bottom": 221,
+          "left": 961.34375
+        }
+      },
+      "mvButtonJoint": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 221,
+          "width": 168,
+          "height": 30,
+          "top": 221,
+          "right": 1129.34375,
+          "bottom": 251,
+          "left": 961.34375
+        }
+      },
+      "mvButtonOwl": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 251,
+          "width": 168,
+          "height": 30,
+          "top": 251,
+          "right": 1129.34375,
+          "bottom": 281,
+          "left": 961.34375
+        }
+      },
+      "mvButtonNote": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 281,
+          "width": 168,
+          "height": 30,
+          "top": 281,
+          "right": 1129.34375,
+          "bottom": 311,
+          "left": 961.34375
+        }
+      },
+      "mvButtonSolaris": {
+        "color": "rgb(236, 238, 239)",
+        "contrast": 9.81,
+        "rect": {
+          "x": 961.34375,
+          "y": 311,
+          "width": 168,
+          "height": 30,
+          "top": 311,
+          "right": 1129.34375,
+          "bottom": 341,
+          "left": 961.34375
+        }
+      },
+      "mvButtonThinking": {
+        "color": "rgb(0, 0, 0)",
+        "contrast": 9.54,
+        "rect": {
+          "x": 961.34375,
+          "y": 341,
+          "width": 168,
+          "height": 30,
+          "top": 341,
+          "right": 1129.34375,
+          "bottom": 371,
+          "left": 961.34375
+        }
+      }
+    }
+  }
+]

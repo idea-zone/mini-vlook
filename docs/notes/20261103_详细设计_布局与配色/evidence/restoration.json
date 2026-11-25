@@ -1,0 +1,26 @@
+{
+  "paletteRestored": true,
+  "mode": 0,
+  "modeOS": true,
+  "hideToolbar": true,
+  "themeLight": "mini-vlook",
+  "themeDark": "mini-vlook",
+  "livePageReloadVerified": true,
+  "activePalette": "mvButtonAurora",
+  "browserViewportOverrideReset": true,
+  "nativeZoomPercent": 100,
+  "nativeWindowSize": {
+    "width": 1435,
+    "height": 1056
+  },
+  "temporaryDetachedWindowClosed": true,
+  "activeDocument": "请从这里开始",
+  "nativeCaptionVisible": true,
+  "verification": "SiYuan API readback plus Computer Use after UI reload",
+  "evidence": [
+    "computer-use/restored-appearance.jpg",
+    "computer-use/restored-browser.jpg",
+    "computer-use/restored-native.png",
+    "computer-use/final-native-aurora.png"
+  ]
+}

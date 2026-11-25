@@ -1,0 +1,596 @@
+[
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(128, 100, 169)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.868298634981795,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonAurora",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(208, 135, 112)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 7.381538937913989,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonFrost",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(129, 161, 193)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 7.801424190503597,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonFancy",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(217, 119, 87)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 6.726697032162961,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonGeek",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(7, 193, 96)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 8.805925504347902,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonHope",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(11, 80, 217)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 6.637913746404399,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonJoint",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(250, 187, 12)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 12.17823713594258,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(4, 170, 194)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 7.534060931789408,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(0, 117, 222)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 4.599301210920301,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonSolaris",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(178, 77, 122)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.95800509673462,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "light",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(41, 139, 204)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 5.659257563639097,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(134, 107, 173)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 4.720170546136085,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonAurora",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(208, 135, 112)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 7.381538937913989,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonFrost",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(136, 192, 208)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 10.497516104141502,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonFancy",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(217, 119, 87)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 6.726697032162961,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonGeek",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(7, 193, 96)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 8.805925504347902,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonHope",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(11, 80, 217)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 6.637913746404399,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonJoint",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(250, 187, 12)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 12.17823713594258,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(4, 170, 194)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 7.534060931789408,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(0, 117, 222)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 4.599301210920301,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonSolaris",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(184, 91, 133)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 4.873194647624361,
+      "sampleId": "barWorkspace"
+    }
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "dark",
+    "ok": true,
+    "failures": [],
+    "top": {
+      "editorTop": 42,
+      "sidebars": [
+        {
+          "bottom": 1074,
+          "height": 1032,
+          "left": 42,
+          "right": 274,
+          "top": 42,
+          "width": 232,
+          "x": 42,
+          "y": 42
+        }
+      ]
+    },
+    "caption": {
+      "background": "rgb(51, 149, 214)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 6.41074782142957,
+      "sampleId": "barWorkspace"
+    }
+  }
+]
