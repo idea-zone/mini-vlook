@@ -233,7 +233,7 @@ export var config = {
           enable: true, // 是否启用自定义样式渲染
           toolbar: {
             // 菜单栏
-            enable: true,
+            enable: false,
             id: "toolbar-theme-style-codelabel",
             hotkey: () => config.theme.hotkeys.codelabel.render,
             label: {
@@ -1378,7 +1378,7 @@ export var config = {
           enable: true, // 是否启用自定义样式渲染
           toolbar: {
             // 菜单栏
-            enable: true, // 是否启用自定义样式渲染
+            enable: false, // 是否启用自定义样式渲染
             id: "toolbar-theme-style-codelabelrender",
             hotkey: () => config.theme.hotkeys.codelabel.render2,
             label: {

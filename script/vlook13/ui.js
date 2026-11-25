@@ -2,6 +2,7 @@
 
 export {
     toolbarItemInit, // 工具栏项初始化
+    removeToolbarItem,
     toolbarItemChangeStatu, // 工具栏项状态改变
     blockMenuInit, // 右键菜单初始化
     CommonMenuObserver, // 右键菜单管理
@@ -28,6 +29,14 @@ import {
 
 var toolbarItemList = [];
 
+// Remove retired entries from both the DOM and the insertion registry.
+function removeToolbarItem(id) {
+    toolbarItemList = toolbarItemList.filter(item => item.id !== id);
+    const node = document.getElementById(id);
+    node?.remove();
+    if (node) window.theme?.elements?.delete(node);
+}
+
 /**
  * 重置节点, 可所有监听器
  * @node (HTMLElementNode): DOM 节点
@@ -51,7 +60,7 @@ function toolbarItemListPush(item) {
     toolbarItemList.push(item);
 
     let toolbar = document.getElementById('toolbar');
-    let referenceNode = document.getElementById('windowControls');
+    let referenceNode = document.getElementById('barMore') || document.getElementById('windowControls');
     if (window.theme.clientMode !== 'mobile' && toolbar && referenceNode) {
         toolbarItemList = toolbarItemList.sort((a, b) => a.index - b.index);
         for (let item of toolbarItemList) {
