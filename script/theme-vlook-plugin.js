@@ -3,6 +3,8 @@ export { VLookPluginEnter, VlookItemBase, setWzLabel, CloaseCommonMenu,isZeroWid
 import { InlineSpan, SiyuanSpan, VlookSpan } from "./domex.js";
 import { isKey } from "./hotkey.js";
 import { mv } from "./mv-util.js";
+import { createBadgeColorCommit } from './badge-color-commit.js';
+import { findBadgeGroup } from './badge-groups.js';
 
 function AddWzLabel(e) {
   let wzitem = new VlookItemBase();
@@ -952,8 +954,14 @@ class VlookItemBase {
    * @param {*} node
    */
   getVlookSelectedSpanList(node) {
-    if (node === null || node === undefined || node.nodeType === Node.TEXT_NODE)
+    if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
+
+    if (this.mdtype1 === 'em' && this.mdtype2 === 'code' && !this.MustCheckedP1Type && !this.MustCheckedP2Type && this.enableTypy1No1 && this.enableTypy1No2) {
+      const group = findBadgeGroup(node);
+      if (!group) return null;
+      return group.members.filter(member => member !== group.color || this.enableColor1 || this.enableColor2).map(member => new InlineSpan(member));
+    }
 
     let spanList = []; // 返回的span列表
     let currentNode = node; // 当前节点
@@ -1103,7 +1111,7 @@ class VlookItemBase {
    * @returns
    */
   isEmSub(node) {
-    if (node === null || node === undefined || node.nodeType === Node.TEXT_NODE)
+    if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
     let value = node.getAttribute("data-type")?.trim() ?? "";
     if (value === "sub em") {
@@ -1114,7 +1122,7 @@ class VlookItemBase {
   }
 
   isWithP1Type1(node) {
-    if (node === null || node === undefined || node.nodeType === Node.TEXT_NODE)
+    if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
 
     let leftType = node.getAttribute("data-type")?.trim() ?? "";
@@ -1140,7 +1148,7 @@ class VlookItemBase {
   }
 
   isWithP1Type2(node) {
-    if (node === null || node === undefined || node.nodeType === Node.TEXT_NODE)
+    if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
 
     let leftType = node.getAttribute("data-type")?.trim() ?? "";
@@ -1167,7 +1175,7 @@ class VlookItemBase {
    * @returns
    */
   isMdType1(node) {
-    if (node === null || node === undefined || node.nodeType === Node.TEXT_NODE)
+    if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
 
     let leftType = node.getAttribute("data-type")?.trim() ?? "";
@@ -1245,7 +1253,7 @@ class VlookItemBase {
    * @returns
    */
   isMdType2(node) {
-    if (node === null || node === undefined || node.nodeType === Node.TEXT_NODE)
+    if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
     let leftType = node.getAttribute("data-type")?.trim() ?? "";
     if (leftType === "") return null;
@@ -1266,7 +1274,7 @@ class VlookItemBase {
    * @returns
    */
   isMdType1AndType2(node) {
-    if (node === null || node === undefined || node.nodeType === Node.TEXT_NODE)
+    if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
 
     let type1 = `${this.mdtype1}`?.trim() ?? "";
@@ -1416,6 +1424,52 @@ class VLookPluginEnter {
     AddCoatingLabel(e);
     AddWzPgbar(e);
     AddWzSteps(e);
+    VLookPluginEnter.manualColors = createBadgeColorCommit({
+      resolveCode: code => VLookPluginEnter.ResolveCodeBadge(code),
+      apply: (color, record) => {
+        const raw = color?.isConnected ? color.textContent.replace(/[\u200b-\u200d\u2060\ufeff]/g, '').trim() : '';
+        const emphasis = raw.endsWith('!');
+        const table = emphasis ? colorTg2 : colorTg1;
+        const key = Object.keys(table).find(key => key.toLowerCase() === raw.toLowerCase());
+        if (!key) return VLookPluginEnter.ResetColorBadge(record);
+        return VLookPluginEnter.SetColorBase(record.id, record.item, record.spans,
+          emphasis ? record.item.setColor2 : record.item.setColor1, !emphasis, key);
+      },
+    });
+  }
+
+  static ResolveCodeBadge(code) {
+    if (!code?.matches('span[data-type~="em"][data-type~="code"]') || code.closest('.av')) return null;
+    const block=code.closest('[data-node-id]');
+    if (!block || !code.closest('.protyle-wysiwyg [contenteditable="true"]')) return null;
+    for (const item of VLookPluginEnter.items) {
+      const spans=item.getVlookSelectedSpanList(code);
+      if (spans?.some(span=>span.dom===code)) {
+        const color=spans.find(span=>item.isEmSub(span.dom))?.dom || null;
+        return {id:block.dataset.nodeId,item,spans,color,code};
+      }
+    }
+    return null;
+  }
+
+  static async ResetColorBadge({id, item, spans}) {
+    // Remove only properties managed by the menu's color configurations. CSS
+    // then supplies each palette's original roles, including single-code badges.
+    for (const span of spans) {
+      const node = span.dom;
+      for (const config of [item.colorCondig1, item.colorCondig2]) {
+        const rules = item.isEmSub(node) ? [config?.emSub]
+          : item.isMdType1AndType2(node) ? [config?.mdtyp1AND2, config?.onlyMdtyp1AND2]
+          : item.isMdType1(node) ? [config?.mdtyp1] : [];
+        for (const rule of rules.filter(Boolean)) {
+          if (rule.color) node.style.removeProperty('color');
+          if (rule.bgcolor) node.style.removeProperty('background-color');
+          for (const property of rule.styleList || []) node.style.removeProperty(property.name);
+        }
+      }
+    }
+    const block = mv.GetSiyuanBlock(spans[0]?.dom);
+    if (block) return mv.UpdateBlockByDom_API(id, block.outerHTML);
   }
 
   // 处理快捷键
@@ -2248,7 +2302,7 @@ class VLookPluginEnter {
     return button;
   }
 
-  static async SetColorBase(id, item, spanList, func, isColor1) {
+  static async SetColorBase(id, item, spanList, func, isColor1, colorKey) {
     if (
       mv.Empty(id) ||
       spanList === null ||
@@ -2275,9 +2329,12 @@ class VLookPluginEnter {
 
     let emSub = spanList.find((span) => item.isEmSub(span.dom));
 
+    // Menu actions own their immediate write; do not also commit an earlier draft.
+    if (colorKey === undefined) VLookPluginEnter.manualColors?.forget(emSub?.dom);
     if (emSub) {
       tgKey = emSub.text;
     }
+    if (colorKey !== undefined) tgKey = colorKey;
     // 从 colorTg 中找到 tgKey 的配置
     let colorConfig = colorTg[tgKey];
     /**
@@ -2489,7 +2546,7 @@ function isZeroWidthCharacterOrNull(char) {
     "\uFEFF", // Zero Width No-Break Space (deprecated but still exists)
   ];
 
-  const zeroWidthRegex = /^[\u200B\u200C\u200D\uFEFF]+$/;
+  const zeroWidthRegex = /^[\u200B\u200C\u200D\u2060\uFEFF]+$/;
   //return zeroWidthRegex.test(str);
   return (
     zeroWidthRegex.test(char) ||

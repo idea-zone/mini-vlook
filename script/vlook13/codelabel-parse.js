@@ -194,7 +194,9 @@ class CodeLabelParse {
             select1,select2,
             domNode
         );
-        return rst;
+        // Native AV cells contain SVG hrefs and controls, not legacy badge source.
+        // Preserve their nodes/handlers rather than parsing the container's HTML.
+        return rst == null ? rst : Array.from(rst).filter(element => !element.closest('.av'));
     }
 
     /**

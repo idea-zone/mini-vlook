@@ -72,79 +72,9 @@ span[data-type~="em"][data-type~="code"]
     display: inline-block;
     text-align: inherit;
 }
-span[data-type="em"] + span[data-type~="em"][data-type~="code"]
-{
-    border-top-left-radius: 0px;
-    border-bottom-left-radius: 0px;
-    color: var(--theme-wzline-valueColor);
-    background: color-mix(in srgb, var(--theme-wzline-valueBgColor) 100%, white);
-    background: var(--theme-wzline-valueBgColor);
-}
-
-
-span[data-type~="em"][data-type~="code"]:has( + span[data-type="em"])
-{
-    border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
-    color: var(--theme-wzline-valueColor);
-    background: color-mix(in srgb, var(--theme-wzline-valueBgColor) 100%, white);
-    background: var(--theme-wzline-valueBgColor);
-    
-}
-
-
-span[data-type="em"]:has( + span[data-type~="code"][data-type~="em"])
-,span[data-type~="code"][data-type~="em"] + span[data-type="em"]
-{
-    
-    font: var(--v-f-w-text) .875em/1.5 var(--b3-font-family-code);
-    color: var(--theme-wzline-nameColor);
-    background: color-mix(in srgb, var(--theme-wzline-nameBgColor) 100%, white) ;
-    padding: 4px 5px;
-    line-height: 1;
-    margin: 0;
-    display: inline-block;
-    text-align: inherit;
-}
-span[data-type="em"]:has( + span[data-type~="code"][data-type~="em"])
-{
-    border-radius: 5px 0px 0px 5px;
-}
-span[data-type~="code"][data-type~="em"] + span[data-type="em"]
-{
-    border-radius: 0px 5px 5px 0px;
-}
-
-
-
-span[data-type~="em"][data-type~="code"] + span[data-type~="em"][data-type~="sub"]
-,span[data-type~="em"][data-type~="code"] +span[data-type="em"] + span[data-type~="em"][data-type~="sub"]
-{
-    color: var(--theme-wzline-valueColor);
-    background: color-mix(in srgb, var(--theme-wzline-valueBgColor) 35%, white) ;
-    /* 上右下左 */
-    padding-left: 3px !important;
-    padding-right: 3px !important;
-    padding-top: 1px !important;
-    padding-bottom: 1px !important;
-    line-height: 0.8;
-}
-
-/* 鼠标移入时变亮 */
-span[data-type~="em"][data-type~="code"]:hover
-,span[data-type="em"]:has( + span[data-type~="code"][data-type~="em"]):hover
-,span[data-type~="code"][data-type~="em"] + span[data-type="em"]:hover
-{
-    filter: brightness(1.2);
-}
-
-
-span[data-type="em"] + span[data-type~="em"][data-type~="code"]:hover,
-span[data-type~="em"][data-type~="code"]:has( + span[data-type="em"]):hover 
-{
-    filter: brightness(1.5);
-}
-
+/* C73: compound badge roles and hover membership are generated from real
+   childNodes in a head stylesheet. CSS + would skip visible text boundaries. */
+span[data-type~="em"][data-type~="code"]:hover { filter: brightness(1.2); }
 
 /* 注音实现 */
 span[data-type~="em"][data-type~="sup"] {
