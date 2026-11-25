@@ -1,7 +1,7 @@
 // C74: native Markdown conversion can replace every inline node after input.
 // Keep an edit-block baseline, observe only roots containing pending user edits,
 // and reconcile declared color values after the editing selection leaves a badge.
-export function createBadgeColorCommit({resolveCode, apply, owner=window.theme}) {
+export function createBadgeColorCommit({resolveGroups, apply, normalizeValue = value => value, owner=window.theme}) {
   owner?.destroyBadgeColorCommit?.();
   const sessions=new Set();let timer,expiry,composing=false,destroyed=false;
   const clean=node=>node?.textContent.replace(/[\u200b-\u200d\u2060\ufeff]/g,'').trim() || '';
@@ -26,9 +26,14 @@ export function createBadgeColorCommit({resolveCode, apply, owner=window.theme})
   function locate(session){return session.root.isConnected?session.root.querySelector(`[data-node-id="${CSS.escape(session.id)}"]`):null;}
   function snapshot(session){
     const block=locate(session);if(!block)return [];
-    return [...block.querySelectorAll('span[data-type~="em"][data-type~="code"]')]
-      .filter(code=>blockFor(code)===block)
-      .map(resolveCode).filter(Boolean).map(record=>({...record,value:record.color?clean(record.color):null,fingerprint:clean(record.code)}));
+    return resolveGroups(block).map(record=>({
+      ...record,
+      value:normalizeValue(record.color ? clean(record.color) : null, record),
+      fingerprint:record.source ?? clean(record.code),
+    }));
+  }
+  function notifyColorCommit(session) {
+    locate(session)?.dispatchEvent(new Event('mv-vlook-color-commit', {bubbles:true}));
   }
   function prune(){
     clearTimeout(expiry);expiry=undefined;const now=Date.now();let next=Infinity,removed=false;
@@ -70,9 +75,9 @@ export function createBadgeColorCommit({resolveCode, apply, owner=window.theme})
   function match(groups,old){
     const used=new Set();
     return groups.map((group,i)=>{
-      let baseline=old.find(g=>!used.has(g)&&g.code===group.code);
-      if(!baseline && old.length===groups.length && !used.has(old[i]))baseline=old[i];
-      if(!baseline){const candidates=old.filter(g=>!used.has(g)&&g.fingerprint===group.fingerprint);if(candidates.length===1)baseline=candidates[0];}
+      let baseline=old.find(g=>!used.has(g)&&g.kind===group.kind&&g.code===group.code);
+      if(!baseline && old.length===groups.length && old[i]?.kind===group.kind && !used.has(old[i]))baseline=old[i];
+      if(!baseline){const candidates=old.filter(g=>!used.has(g)&&g.kind===group.kind&&g.fingerprint===group.fingerprint);if(candidates.length===1)baseline=candidates[0];}
       if(!baseline)baseline={...group,value:null};
       used.add(baseline);return {group,baseline};
     });
@@ -97,7 +102,10 @@ export function createBadgeColorCommit({resolveCode, apply, owner=window.theme})
         try{
           await apply(group.color,group);
           saved=true;
-          if(menuVersion===baseline.menuVersion)baseline.value=group.value;
+          if(menuVersion===baseline.menuVersion){
+            baseline.value=group.value;
+            notifyColorCommit(session);
+          }
         }catch(error){
           baseline.failed=true;
           console.warn('[Mini-VLOOK] Manual badge color save failed; re-enter to retry',error);
@@ -132,11 +140,19 @@ export function createBadgeColorCommit({resolveCode, apply, owner=window.theme})
   }
   if(owner)owner.destroyBadgeColorCommit=destroy;
   owner?.eventTarget?.addEventListener('destroy',destroy,{once:true});
-  return {destroy,forget(color){
+  return {destroy,
+    appliedValues(block) {
+      const session = [...sessions].find(s => s.id === block.dataset.nodeId && s.root.contains(block));
+      if (!session) return new Map();
+      return new Map(match(snapshot(session), session.baseline)
+        .filter(({group, baseline}) => group.value !== baseline.value)
+        .map(({group, baseline}) => [group.code, baseline.value]));
+    },
+    forget(color){
     for(const session of sessions){
       const groups=snapshot(session),pair=match(groups,session.baseline).find(p=>p.group.color===color);
       if(pair){pair.baseline.value=pair.group.value;pair.baseline.failed=false;pair.baseline.menuVersion=(pair.baseline.menuVersion||0)+1;
-        if(!session.baseline.includes(pair.baseline))session.baseline.push(pair.baseline);session.changed=true;session.revision++;schedule();}
+        if(!session.baseline.includes(pair.baseline))session.baseline.push(pair.baseline);session.changed=true;session.revision++;notifyColorCommit(session);schedule();}
     }
   }};
 }

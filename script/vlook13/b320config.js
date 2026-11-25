@@ -1,4 +1,5 @@
 import { CodeLabelParse } from "./codelabel-parse.js";
+import { codePhoneticPattern } from "./phonetic-source.js";
 import { mv } from "../domex.js";
 import {
     InputData,
@@ -477,7 +478,7 @@ export var config = {
           },
           { // 注音
             typeid: "pg",
-            reg: "^.?\\{(.*)\\}\\s*\\((.*)\\)$", // 正则表达式
+            reg: codePhoneticPattern,
             tagName: "span",
             tagDataType: "code",
             customf: "pg", // 忽略解析的属性值
@@ -1798,4 +1799,3 @@ export var config = {
       },
     },
   };
-  

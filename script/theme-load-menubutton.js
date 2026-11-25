@@ -75,11 +75,7 @@ function MenuShow(e) {
         return; // 引用块 菜单
       }
     }
-    else
-    {
-      // 使用事件的target属性而不是坐标
-      VLookPluginEnter.MenuShow(e);
-    }
+    VLookPluginEnter.MenuShow(e);
 
   }, 0);
 }

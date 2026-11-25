@@ -3,6 +3,7 @@ import { isKey } from '../hotkey.js';
 import { CodeLabelParse } from './codelabel-parse.js';
 import { removeToolbarItem } from './ui.js';
 import { mv } from '../domex.js';
+import { codePhoneticSource } from './phonetic-source.js';
 
 function render(el) {
     for (const value of config.theme.codelabel.ptype) new CodeLabelParse(value, el).render();
@@ -17,6 +18,31 @@ export function RenderVLook13() {
     const body = document.body;
     const timers = new Set();
     let destroyed = false;
+    const phoneticType = config.theme.codelabel.ptype.find(item => item.typeid === 'pg');
+    const sourceSelector = 'span[data-type="code"]:not(.vk-pg)';
+    const phonetics = new MutationObserver(records => {
+        if (config.theme.codelabel.render.enable === false) return;
+        const blocks = new Set();
+        const collect = node => {
+            if (!node.matches(sourceSelector) || !node.closest('.protyle-wysiwyg') || node.closest('.av')) return;
+            const block = node.closest('[data-node-id]');
+            if (block && codePhoneticSource(node)) blocks.add(block);
+        };
+        for (const record of records) {
+            for (const node of record.addedNodes) {
+                if (!node.isConnected) continue;
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    collect(node);
+                    node.querySelectorAll(sourceSelector).forEach(collect);
+                } else if (node.nodeType === Node.TEXT_NODE) {
+                    collect(record.target);
+                }
+            }
+        }
+        for (const block of blocks) new CodeLabelParse(phoneticType, block).render();
+    });
+    // SiYuan can replace an edited block with its saved source after a color write.
+    if (phoneticType) phonetics.observe(body, {childList:true, subtree:true});
     const schedule = () => {
         const timer = setTimeout(() => { timers.delete(timer); if (!destroyed) renderAll(); }, 0);
         timers.add(timer);
@@ -32,6 +58,7 @@ export function RenderVLook13() {
     const destroy = () => {
         if (destroyed) return;
         destroyed = true;
+        phonetics.disconnect();
         body.removeEventListener('keyup', onKeyUp);
         owner.eventTarget?.removeEventListener('destroy', destroy);
         timers.forEach(clearTimeout);

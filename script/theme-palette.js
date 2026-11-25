@@ -2,6 +2,9 @@ import { getItem, setItems } from "./config.js";
 import {controlVariables,deriveControlColors,accessibleColor} from './control-colors.js';
 import {managementVariables, deriveManagementColors} from './management-colors.js';
 import {documentTabVariables, deriveDocumentTabColors} from './document-tabs.js';
+import {vlookEmphasisColorNames} from './theme-vlook-plugin.js';
+
+const underlineColors = vlookEmphasisColorNames.map(name => [`--mv-inline-underline-ink-${name}`, `--m-ac-${name}`]);
 
 export function contrastText(rgb) {
   const channels = rgb.slice(0, 3).map(v => {
@@ -25,7 +28,8 @@ export function createPalette(options) {
     '--m-ui-on-tab', '--m-ui-on-tab-active', '--m-ui-on-nav-active', '--m-ui-on-counter', '--m-ui-on-counter-hover',
     '--m-ui-on-toolbar-hover', '--m-ui-tab-idle-fg', '--m-ui-tab-current-fg', '--m-ui-tab-hover-fg',
     '--m-ui-action-fg', '--m-ui-action-hover-fg', '--m-ui-action-active-fg',
-    '--m-ui-document-tab-current-fg', '--m-ui-document-tab-hover-fg', '--mv-ref-link-icon', '--mv-ref-link-icon-hover', ...controlVariables, ...managementVariables, ...documentTabVariables];
+    '--m-ui-document-tab-current-fg', '--m-ui-document-tab-hover-fg', '--mv-ref-link-icon', '--mv-ref-link-icon-hover', ...controlVariables, ...managementVariables, ...documentTabVariables,
+    ...underlineColors.map(([name]) => name)];
   const originalText = dynamicVars.map(name => [name, root.style.getPropertyValue(name), root.style.getPropertyPriority(name)]);
   const listen = (target, type, fn, opts) => {
     target.addEventListener(type, fn, opts);
@@ -60,6 +64,8 @@ export function createPalette(options) {
       : active?.toolbarForeground === 'graphite' ? [48,42,29] : undefined;
     const toolbarInk = toolbarForeground ? `rgb(${toolbarForeground.join(', ')})` : undefined;
     const background=color('--m-d-bc'), sidebar=color('--m-left-panel-bg-color'), toolbar=color('--m-menu-item-bg-color-1');
+    const underlineInk = underlineColors.map(([name, accent]) => [name, contrastText(color(accent, background))]);
+    for (const [name, ink] of underlineInk) root.style.setProperty(name, ink);
     const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
       .reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
     const readable=(bg,preferred)=>{

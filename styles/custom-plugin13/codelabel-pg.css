@@ -12,6 +12,13 @@ rt:hover {
     transform: scale(1.5)
 }
 
+.protyle-wysiwyg .vk-pg:not([custom-f~="pg"] *) > ruby > rt {
+    color: var(--mv-vlook-phonetic-fg, inherit);
+}
+
+.protyle-wysiwyg .vk-pg:not([custom-f~="pg"] *) > ruby > rt:hover {
+    color: var(--mv-vlook-phonetic-fg, #2aa899);
+}
 
 .protyle-wysiwyg *[data-node-id] .vk-pg span{
     display: none;  

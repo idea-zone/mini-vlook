@@ -1,6 +1,7 @@
 import { mv } from "../domex.js";
 import { config } from "./b320config.js";
 import { rerenderColor } from "./codetag.js";
+import { rememberCodePhoneticSource, restoreCodePhoneticSource } from "./phonetic-source.js";
 
 export {
     CodeLabelParse,
@@ -414,6 +415,9 @@ class CodeLabelParse {
      */
     renderSingle(e, parseInfo) {
 
+        const isCodePhonetic = this.ptypeItem.typeid === 'pg';
+        if (isCodePhonetic) rememberCodePhoneticSource(e, parseInfo.value);
+
         // 添加lclassName
         e.classList.add(this.className)
 
@@ -443,6 +447,12 @@ class CodeLabelParse {
             e.addEventListener('dblclick',(event)=>{
 
                 config.theme.codelabel.render.enable = false;
+
+                if (isCodePhonetic) {
+                    restoreCodePhoneticSource(e, parseInfo.value);
+                    e.focus();
+                    return;
+                }
                 
                 e.innerHTML = parseInfo["value"];
     
@@ -453,7 +463,7 @@ class CodeLabelParse {
 
                 e.setAttribute('data-type','code')
                 e.focus();
-            });
+            }, {once: isCodePhonetic});
 
         }
     }

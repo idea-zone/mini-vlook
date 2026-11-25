@@ -4,11 +4,13 @@ import { InlineSpan, SiyuanSpan, VlookSpan } from "./domex.js";
 import { isKey } from "./hotkey.js";
 import { mv } from "./mv-util.js";
 import { createBadgeColorCommit } from './badge-color-commit.js';
-import { findBadgeGroup } from './badge-groups.js';
+import { findVlookColorGroup, isBadgeColor, isInlineColorKind, isVlookColorHead, normalizeInlineColorTail, parseVlookColorGroups, vlookColorKind } from './badge-groups.js';
+import { codePhoneticSource, colorBlockHTML } from './vlook13/phonetic-source.js';
 
 function AddWzLabel(e) {
   let wzitem = new VlookItemBase();
   wzitem.id = "wzLabel";
+  wzitem.colorGroupKind = 'badge';
   wzitem.name = "wz-label";
   wzitem.customF = "wz";
   wzitem.showName = "微章";
@@ -133,6 +135,7 @@ function AddWzLabel(e) {
 function AddWzLabelCHK(e) {
   let wzitem = new VlookItemBase();
   wzitem.id = "wzLabelChk";
+  wzitem.colorGroupKind = 'checkbox';
   wzitem.name = "wz-label-chk";
   wzitem.customF = "wz-chk";
   wzitem.showName = "复选框";
@@ -216,33 +219,14 @@ function AddWzLabelCHK(e) {
   wzitem.enableTypy1No1 = true; // 允许出现开始的 mdType1
   wzitem.enableTypy1No2 = false; // 允许出现结束的 mdType1
 
-  wzitem.OnClickMdTyp1 = async (e, args) => {
-    let currentNode = args.currentNode;
-    let nextNode = args.nextNode;
-    let item = args.item;
-    let chk = currentNode.getAttribute("data-type");
-    if (item.isWithP1Type1(currentNode)) {
-      currentNode.setAttribute("data-type", "em chked");
-      // 设置 currentNode 的 textContent 为 [ ]
-      currentNode.textContent = "[x]";
-      nextNode.setAttribute("data-type", "em code chked");
-
-      let block = mv.GetSiyuanBlock(currentNode);
-      let id = mv.GetSiyuanBlockId(currentNode);
-      await mv.UpdateBlockByDom_API(id, block.outerHTML);
-      return;
-    }
-
-    if (item.isWithP1Type2(currentNode)) {
-      currentNode.setAttribute("data-type", "em unchk");
-      currentNode.textContent = "[ ]";
-      nextNode.setAttribute("data-type", "em code unchk");
-
-      let block = mv.GetSiyuanBlock(currentNode);
-      let id = mv.GetSiyuanBlockId(currentNode);
-      await mv.UpdateBlockByDom_API(id, block.outerHTML);
-      return;
-    }
+  wzitem.OnClickMdTyp1 = async (e, {currentNode, nextNode}) => {
+    const checked = currentNode.getAttribute('data-type').split(/\s+/).includes('chked');
+    const state = checked ? 'unchk' : 'chked';
+    currentNode.setAttribute('data-type', `em ${state}`);
+    currentNode.textContent = checked ? '[ ]' : '[x]';
+    nextNode.setAttribute('data-type', `em code ${state}`);
+    const block = mv.GetSiyuanBlock(currentNode);
+    await mv.UpdateBlockByDom_API(block.dataset.nodeId, colorBlockHTML(block));
   };
   wzitem.OnClickMdTyp1AndType2 = null;
   // 快捷键
@@ -315,6 +299,7 @@ function AddWzLabelCHK(e) {
 function AddWzLabelCount(e) {
   let wzitem = new VlookItemBase();
   wzitem.id = "wzLabelCount";
+  wzitem.colorGroupKind = 'count';
   wzitem.name = "wz-label-count";
   wzitem.customF = "wz-count";
   wzitem.showName = "计数任务";
@@ -350,45 +335,17 @@ function AddWzLabelCount(e) {
   wzitem.enableColor1 = true; // 支持颜色1
   wzitem.enableColor2 = true; // 支持颜色2
 
-  wzitem.colorCondig1 = {
-    // 色号
-    emSub: null,
-    // mdType1
-    mdtyp1: {
-      color: null,
-      bgcolor: null,
-      styleList: [
-        {
-          name: "--theme-wzline-count-nameBgcolor",
-          value: "nameBgColor",
-        },
-        {
-          name: "--theme-wzline-count-nameColor",
-          value: "nameColor",
-        },
-      ],
-      classList: [],
-    },
-    // mdType1 和 mdType1 的时候
-    mdtyp1AND2: {
-      color: null,
-      bgcolor: null,
-      styleList: [
-        {
-          name: "--theme-wzline-count-nameBgcolor",
-          value: "nameBgColor",
-        },
-        {
-          name: "--theme-wzline-count-nameColor",
-          value: "nameColor",
-        },
-      ],
-      classList: [],
-    },
-    // 只有 mdType1 和 mdType1 的时候
-    onlyMdtyp1AND2: null,
+  const countColors = (foreground, surface) => {
+    const roles = {styleList: [
+      {name:'--mv-vlook-count-fg', value:foreground},
+      {name:'--mv-vlook-count-bg', value:surface},
+      {name:'--theme-wzline-count-nameBgcolor', value:null},
+      {name:'--theme-wzline-count-nameColor', value:null},
+    ]};
+    return {mdtyp1:roles, mdtyp1AND2:roles};
   };
-  wzitem.colorCondig2 = wzitem.colorCondig1;
+  wzitem.colorCondig1 = countColors('onlyValueColor', null);
+  wzitem.colorCondig2 = countColors('nameColor', 'nameBgColor');
 
   wzitem.tgkey1 = "T2";
   wzitem.tgkey2 = "T2!";
@@ -398,46 +355,12 @@ function AddWzLabelCount(e) {
   wzitem.enableTypy1No1 = true; // 允许出现开始的 mdType1
   wzitem.enableTypy1No2 = false; // 允许出现结束的 mdType1
 
-  wzitem.OnClickMdTyp1 = async (e, args) => {
-
-    let getNewText = (text) => {
-      let num = parseInt(text);
-      const regex = /\+(\[(\d+)\])/;  // 匹配 "+[数字]" 格式
-      const match = text.match(regex);
-      if (match)
-      {
-        let num = parseInt(match[2]);
-        num++;
-        return `+[${num}]`;
-      }
-      return text;
-    }
-    let currentNode = args.currentNode;
-    let nextNode = args.nextNode;
-    let item = args.item;
-    let chk = currentNode.getAttribute("data-type");
-    if (item.isWithP1Type1(currentNode)) {
-      currentNode.setAttribute("data-type", "em count");
-      
-      currentNode.textContent = getNewText(currentNode.textContent);
-      nextNode.setAttribute("data-type", "em code count");
-
-      let block = mv.GetSiyuanBlock(currentNode);
-      let id = mv.GetSiyuanBlockId(currentNode);
-      await mv.UpdateBlockByDom_API(id, block.outerHTML);
-      return;
-    }
-
-    if (item.isWithP1Type2(currentNode)) {
-      currentNode.setAttribute("data-type", "em count");
-      currentNode.textContent = getNewText(currentNode.textContent);
-      nextNode.setAttribute("data-type", "em code count");
-
-      let block = mv.GetSiyuanBlock(currentNode);
-      let id = mv.GetSiyuanBlockId(currentNode);
-      await mv.UpdateBlockByDom_API(id, block.outerHTML);
-      return;
-    }
+  wzitem.OnClickMdTyp1 = async (e, {currentNode}) => {
+    const match = /\+\[(\d+)\]/.exec(currentNode.textContent);
+    if (!match) return;
+    currentNode.textContent = `+[${Number(match[1]) + 1}]`;
+    const block = mv.GetSiyuanBlock(currentNode);
+    await mv.UpdateBlockByDom_API(block.dataset.nodeId, colorBlockHTML(block));
   };
   wzitem.OnClickMdTyp1AndType2 = null;
   // 快捷键
@@ -489,6 +412,7 @@ function AddWzLabelCount(e) {
 function AddCoatingLabel(e) {
   let wzitem = new VlookItemBase();
   wzitem.id = "wzCoating";
+  wzitem.colorGroupKind = 'scratch';
   wzitem.name = "wz-coating";
   wzitem.customF = "rb";
   wzitem.showName = "刮刮卡";
@@ -653,6 +577,7 @@ function AddCoatingLabel(e) {
 function AddWzPgbar(e) {
   let wzitem = new VlookItemBase();
   wzitem.id = "wzPgbar";
+  wzitem.colorGroupKind = 'progress';
   wzitem.name = "wz-pgbar";
   wzitem.customF = "pg";
   wzitem.showName = "进度条";
@@ -746,6 +671,7 @@ function AddWzPgbar(e) {
 function AddWzSteps(e) {
   let wzitem = new VlookItemBase();
   wzitem.id = "wzStepwise";
+  wzitem.colorGroupKind = 'steps';
   wzitem.name = "wz-stepwise";
   wzitem.customF = "wz";
   wzitem.showName = "步骤条";
@@ -756,8 +682,8 @@ function AddWzSteps(e) {
   };
   wzitem.comMenu = {
     isShowEdit: true, // 编辑器
-    isShowColor1: false, // 颜色1：常规
-    isShowColor2: false, // 颜色2：强调
+    isShowColor1: true, // 颜色1：常规
+    isShowColor2: true, // 颜色2：强调
     isShowInsertBefore: true, // 插入空白到前面
     isShowInsertAfter: true, // 插入空白到后面
   };
@@ -778,10 +704,10 @@ function AddWzSteps(e) {
   wzitem.isMdType1Added = (node) => null;
   wzitem.isMdType2Added = (node) => null;
 
-  wzitem.enableColor1 = false; // 支持颜色1
-  wzitem.enableColor2 = false; // 支持颜色2
-
-  wzitem.colorCondig1 = null;
+  wzitem.colorCondig1 = componentColorConfig([
+    {name: '--mv-vlook-steps-bg', value: 'nameBgColor'},
+    {name: '--mv-vlook-steps-fg', value: 'nameColor'},
+  ]);
   wzitem.colorCondig2 = wzitem.colorCondig1;
   wzitem.tgkey1 = "";
   wzitem.tgkey2 = "";
@@ -814,6 +740,48 @@ function AddWzSteps(e) {
   };
 
   VLookPluginEnter.items.push(wzitem);
+}
+
+function componentColorConfig(styleList) {
+  return {mdtyp1AND2: {styleList}};
+}
+
+function AddPhoneticColorItems() {
+  for (const kind of ['sup-phonetic', 'code-phonetic']) {
+    const item = new VlookItemBase();
+    item.colorGroupKind = kind;
+    item.tooltip.isShow = false;
+    item.showName = kind === 'sup-phonetic' ? '上标式注音' : '代码式注音';
+    item.comMenu.isShowColor1 = true;
+    item.comMenu.isShowColor2 = true;
+    item.colorCondig1 = componentColorConfig([{name: '--mv-vlook-phonetic-fg', value: 'onlyValueColor'}]);
+    item.colorCondig2 = item.colorCondig1;
+    VLookPluginEnter.items.push(item);
+  }
+}
+
+function AddInlineColorItems() {
+  const formats = [
+    ['strong', '粗体'], ['em', '斜体'], ['mark', '高亮'],
+    ['u', '下划线'], ['sup', '上标'], ['sub', '下标'],
+  ];
+  for (const [kind, name] of formats) {
+    const item = new VlookItemBase();
+    item.colorGroupKind = `inline-${kind}`;
+    item.showName = name;
+    item.tooltip.isShow = false;
+    item.comMenu.isShowColor1 = true;
+    item.comMenu.isShowColor2 = true;
+    VLookPluginEnter.items.push(item);
+  }
+}
+
+export function resolveVlookColor(raw = '') {
+  const value = raw.replace(/[\u200b-\u200d\u2060\ufeff]/g, '').trim().toLowerCase();
+  const emphasis = value.endsWith('!');
+  const table = emphasis ? colorTg2 : colorTg1;
+  const key = Object.keys(table).find(key => key.toLowerCase() === value);
+  return key ? {key, emphasis, colors: table[key]} : null;
 }
 
 class VlookItemBase {
@@ -932,6 +900,11 @@ class VlookItemBase {
    */
   getBlockSelected(e) {
     let anchorNode = getSelectionDom(e);
+    if (isInlineColorKind(this.colorGroupKind)) {
+      if (e.button !== 2 || !isInlineColorEditable(anchorNode)) return null;
+      const group = findVlookColorGroup(anchorNode);
+      if (group?.color === anchorNode && !resolveVlookColor(anchorNode.textContent)) return null;
+    }
     let spanMd1Md2List = this.getVlookSelectedSpanList(anchorNode);
     if (
       spanMd1Md2List !== null &&
@@ -957,9 +930,10 @@ class VlookItemBase {
     if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
 
-    if (this.mdtype1 === 'em' && this.mdtype2 === 'code' && !this.MustCheckedP1Type && !this.MustCheckedP2Type && this.enableTypy1No1 && this.enableTypy1No2) {
-      const group = findBadgeGroup(node);
-      if (!group) return null;
+    const kind = this.colorGroupKind ?? (this.mdtype1 === 'em' && this.mdtype2 === 'code' && !this.MustCheckedP1Type && !this.MustCheckedP2Type && this.enableTypy1No1 && this.enableTypy1No2 ? 'badge' : null);
+    if (kind) {
+      const group = findVlookColorGroup(node);
+      if (group?.kind !== kind) return null;
       return group.members.filter(member => member !== group.color || this.enableColor1 || this.enableColor2).map(member => new InlineSpan(member));
     }
 
@@ -1113,6 +1087,7 @@ class VlookItemBase {
   isEmSub(node) {
     if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
+    if (this.colorGroupKind) return isBadgeColor(node) ? node : null;
     let value = node.getAttribute("data-type")?.trim() ?? "";
     if (value === "sub em") {
       node.setAttribute("data-type", "em sub");
@@ -1177,6 +1152,7 @@ class VlookItemBase {
   isMdType1(node) {
     if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
+    if (this.colorGroupKind) return isVlookColorHead(this.colorGroupKind, node) ? node : null;
 
     let leftType = node.getAttribute("data-type")?.trim() ?? "";
     if (leftType === "") return null;
@@ -1276,6 +1252,7 @@ class VlookItemBase {
   isMdType1AndType2(node) {
     if (node === null || node === undefined || node.nodeType !== Node.ELEMENT_NODE)
       return null;
+    if (this.colorGroupKind) return vlookColorKind(node) === this.colorGroupKind ? node : null;
 
     let type1 = `${this.mdtype1}`?.trim() ?? "";
     let type2 = `${this.mdtype2}`?.trim() ?? "";
@@ -1424,35 +1401,40 @@ class VLookPluginEnter {
     AddCoatingLabel(e);
     AddWzPgbar(e);
     AddWzSteps(e);
+    AddPhoneticColorItems();
+    AddInlineColorItems();
     VLookPluginEnter.manualColors = createBadgeColorCommit({
-      resolveCode: code => VLookPluginEnter.ResolveCodeBadge(code),
+      resolveGroups: block => VLookPluginEnter.ResolveColorGroups(block),
+      normalizeValue: (value, {kind}) => isInlineColorKind(kind) ? resolveVlookColor(value ?? '')?.key ?? null : value,
       apply: (color, record) => {
-        const raw = color?.isConnected ? color.textContent.replace(/[\u200b-\u200d\u2060\ufeff]/g, '').trim() : '';
-        const emphasis = raw.endsWith('!');
-        const table = emphasis ? colorTg2 : colorTg1;
-        const key = Object.keys(table).find(key => key.toLowerCase() === raw.toLowerCase());
-        if (!key) return VLookPluginEnter.ResetColorBadge(record);
+        const selected = resolveVlookColor(color?.isConnected ? color.textContent : '');
+        if (!selected) return VLookPluginEnter.ResetColor(record);
+        normalizeInlineColorTail(record);
+        const {key, emphasis} = selected;
         return VLookPluginEnter.SetColorBase(record.id, record.item, record.spans,
           emphasis ? record.item.setColor2 : record.item.setColor1, !emphasis, key);
       },
     });
   }
 
-  static ResolveCodeBadge(code) {
-    if (!code?.matches('span[data-type~="em"][data-type~="code"]') || code.closest('.av')) return null;
-    const block=code.closest('[data-node-id]');
-    if (!block || !code.closest('.protyle-wysiwyg [contenteditable="true"]')) return null;
-    for (const item of VLookPluginEnter.items) {
-      const spans=item.getVlookSelectedSpanList(code);
-      if (spans?.some(span=>span.dom===code)) {
-        const color=spans.find(span=>item.isEmSub(span.dom))?.dom || null;
-        return {id:block.dataset.nodeId,item,spans,color,code};
+  static ResolveColorGroups(block) {
+    const records = [];
+    const id = block.dataset.nodeId;
+    const items = VLookPluginEnter.items;
+    const byKind = new Map(items.filter(item => item.colorGroupKind).map(item => [item.colorGroupKind, item]));
+
+    for (const fragment of block.querySelectorAll('[contenteditable="true"]')) {
+      if (fragment.closest('[data-node-id]') !== block || fragment.closest('.av, [data-readonly="true"]')) continue;
+      for (const {kind, code, color, delimiters, members} of parseVlookColorGroups(fragment)) {
+        const item = byKind.get(kind);
+        const source = kind === 'code-phonetic' ? codePhoneticSource(code) : undefined;
+        if (item) records.push({id, item, code, color, delimiters, source, kind, members, spans: members.map(node => new InlineSpan(node))});
       }
     }
-    return null;
+    return records;
   }
 
-  static async ResetColorBadge({id, item, spans}) {
+  static async ResetColor({id, item, spans}) {
     // Remove only properties managed by the menu's color configurations. CSS
     // then supplies each palette's original roles, including single-code badges.
     for (const span of spans) {
@@ -1469,7 +1451,7 @@ class VLookPluginEnter {
       }
     }
     const block = mv.GetSiyuanBlock(spans[0]?.dom);
-    if (block) return mv.UpdateBlockByDom_API(id, block.outerHTML);
+    if (block) return mv.UpdateBlockByDom_API(id, colorBlockHTML(block));
   }
 
   // 处理快捷键
@@ -1519,44 +1501,20 @@ class VLookPluginEnter {
    * @param {*} e
    */
   static async WzLabelClick(e) {
-    let focusNode = window.getSelection().focusNode;
-    if (focusNode === null || focusNode === undefined) return;
+    const member = e.target?.closest?.('span[data-type]');
+    if (!member?.closest('.protyle-wysiwyg [contenteditable="true"]') || member.closest('.av, [data-readonly="true"]')) return;
+    const items = VLookPluginEnter.items;
+    const clickable = items.some(item => (item.OnClickMdTyp1 && item.isMdType1(member))
+      || (item.OnClickMdTyp1AndType2 && item.isMdType1AndType2(member)));
+    if (!clickable) return;
 
-    if (focusNode.nodeType === Node.TEXT_NODE) {
-      let currentNode = focusNode.parentNode;
-      let nextNode = getNextSibling(currentNode);
-      let previousNode = getPreviousSibling(currentNode);
-      let args = {
-        currentNode,
-        nextNode,
-        previousNode,
-      };
-
-      for (let item of VLookPluginEnter.items) {
-        if (item === null || item === undefined) continue;
-
-        args.item = item;
-
-        if (item.OnClickMdTyp1 !== null && item.OnClickMdTyp1 !== undefined) {
-          if (item.isMdType1(currentNode) && item.isMdType1AndType2(nextNode)) {
-            await item.OnClickMdTyp1(e, args);
-            return;
-          }
-        }
-
-        if (
-          item.OnClickMdTyp1AndType2 !== null &&
-          item.OnClickMdTyp1 !== undefined
-        ) {
-          if (
-            item.isMdType1(previousNode) &&
-            item.isMdType1AndType2(currentNode)
-          ) {
-            await item.OnClickMdTyp1AndType2(e, args);
-            return;
-          }
-        }
-      }
+    const group = findVlookColorGroup(member);
+    if (!group?.head) return;
+    const item = items.find(item => item.colorGroupKind === group.kind);
+    if (member === group.head) {
+      await item?.OnClickMdTyp1?.(e, {currentNode:group.head, nextNode:group.code});
+    } else if (member === group.code) {
+      await item?.OnClickMdTyp1AndType2?.(e, {currentNode:group.code, previousNode:group.head});
     }
   }
 
@@ -1589,7 +1547,7 @@ class VLookPluginEnter {
 
   static OnWzLabelKeyUp(e) {
     for (let item of VLookPluginEnter.items) {
-      if (item === null || item === undefined) continue;
+      if (!item?.OnKeyUp) continue;
       let selectinfo = item.getBlockSelected(e);
       if (selectinfo) {
         let selecttype = selectinfo.type;
@@ -1617,8 +1575,11 @@ class VLookPluginEnter {
   static InsertCommonMenuItem(selectid, selecttype, dom, item) {
     // TODO: 插入菜单
     let commonMenu = document.querySelector("#commonMenu .b3-menu__items");
+    if (!commonMenu) return;
     //let readonly = commonMenu.querySelector('[data-id="updateAndCreatedAt"]');
-    let readonly = document.querySelector('[data-readonly="true"]');
+    const readonly = isInlineColorKind(item.colorGroupKind)
+      ? !isInlineColorEditable(dom[0]?.dom)
+      : document.querySelector('[data-readonly="true"]');
     let selectview = commonMenu.querySelector('[id="wzselect"]');
     if (!readonly) {
       if (!selectview) {
@@ -1665,7 +1626,6 @@ class VLookPluginEnter {
             VLookPluginEnter.WzInsertSpaceAfter(selectid, selecttype, dom, item)
           );
         }
-        window.theme.elements.add(selectview);
       }
     }
   }
@@ -2277,27 +2237,43 @@ class VLookPluginEnter {
       //commonMenu.style = null;
       CloaseCommonMenu();
 
-      let id = event.currentTarget.getAttribute("data-node-id");
+      const id = event.currentTarget.getAttribute("data-node-id");
       // dom
       let spanList = event.currentTarget.tgDom;
       if (id === null || id === undefined) return;
       if (spanList === null || spanList === undefined || spanList.length === 0)
         return;
 
+      if (item.colorGroupKind) {
+        const core = spanList.find(span => item.isMdType1AndType2(span.dom))?.dom;
+        if (!core?.isConnected || core.closest('.av, [data-readonly="true"]') || mv.GetSiyuanBlockId(core) !== id) return;
+        if (isInlineColorKind(item.colorGroupKind) && !isInlineColorEditable(core)) return;
+        spanList = item.getVlookSelectedSpanList(core);
+        if (!spanList) return;
+      }
+
       let emSub = spanList.find((span) => item.isEmSub(span.dom));
+      if (isInlineColorKind(item.colorGroupKind)) {
+        const group = findVlookColorGroup(spanList[0].dom);
+        if (group?.color) {
+          if (resolveVlookColor(group.color.textContent)) {
+            normalizeInlineColorTail(group);
+            emSub = spanList.find(span => span.dom === group.color);
+          } else {
+            spanList = spanList.filter(span => span.dom !== group.color);
+            emSub = null;
+          }
+        }
+      }
       if (emSub) {
         emSub.text = event.currentTarget.tgColor;
-        await VLookPluginEnter.SetColorBase(id, item, spanList, func, isColor1);
       } else {
         // 如果不存在色号，则需要重新添加一个色号
         let span = InlineSpan.Init("em sub", event.currentTarget.tgColor);
-        spanList[spanList.length - 1].dom.insertAdjacentHTML(
-          "afterend",
-          span.dom.outerHTML
-        );
+        spanList.at(-1).dom.after(span.dom);
         spanList.push(span);
-        await VLookPluginEnter.SetColorBase(id, item, spanList, func, isColor1);
       }
+      await VLookPluginEnter.SetColorBase(id, item, spanList, func, isColor1);
     };
     return button;
   }
@@ -2337,143 +2313,39 @@ class VLookPluginEnter {
     if (colorKey !== undefined) tgKey = colorKey;
     // 从 colorTg 中找到 tgKey 的配置
     let colorConfig = colorTg[tgKey];
-    /**
-       color: "nameColor",
-        bgcolor: "nameBgColor",
-        styleList: [],
-        classList: [],
-    
-      this.colorCondig1 = {
-        // 色号
-        emSub: null,
-        // mdType1
-        mdtyp1: null,
-        // mdType1 和 mdType1 的时候
-        mdtyp1AND2: null,
-        // 只有 mdType1 和 mdType1 的时候
-        onlyMdtyp1AND2: null,
-      };
-    */
-
-    function setStyleVar(element, config, item) {
-      //  预留对设置样式后的统一操作
-      return;
-    }
-
     if (colorConfig) {
-      // 对所有 span 所有的 em 设置为 nameColor 和 nameBgColor
-      spanList.forEach((span) => {
-        if (item.isMdType1(span.dom) && mdtyp1) {
-          if (!mv.Empty(mdtyp1.color))
-            span.dom.style.color = colorConfig[mdtyp1.color];
-          if (!mv.Empty(mdtyp1.bgcolor))
-            span.dom.style.backgroundColor = colorConfig[mdtyp1.bgcolor];
-          let styleList = mdtyp1.styleList;
-          // 通过 styleList 设置样式
-          if (
-            styleList !== null &&
-            styleList !== undefined &&
-            styleList.length !== 0
-          ) {
-            styleList.forEach((element) => {
-              mv.SetStyleValue(
-                span.dom.style,
-                element.name,
-                colorConfig[element.value]
-              );
-            });
-          }
-          setStyleVar(span.dom, colorConfig, item);
+      const applyRule = (node, rule) => {
+        if (!rule) return;
+        if (rule.color) node.style.color = colorConfig[rule.color];
+        if (rule.bgcolor) node.style.backgroundColor = colorConfig[rule.bgcolor];
+        for (const {name, value} of rule.styleList || []) {
+          if (value === null) node.style.removeProperty(name);
+          else mv.SetStyleValue(node.style, name, colorConfig[value]);
         }
-      });
-
-      // 对所有 span 所有的 em code 设置为 valueColor 和 valueBgColor
-      spanList.forEach((span) => {
-        if (item.isMdType1AndType2(span.dom) && mdtyp1and2) {
-          if (!mv.Empty(mdtyp1and2.color))
-            span.dom.style.color = colorConfig[mdtyp1and2.color];
-          if (!mv.Empty(mdtyp1and2.bgcolor))
-            span.dom.style.backgroundColor = colorConfig[mdtyp1and2.bgcolor];
-          let styleList = mdtyp1and2.styleList;
-          // 通过 styleList 设置样式
-          if (
-            styleList !== null &&
-            styleList !== undefined &&
-            styleList.length !== 0
-          ) {
-            styleList.forEach((element) => {
-              mv.SetStyleValue(
-                span.dom.style,
-                element.name,
-                colorConfig[element.value]
-              );
-            });
-          }
-          setStyleVar(span.dom, colorConfig, item);
+      };
+      const singleCore = spanList.length === (emSub ? 2 : 1);
+      for (const {dom} of spanList) {
+        if (item.isMdType1(dom)) applyRule(dom, mdtyp1);
+        if (item.isMdType1AndType2(dom)) {
+          applyRule(dom, mdtyp1and2);
+          if (singleCore) applyRule(dom, onlyMdtyp1and2);
         }
-      });
-
-      // 如果只存在  mdtyp1And2 的情况下
-      if (spanList.length === 1 || (spanList.length === 2 && emSub)) {
-        spanList.forEach((span) => {
-          if (item.isMdType1AndType2(span.dom) && onlyMdtyp1and2) {
-            if (!mv.Empty(onlyMdtyp1and2.color))
-              span.dom.style.color = colorConfig[onlyMdtyp1and2.color];
-            if (!mv.Empty(onlyMdtyp1and2.bgcolor))
-              span.dom.style.backgroundColor =
-                colorConfig[onlyMdtyp1and2.bgcolor];
-            let styleList = onlyMdtyp1and2.styleList;
-            // 通过 styleList 设置样式
-            if (
-              styleList !== null &&
-              styleList !== undefined &&
-              styleList.length !== 0
-            ) {
-              styleList.forEach((element) => {
-                mv.SetStyleValue(
-                  span.dom.style,
-                  element.name,
-                  colorConfig[element.value]
-                );
-              });
-            }
-            setStyleVar(span.dom, colorConfig, item);
-          }
-        });
       }
-
-      // 设置 emsub
-      if (emSub && emSubCfg) {
-        if (!mv.Empty(emSubCfg.color))
-          emSub.dom.style.color = colorConfig[emSubCfg.color];
-        if (!mv.Empty(emSubCfg.bgcolor))
-          emSub.dom.style.backgroundColor = colorConfig[emSubCfg.bgcolor];
-        let styleList = emSubCfg.styleList;
-        // 通过 styleList 设置样式
-        if (
-          styleList !== null &&
-          styleList !== undefined &&
-          styleList.length !== 0
-        ) {
-          styleList.forEach((element) => {
-            mv.SetStyleValue(
-              emSub.dom.style,
-              element.name,
-              colorConfig[element.value]
-            );
-          });
-        }
-        setStyleVar(emSub.dom, colorConfig, item);
-      }
+      if (emSub) applyRule(emSub.dom, emSubCfg);
     }
 
     func(item, spanList);
 
     let block = mv.GetSiyuanBlock(spanList[0].dom);
-    return await mv.UpdateBlockByDom_API(id, block.outerHTML);
+    if (block) return mv.UpdateBlockByDom_API(id, colorBlockHTML(block));
   }
 
   //#endregion ************ 颜色选择
+}
+
+function isInlineColorEditable(node) {
+  return node?.closest('.protyle-wysiwyg [contenteditable="true"]')
+    && !node.closest('.av, [data-readonly="true"], [contenteditable="false"]');
 }
 
 function CloaseCommonMenu() {
@@ -2492,23 +2364,12 @@ function CloaseCommonMenu() {
 function getSelectionDom(e) {
   let selection = window.getSelection();
   let anchorNode = selection.anchorNode;
+  if (e.button === 2) return e.target?.closest?.('span[data-type]') ?? null;
 
-  // 如果 anchorNode 是 textnode 且 父元素是 span，返回父元素
-  if (
-    selection?.anchorNode?.nodeType === Node.TEXT_NODE &&
-    selection?.anchorNode?.parentNode?.tagName === "SPAN"
-  ) {
-    anchorNode = selection.anchorNode.parentNode;
-  }
-  // 当点击的是 em mark 的时候，并且 selection.anchorNode 为 Null，选中 e.target
-  // if (e.target.tagName == "SPAN" && e.target.getAttribute("data-type") == "em mark"  && selection.anchorNode == null)
-  if (e.target.tagName == "SPAN" && selection.anchorNode == null) {
-    anchorNode = e.target;
-    let range = new Range();
-    range.setStart(anchorNode, 0);
-    range.setEnd(anchorNode, anchorNode.length - 1);
-    selection.addRange(range);
-  }
+  const element = anchorNode?.nodeType === Node.TEXT_NODE ? anchorNode.parentElement : anchorNode;
+  const inline = element?.closest?.('span[data-type]');
+  if (inline) return inline;
+  if (!anchorNode) return e.target?.closest?.('span[data-type]') ?? null;
 
   // 如果 selection.anchorNode 是 TextNode
   if (
@@ -2991,3 +2852,5 @@ const colorTg2 = {
     onlyValueBgColor: "var(--m-ac-bk-a)",
   },
 };
+
+export const vlookEmphasisColorNames = Object.keys(colorTg2).map(key => key.slice(0, -1).toLowerCase());

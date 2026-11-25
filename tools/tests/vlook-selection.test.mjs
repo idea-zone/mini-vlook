@@ -160,26 +160,28 @@ test('MV-BUG-0056/C72: deleting the entire code node restores only its surviving
 
 test('MV-BUG-0048/C73: all eight badge shapes share one parser and barriers cannot be crossed',async()=>{
  const result=await fixture(async()=>{
-  const {parseBadgeGroups}=await import('/script/badge-groups.js');
+  const {parseVlookColorGroups}=await import('/script/badge-groups.js');
   const results=[];
   for(const head of [false,true])for(const tail of [false,true])for(const color of [false,true]){
    document.body.innerHTML=`<p>${head?'<span data-type="em">head</span>':''}<span data-type="em code">core</span>${tail?'<span data-type="em">tail</span>':''}${color?'<span data-type="sub em">Rd</span>':''}</p>`;
-   const group=parseBadgeGroups(document.querySelector('p'))[0];
+   const group=parseVlookColorGroups(document.querySelector('p'))[0];
    results.push(group.members.length===1+Number(head)+Number(tail)+Number(color) && group.members.every(node=>item.getVlookSelectedSpanList(node)?.map(s=>s.dom).every((dom,i)=>dom===group.members[i])));
   }
   for(const barrier of [' ','ordinary text','\t','\n','&nbsp;','　','<!--boundary-->','<br>']){
    document.body.innerHTML=`<p><span data-type="em code">first</span>${barrier}<span data-type="em">italic</span>${barrier}<span data-type="em code">second</span>${barrier}<span data-type="em sub">Rd</span></p>`;
-   const groups=parseBadgeGroups(document.querySelector('p'));
+   const groups=parseVlookColorGroups(document.querySelector('p')).filter(group=>group.kind==='badge');
    results.push(groups.length===2&&groups.every(g=>g.members.length===1)&&item.getVlookSelectedSpanList(document.querySelector('[data-type="em"]'))===null);
   }
   for(const boundary of ['','\u200b','\u200c\u200d\u2060\ufeff']){
    document.body.innerHTML=`<p><span data-type="em">head</span>${boundary}<span data-type="code em">core</span>${boundary}<span data-type="em">tail</span>${boundary}<span data-type="em sub">Rd</span></p>`;
-   results.push(parseBadgeGroups(document.querySelector('p'))[0].members.length===4);
+   results.push(parseVlookColorGroups(document.querySelector('p'))[0].members.length===4);
   }
   document.body.innerHTML='<p><span data-type="em code">a</span><span data-type="em">tail</span><span data-type="em code">b</span></p>';
-  const adjacent=parseBadgeGroups(document.querySelector('p'));results.push(adjacent.length===2&&adjacent[0].members.length===2&&adjacent[1].members.length===1);
-  document.body.innerHTML='<p><span data-type="em text">head</span><span data-type="text code em">code</span></p>';results.push(parseBadgeGroups(document.querySelector('p'))[0].members.length===2);
-  document.body.innerHTML='<p><span data-type="em code chked">special</span><span data-type="em">ordinary</span></p>';results.push(parseBadgeGroups(document.querySelector('p')).length===0);
+  const adjacent=parseVlookColorGroups(document.querySelector('p'));results.push(adjacent.length===2&&adjacent[0].members.length===2&&adjacent[1].members.length===1);
+  document.body.innerHTML='<p><span data-type="em text">head</span><span data-type="text code em">code</span></p>';results.push(parseVlookColorGroups(document.querySelector('p'))[0].members.length===2);
+  document.body.innerHTML='<p><span data-type="em code chked">special</span><span data-type="em">ordinary</span></p>';
+  const [checkbox]=parseVlookColorGroups(document.querySelector('p'));
+  results.push(checkbox.kind==='checkbox' && checkbox.members.length===1 && item.getVlookSelectedSpanList(checkbox.code)===null);
   return results;
  });
  assert(result.every(Boolean),JSON.stringify(result));
@@ -237,4 +239,372 @@ test('MV-BUG-0056/C74: completed edits do not recolor later host replacements wi
   await pause();await pause();return {writes:writes.length,style:document.getElementById('replacement').style.cssText};
  });
  assert.deepEqual(result,{writes:1,style:''});
+});
+
+test('MV-BUG-0056/C81: five component types share menu, deferred edits, resets and saved source', async () => {
+ const results = await manualFixture(async () => {
+  const {VLookPluginEnter: enter} = plugin;
+  window.siyuan = {config:{system:{workspaceDir:'fixture'}}};
+  const {CodeLabelParse} = await import('/script/vlook13/codelabel-parse.js');
+  const {config} = await import('/script/vlook13/b320config.js');
+  const {RenderVLook13} = await import('/script/vlook13/codelabel-custom.js');
+  const {restoreCodePhoneticSource} = await import('/script/vlook13/phonetic-source.js');
+  const pg = config.theme.codelabel.ptype.find(p => p.typeid === 'pg');
+  const block = document.getElementById('value').closest('[data-node-id]');
+  const editor = block.firstElementChild;
+  document.body.insertAdjacentHTML('beforeend', '<div id="commonMenu"><div class="b3-menu__items"></div></div>');
+  theme.elements = new Set();
+  block.classList.add('protyle-wysiwyg--select');
+  block.dataset.type = 'NodeParagraph';
+  const {ClickMonitor} = await import('/script/theme-load-menubutton.js');
+  ClickMonitor();
+  const menu = document.querySelector('.b3-menu__items');
+  const results = [];
+  for (const [kind, sourceType, value, property] of [
+   ['progress','mark strong','120','--theme-wzline-pgbar-nameBgColor'],
+   ['steps','mark em','计划 &gt; 完成','--mv-vlook-steps-bg'],
+   ['scratch','strong wzCoatHide em','答案','--theme-wzline-coating-nameBgColor'],
+   ['sup-phonetic','sup em','yīn','--mv-vlook-phonetic-fg'],
+   ['code-phonetic','code','{音&amp;符}(yīn)','--mv-vlook-phonetic-fg'],
+  ]) {
+   const hint = kind === 'scratch' ? '<span id="hint" data-type="em wzCoatShow">提示</span>\u2060' : '';
+   editor.innerHTML = `${hint}<span id="core" data-type="${sourceType}" style="font-weight:600">${value}</span>\u2060`;
+   const renderPg = () => { if (kind === 'code-phonetic') new CodeLabelParse(pg, block).render(); };
+   renderPg();
+   const getCore = () => document.getElementById('core');
+   const style = () => getCore().style.getPropertyValue(property);
+   const choose = async color => {
+    menu.replaceChildren();
+    const target = editor.querySelector('rt, #hint') ?? getCore();
+    target.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,button:2}));
+    await pause();
+    const choices = [...menu.querySelectorAll('button[id="wzselect"]')];
+    const button = menu.querySelector(`button[custom-attr-value="${color}"]`);
+    if (button) await button.onclick({currentTarget:button});
+    return choices.length;
+   };
+   const firstMenuCount = await choose('Rd');
+   const code = getCore().nextElementSibling;
+   code.id = 'widget-color';
+   const first = {style:style(), text:code.textContent};
+   const secondMenuCount = await choose('Bu!');
+   const emphasis = {style:style(), text:code.textContent, count:editor.querySelectorAll('[data-type="em sub"]').length};
+   const saved = writes.at(-1).html;
+   if (kind === 'scratch') {
+    focusColor('widget-color');
+    getSelection().collapse(document.getElementById('hint').firstChild, 1);
+    document.getElementById('outside').click();
+    await pause();
+    results.push(getCore().getAttribute('data-type').includes('wzCoatHide'));
+    document.getElementById('hint').click();
+    await pause();
+    results.push(getCore().getAttribute('data-type').includes('wzCoatShow'));
+   }
+   if (kind === 'code-phonetic') {
+    getCore().querySelector('rt').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}));
+    results.push(getCore().innerHTML === value && style().includes('--m-ac-bu'));
+   }
+   const reloaded = new DOMParser().parseFromString(saved, 'text/html').getElementById('core');
+   results.push(firstMenuCount === 2 && secondMenuCount === 2, first.style.includes('--m-ac-rd') && first.text === 'Rd');
+   results.push(emphasis.style.includes('--m-ac-bu') && emphasis.text === 'Bu!' && emphasis.count === 1);
+   results.push(reloaded.innerHTML === value && reloaded.style.getPropertyValue(property) === emphasis.style);
+   if (kind === 'code-phonetic') results.push(!saved.includes('<ruby') && !reloaded.classList.contains('vk-pg'));
+   renderPg();
+   await editColor('gN', 'widget-color');
+   results.push(style() === emphasis.style);
+   await leaveColor();
+   results.push(style().includes('--m-ac-gn') && code.textContent === 'gN');
+   await editColor('invalid', 'widget-color');
+   await leaveColor();
+   results.push(style() === '' && code.textContent === 'invalid' && getCore().style.fontWeight === '600');
+   await choose('Rd!');
+   focusColor('widget-color');
+   editor.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:'deleteContentBackward'}));
+   const replacement = editor.cloneNode(true);
+   replacement.querySelector('#widget-color').remove();
+   if (kind === 'code-phonetic') {
+    restoreCodePhoneticSource(replacement.querySelector('#core'), value);
+    config.theme.codelabel.render.enable = true;
+    RenderVLook13();
+   }
+   editor.innerHTML = replacement.innerHTML;
+   await leaveColor();
+   results.push(style() === '' && !document.getElementById('widget-color'));
+   if (kind === 'code-phonetic') results.push(getCore().querySelector('rt')?.textContent === 'yīn');
+   results.push(enter.ResolveColorGroups(block)[0]?.kind === kind);
+  }
+  return results;
+ });
+ assert(results.every(Boolean), JSON.stringify(results));
+});
+
+test('MV-BUG-0056/C81: mixed native conversion applies each first code after IME without crossing group boundaries',async()=>{
+ const result=await manualFixture(async()=>{
+  const editor=document.getElementById('value').parentElement;
+  const block=editor.parentElement;
+  editor.textContent='composition';editor.focus();getSelection().collapse(editor.firstChild,1);
+  editor.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+  editor.innerHTML='<span id="progress" data-type="strong mark">50</span>\u200b<span data-type="em sub">rD</span><span id="steps" data-type="em mark">A &gt; B</span><span data-type="em sub">Bu!</span><span id="sup" data-type="em sup">zhù</span> <span data-type="em sub">Gn</span><span data-type="code">plain</span><span data-type="em sub">Rd</span>';
+  await pause();const during=writes.length;
+  getSelection().collapse(document.getElementById('sup').firstChild,0);
+  editor.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));
+  await leaveColor();await pause();
+  const colors=[...editor.querySelectorAll('span[id]')].map(node=>node.style.cssText);
+  const {resolve, promise}=Promise.withResolvers();
+  const {mv}=await import('/script/mv-util.js');
+  const write=mv.UpdateBlockByDom_API;
+  let failed=0;
+  mv.UpdateBlockByDom_API=async(...args)=>{if(failed++===0){resolve();throw Error('fixture');}return write(...args);};
+  const tail=editor.querySelector('#progress + span');tail.id='retry';
+  await editColor('Gn','retry');await leaveColor();await promise;
+  const beforeRetry=writes.length;
+  focusColor('retry');await pause();await leaveColor();
+  const afterRetry=writes.length;
+  await editColor('Bu','retry');theme.eventTarget.dispatchEvent(new Event('destroy'));await leaveColor();
+  return {during,colors,beforeRetry,afterRetry,afterDestroy:writes.length,kinds:plugin.VLookPluginEnter.ResolveColorGroups(block).map(g=>[g.kind,g.color?.textContent])};
+ });
+ assert.equal(result.during,0);
+ assert(result.colors[0].includes('--m-ac-rd'));assert(result.colors[1].includes('--m-ac-bu'));assert.equal(result.colors[2],'');
+ assert.equal(result.afterRetry,result.beforeRetry+1);assert.equal(result.afterDestroy,result.afterRetry);
+ assert.deepEqual(result.kinds,[['progress','Bu'],['steps','Bu!'],['sup-phonetic',undefined]]);
+});
+
+test('MV-BUG-0056/C82: checkbox and counter share menu and editing commits and persist their original actions', async () => {
+ const result = await manualFixture(async () => {
+  const {VLookPluginEnter: enter} = plugin;
+  const block = document.getElementById('value').closest('[data-node-id]');
+  const editor = block.firstElementChild;
+  editor.innerHTML = '<span id="box" data-type="unchk em">[ ]</span>\u2060<span id="label" data-type="code unchk em">Review</span>'
+    + '<span id="number" data-type="count em text">+[2]</span><span id="task" data-type="code count em" style="--theme-wzline-count-nameBgcolor:var(--m-ac-pu);font-weight:600">Count</span>'
+    + ' / <span id="orphan" data-type="em count">+[9]</span> <!-- hard boundary --><span id="other" data-type="em code count">Separate</span> <span id="not-color" data-type="em sub">Gn</span>'
+    + '<span id="mismatched" data-type="em chked">[x]</span><span data-type="em code unchk">Separate checkbox</span>';
+  document.body.insertAdjacentHTML('beforeend','<div id="commonMenu"><div class="b3-menu__items"></div></div>');
+  theme.elements = new Set();
+  const get = id => document.getElementById(id);
+  const menu = document.querySelector('#commonMenu .b3-menu__items');
+  const choose = async (id, value) => {
+   menu.replaceChildren();
+   enter.MenuShow({target:get(id),button:2});
+   await pause();
+   const button = menu.querySelector(`button[custom-attr-value="${value}"]`);
+   if (!button) throw Error('Color menu missing for '+id);
+   await button.onclick({currentTarget:button});
+  };
+  const click = id => enter.WzLabelClick({target:get(id)});
+  const style = (id, role) => get(id).style.getPropertyValue(role);
+  const fg = '--mv-vlook-count-fg', bg = '--mv-vlook-count-bg', accent = '--theme-wzline-chked-nameBgcolor';
+  const colors = () => ['number','task'].map(id => [style(id,fg),style(id,bg)]);
+  const baseline = writes.length;
+  const legacy = style('task','--theme-wzline-count-nameBgcolor');
+  await choose('box','Bu!');
+  get('label').nextElementSibling.id = 'box-color';
+  await choose('number','Rd!');
+  get('task').nextElementSibling.id = 'count-color';
+  const emphasized = colors();
+  const legacyAfterSelect = style('task','--theme-wzline-count-nameBgcolor');
+  const board = await enter.ResolveColorGroups(block).map(group => [group.kind,group.members.map(node=>node.id)]);
+  await click('box');
+  const checked = get('box').textContent;
+  await click('box');
+  const unchecked = [get('box').textContent,get('box-color').textContent,style('box',accent),style('label',accent)];
+  await click('number');
+  await click('count-color');
+  await click('orphan');
+  await click('mismatched');
+  const afterClick = [get('number').textContent,get('orphan').textContent,get('mismatched').textContent,get('count-color').textContent];
+  await editColor('rD','count-color');
+  const during = colors();
+  const beforeRegular = writes.length;
+  await leaveColor();
+  const regular = colors();
+  const regularWrites = writes.length-beforeRegular;
+  const saved = new DOMParser().parseFromString(writes.at(-1).html,'text/html');
+  const reloaded = ['number','task'].map(id => [saved.getElementById(id).style.getPropertyValue(fg),saved.getElementById(id).style.getPropertyValue(bg)]);
+  await editColor('invalid','box-color');
+  await leaveColor();
+  const invalid = [get('box-color').textContent, style('box',accent),style('label',accent)];
+  focusColor('count-color');
+  editor.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:'deleteContentBackward'}));
+  get('count-color').remove();
+  await leaveColor();
+  return {baseline,legacy,legacyAfterSelect,board,emphasized,checked,unchecked,afterClick,during,regular,regularWrites,reloaded,invalid,reset:colors(),font:get('task').style.fontWeight};
+ });
+ assert.equal(result.baseline,0);
+ assert.equal(result.legacy,'var(--m-ac-pu)');
+ assert.equal(result.legacyAfterSelect,'');
+ assert.deepEqual(result.board,[['checkbox',['box','label','box-color']],['count',['number','task','count-color']],['count',['other']],['checkbox',['']]]);
+ assert.deepEqual(result.emphasized,Array(2).fill(['#fff','var(--m-ac-rd)']));
+ assert.equal(result.checked,'[x]');
+ assert.deepEqual(result.unchecked,['[ ]','Bu!','var(--m-ac-bu)','var(--m-ac-bu)']);
+ assert.deepEqual(result.afterClick,['+[3]','+[9]','[x]','Rd!']);
+ assert.deepEqual(result.during,result.emphasized);
+ assert.deepEqual(result.regular,Array(2).fill(['var(--m-ac-rd)','']));
+ assert.equal(result.regularWrites,1);
+ assert.deepEqual(result.reloaded,result.regular);
+ assert.deepEqual(result.invalid,['invalid','','']);
+ assert.deepEqual(result.reset,Array(2).fill(['','']));
+ assert.equal(result.font,'600');
+});
+
+test('MV-BUG-0056/C82: first manually entered tails apply after a native block edit', async () => {
+ const result = await manualFixture(async () => {
+  const editor = document.getElementById('value').parentElement;
+  editor.innerHTML = '<span data-type="em count">+[0]</span><span id="task" data-type="em code count">Count</span> / <span data-type="em unchk">[ ]</span><span id="label" data-type="em code unchk">Review</span>';
+  editor.focus();
+  getSelection().collapse(document.getElementById('task').firstChild,1);
+  editor.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:'insertText'}));
+  editor.innerHTML = editor.innerHTML.replace('Count</span>','Count</span>\u200b<span id="new-count" data-type="em sub">Rd</span>')
+   .replace('Review</span>','Review</span><span data-type="em sub">Bu!</span>');
+  getSelection().collapse(document.getElementById('new-count').firstChild,2);
+  editor.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText'}));
+  await pause();
+  const during = document.getElementById('task').style.getPropertyValue('--mv-vlook-count-fg');
+  await leaveColor();
+  return {during, counter:document.getElementById('task').style.getPropertyValue('--mv-vlook-count-fg'), checkbox:document.getElementById('label').style.getPropertyValue('--theme-wzline-chked-nameBgcolor'), saved:writes.length};
+ });
+ assert.deepEqual(result,{during:'',counter:'var(--m-ac-rd)',checkbox:'var(--m-ac-bu)',saved:2});
+});
+
+test('MV-BUG-0056/C83: native format menus preserve existing component ownership and ordinary subscripts', async () => {
+ const result = await manualFixture(async () => {
+  const {VLookPluginEnter: enter} = plugin;
+  const block = document.getElementById('value').closest('[data-node-id]');
+  block.firstElementChild.innerHTML = [
+   '<span id="head" data-type="em">head</span>\u2060<span id="badge" data-type="em code">badge</span><span id="foot" data-type="em">tail</span><span data-type="em sub">Rd</span>',
+   '<span id="bold" data-type="text strong">bold</span><span id="ordinary" data-type="em sub">index</span>',
+   '<span id="italic" data-type="em">italic</span>\u200b<span id="italic-color" data-type="sub em">Bu</span>',
+   '<span id="highlight" data-type="mark">highlight</span><!-- gap --><span id="highlight-gap" data-type="em sub">Rd</span>',
+   '<span id="underline" data-type="u">underline</span> <span id="underline-gap" data-type="em sub">Rd</span>',
+   '<span id="combo" data-type="strong u">combined</span><span data-type="em sub">Pu</span>',
+  ].join(' / ');
+  document.querySelector('.av [contenteditable]').innerHTML = '<span id="av-mark" data-type="mark">database</span><span data-type="em sub">Rd</span>';
+  document.body.insertAdjacentHTML('beforeend','<div id="commonMenu"><div class="b3-menu__items"></div></div><div data-readonly="true" class="protyle-wysiwyg"><div contenteditable="true"><span id="readonly-mark" data-type="mark">read only</span></div></div>');
+  theme.elements = new Set();
+  const get = id => document.getElementById(id);
+  const menu = document.querySelector('#commonMenu .b3-menu__items');
+  const open = async (id, button = 2) => {
+   menu.replaceChildren();
+   getSelection().selectAllChildren(get('bold'));
+   enter.MenuShow({target:get(id),button});
+   await pause();
+   return menu.querySelector('button[custom-attr-value="Bu!"]');
+  };
+  const ownership = enter.ResolveColorGroups(block).map(group => [group.kind,group.members.map(node=>node.id)]);
+  const excluded = [];
+  for (const id of ['ordinary','highlight-gap','underline-gap','combo','av-mark','readonly-mark']) excluded.push(!await open(id));
+  excluded.push(!await open('bold',0));
+  for (const id of ['bold','italic-color','highlight','underline']) {
+   const button = await open(id);
+   if (!button) throw Error(`Color menu missing for ${id}`);
+   await button.onclick({currentTarget:button});
+  }
+  const saved = new DOMParser().parseFromString(writes.at(-1).html,'text/html');
+  return {ownership,excluded,writes:writes.length,values:['bold','italic','highlight','underline'].map(id=>saved.getElementById(id).nextElementSibling.textContent),ordinary:saved.getElementById('ordinary').textContent,tailCount:saved.querySelectorAll('[data-type~="sub"]').length};
+ });
+ assert.deepEqual(result.ownership,[
+  ['badge',['head','badge','foot','']],['inline-strong',['bold','ordinary']],['inline-em',['italic','italic-color']],
+  ['inline-mark',['highlight']],['inline-u',['underline']],
+ ]);
+ assert(result.excluded.every(Boolean));
+ assert.equal(result.writes,4);
+ assert.deepEqual(result.values,Array(4).fill('Bu!'));
+ assert.equal(result.ordinary,'index');
+ assert.equal(result.tailCount,9);
+});
+
+test('MV-BUG-0056/C83: native underscore syntax saves as an italic subscript without consuming adjacent text', async () => {
+ const result = await manualFixture(async () => {
+  const {VLookPluginEnter: enter} = plugin;
+  const editor = document.getElementById('value').parentElement;
+  editor.innerHTML = '<span data-type="strong" id="native">Typed</span> / <span data-type="u">Boundary</span> _\u200b<span data-type="sub" id="separate">Rd</span>\u200b_';
+  editor.focus();
+  getSelection().collapse(document.getElementById('native').firstChild,1);
+  editor.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:'insertText'}));
+  editor.innerHTML = editor.innerHTML.replace('Typed</span>','Typed</span>_\u200b<span id="new-sub" data-type="sub">\u2060Bu</span>\u200b_');
+  getSelection().collapse(document.getElementById('new-sub').firstChild,2);
+  editor.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText'}));
+  await pause();
+  const before = [document.getElementById('new-sub').getAttribute('data-type'), writes.length];
+  await leaveColor();
+  const saved = new DOMParser().parseFromString(writes.at(-1).html,'text/html');
+  return {before, type:saved.getElementById('new-sub').getAttribute('data-type'), value:saved.getElementById('new-sub').textContent,
+   following:saved.getElementById('new-sub').nextSibling.textContent, excluded:saved.getElementById('separate').getAttribute('data-type'),
+   groups:enter.ResolveColorGroups(editor.parentElement).map(group=>[group.kind,group.color?.id]), writes:writes.length};
+ });
+ assert.deepEqual(result,{before:['sub',0],type:'em sub',value:'\u2060Bu',following:'\u200b / ',excluded:'sub',groups:[['inline-strong','new-sub'],['inline-u',undefined],['inline-sub',undefined]],writes:1});
+});
+
+test('MV-BUG-0056/C84: adjacent native scripts own separate tails and preserve phonetics and ordinary subscripts', async () => {
+ const result = await manualFixture(async () => {
+  const {VLookPluginEnter: enter} = plugin;
+  const block = document.getElementById('value').closest('[data-node-id]');
+  const editor = block.firstElementChild;
+  editor.innerHTML = '<span id="upper" data-type="sup">upper</span>\u200b<span id="lower" data-type="text sub">lower</span>'
+   + ' · <span id="phonetic" data-type="em sup">yīn</span><span id="phonetic-color" data-type="em sub">Rd</span>'
+   + ' · <span id="index" data-type="sub">index</span><!-- boundary --><span id="loose-tail" data-type="em sub">Bu</span>';
+  document.body.insertAdjacentHTML('beforeend','<div id="commonMenu"><div class="b3-menu__items"></div></div>');
+  theme.elements = new Set();
+  const get = id => document.getElementById(id);
+  const menu = document.querySelector('#commonMenu .b3-menu__items');
+  const open = async (id, value) => {
+   menu.replaceChildren();
+   enter.MenuShow({target:get(id),button:2});
+   await pause();
+   return menu.querySelector(`button[custom-attr-value="${value}"]`);
+  };
+  const choose = async (id, value) => {
+   const action = await open(id,value);
+   if (!action) throw Error(`Color menu missing for ${id}`);
+   await action.onclick({currentTarget:action});
+  };
+  const noLooseMenu = !await open('loose-tail','Bu');
+  await choose('upper','Gn');
+  get('upper').nextElementSibling.id = 'upper-tail';
+  await choose('lower','Bu!');
+  get('lower').nextElementSibling.id = 'lower-tail';
+  await choose('upper-tail','Ro');
+  await choose('phonetic','Cy');
+  const ownership = () => enter.ResolveColorGroups(block).map(group=>[group.kind,group.code.id,group.color?.textContent]);
+  const chosen = ownership();
+  await editColor('Gn','lower-tail');
+  const during = writes.length;
+  await leaveColor();
+  focusColor('upper-tail');
+  editor.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:'deleteContentBackward'}));
+  get('upper-tail').remove();
+  await leaveColor();
+  const saved = new DOMParser().parseFromString(writes.at(-1).html,'text/html');
+  return {noLooseMenu, chosen, during, after:ownership(), writes:writes.length,
+   types:['upper','lower','lower-tail','phonetic','index','loose-tail'].map(id=>saved.getElementById(id).getAttribute('data-type')),
+   savedValue:saved.getElementById('lower-tail').textContent, phoneticStyle:get('phonetic').style.getPropertyValue('--mv-vlook-phonetic-fg')};
+ });
+ assert(result.noLooseMenu);
+ assert.deepEqual(result.chosen,[['inline-sup','upper','Ro'],['inline-sub','lower','Bu!'],['sup-phonetic','phonetic','Cy'],['inline-sub','index',undefined]]);
+ assert.deepEqual(result.after,[['inline-sup','upper',undefined],['inline-sub','lower','Gn'],['sup-phonetic','phonetic','Cy'],['inline-sub','index',undefined]]);
+ assert.equal(result.during,4);
+ assert.equal(result.writes,6);
+ assert.deepEqual(result.types,['sup','text sub','em sub','em sup','sub','em sub']);
+ assert.equal(result.savedValue,'Gn');
+ assert.equal(result.phoneticStyle,'var(--m-ac-cy)');
+});
+
+test('MV-BUG-0056/C84: native split syntax for adjacent upper and lower scripts saves both original formats', async () => {
+ const result = await manualFixture(async () => {
+  const {VLookPluginEnter: enter} = plugin;
+  const editor = document.getElementById('value').parentElement;
+  editor.innerHTML = '<span id="upper" data-type="sup">upper</span><span id="lower" data-type="sub">lower</span>';
+  editor.focus();
+  getSelection().collapse(editor.lastElementChild.firstChild,2);
+  editor.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:'insertText'}));
+  editor.innerHTML = '<span id="upper" data-type="sup">upper</span>\u200b_\u200b<span data-type="sub">\u2060Gn</span>\u200b_\u200b'
+   + '<span id="lower" data-type="sub">lower</span>\u200b_\u200b<span data-type="sub">\u2060Bu!</span>\u200b_\u200b';
+  getSelection().collapse(editor.lastElementChild.firstChild,2);
+  editor.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText'}));
+  await pause();
+  await leaveColor();
+  return {writes:writes.length, groups:enter.ResolveColorGroups(editor.parentElement).map(group=>[
+   group.kind,group.code.getAttribute('data-type'),group.color?.getAttribute('data-type'),group.color?.textContent,
+  ]), strayDelimiters:editor.textContent.includes('_')};
+ });
+ assert.deepEqual(result,{writes:2,groups:[['inline-sup','sup','em sub','\u2060Gn'],['inline-sub','sub','em sub','\u2060Bu!']],strayDelimiters:false});
 });
