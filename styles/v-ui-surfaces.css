@@ -1,0 +1,271 @@
+/* MV-BUG-0020/0031/0032: VLOOK surfaces, independent of title-bar accents. */
+:root {
+    --m-ui-panel-radius: 6px;
+    --m-ui-tab-group-bg: transparent;
+    --m-ui-tab-current-bg: color-mix(in srgb, var(--m-theme1-background) 6%, var(--m-d-bc));
+    --m-ui-tab-hover-bg: color-mix(in srgb, var(--m-theme1-background) 3%, var(--m-d-bc));
+    --m-ui-document-tab-current-bg: color-mix(in srgb, var(--m-d-bc) 18%, var(--m-menu-item-bg-color-1));
+    --m-ui-document-tab-hover-bg: color-mix(in srgb, var(--m-d-bc) 10%, var(--m-menu-item-bg-color-1));
+    --m-ui-document-tab-current-fg: var(--m-ui-on-toolbar);
+    --m-ui-document-tab-hover-fg: var(--m-ui-on-toolbar);
+    --m-ui-document-tab-edge: color-mix(in srgb, var(--m-ui-on-toolbar) 40%, var(--m-menu-item-bg-color-1));
+    --m-ui-document-tab-marker: var(--m-theme2-background);
+    --m-ui-tab-idle-fg: var(--m-d-fc);
+    --m-ui-tab-current-fg: var(--m-d-fc);
+    --m-ui-tab-hover-fg: var(--m-d-fc);
+    --m-ui-tab-divider: color-mix(in srgb, currentColor 12%, transparent);
+    --m-ui-tab-shadow: 0 1px 1px rgb(0 0 0 / 8%);
+    --m-ui-action-hover-bg: color-mix(in srgb, var(--m-theme1-background) 8%, var(--m-d-bc));
+    --m-ui-action-active-bg: color-mix(in srgb, var(--m-theme1-background) 14%, var(--m-d-bc));
+    --m-ui-action-fg: var(--m-d-fc);
+    --m-ui-action-hover-fg: var(--m-d-fc);
+    --m-ui-action-active-fg: var(--m-d-fc);
+    --m-ui-av-grid: color-mix(in srgb, var(--m-d-fc) 15%, var(--m-d-bc));
+    --m-ui-av-header-bg: color-mix(in srgb, var(--m-pn-c) 35%, var(--m-d-bc));
+    --m-ui-av-hover-bg: color-mix(in srgb, var(--m-theme1-background) 5%, var(--m-d-bc));
+    --m-ui-av-selected-bg: color-mix(in srgb, var(--m-theme1-background) 12%, var(--m-d-bc));
+    --b3-av-hover: var(--m-ui-av-hover-bg);
+    --b3-av-background-hl: var(--m-ui-av-selected-bg);
+}
+
+/* Only the document's three actions; labels/tags elsewhere retain their meaning. */
+.protyle-background__action:is(:focus-within, :has(> [data-mini-vlook-action-open]), :has(> [aria-expanded="true"])) {
+    opacity: 1;
+    transition: none;
+}
+.protyle-background__action > .b3-button:is([data-type="tag"], [data-type="icon"], [data-type="random"]) {
+    border-radius: var(--b3-border-radius);
+}
+
+/* Borrow VLOOK's tab group language, keeping all host sizing and drag behavior. */
+[data-type="wnd"] > .fn__flex:has(> .layout-tab-bar) {
+    background: var(--m-menu-item-bg-color-1);
+}
+[data-type="wnd"] > .fn__flex > .layout-tab-bar {
+    --m-ui-tab-idle-fg: var(--m-ui-on-toolbar);
+    --m-ui-tab-current-bg: var(--m-ui-document-tab-current-bg);
+    --m-ui-tab-hover-bg: var(--m-ui-document-tab-hover-bg);
+    --m-ui-tab-current-fg: var(--m-ui-document-tab-current-fg);
+    --m-ui-tab-hover-fg: var(--m-ui-document-tab-hover-fg);
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar:not(.layout-tab-bar--readonly) {
+    color: var(--m-ui-tab-idle-fg);
+    background: var(--m-ui-tab-group-bg) !important;
+    background-image: none !important;
+    border-radius: var(--b3-border-radius);
+    border-bottom-color: transparent;
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:not(.item--readonly) {
+    color: var(--m-ui-tab-idle-fg) !important;
+    background: transparent !important;
+    border-radius: var(--b3-border-radius);
+    box-shadow: none;
+    transition: none;
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:not(.item--readonly):hover {
+    color: var(--m-ui-tab-hover-fg) !important;
+    background: var(--m-ui-tab-hover-bg) !important;
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item.item--focus:not(.item--readonly) {
+    color: var(--m-ui-tab-current-fg) !important;
+    background: var(--m-ui-tab-current-bg) !important;
+    box-shadow: var(--m-ui-tab-shadow);
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:not(.item--readonly)::after {
+    content: '';
+    position: absolute;
+    inset: 25% -4px 25% auto;
+    width: 1px;
+    height: auto;
+    background: var(--m-ui-tab-divider) !important;
+    pointer-events: none;
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:is(:last-child, :hover, .item--focus)::after,
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:has(+ .item:is(:hover, .item--focus))::after {
+    display: none;
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:not(.item--readonly) :is(.item__text, .item__graphic, .item__close, .item__close svg) {
+    color: inherit !important;
+    background: transparent !important;
+    transition: none;
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:focus-visible {
+    outline: 2px solid var(--m-control-focus-ring);
+    outline-offset: -2px;
+}
+[data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly {
+    color: var(--m-ui-on-toolbar);
+    background: transparent !important;
+}
+
+/* MV-BUG-0036: tab surfaces stay quiet; interaction carries the contextual accent. */
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:not(.item--readonly):is(:hover,.item--focus) {
+    outline: 1px solid color-mix(in srgb, var(--m-control-edge) 25%, transparent);
+    outline-offset: -1px;
+}
+:is([data-type="wnd"] > .fn__flex, .av__header) .layout-tab-bar .item:not(.item--readonly):focus-visible {
+    outline: 2px solid var(--m-control-focus-ring);
+}
+
+/* C43: a distinct current document tile; content/database tabs stay quiet. */
+[data-type="wnd"] > .fn__flex > .layout-tab-bar .item.item--focus:not(.item--readonly) {
+    outline: 1px solid var(--m-ui-document-tab-edge);
+    outline-offset: -1px;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+}
+[data-type="wnd"] > .fn__flex > .layout-tab-bar .item.item--focus:not(.item--readonly)::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 25%;
+    bottom: 25%;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--m-ui-document-tab-marker);
+    pointer-events: none;
+}
+[data-type="wnd"] > .fn__flex > .layout-tab-bar .item.item--focus:not(.item--readonly):focus-visible {
+    outline: 2px solid var(--m-control-focus-ring);
+}
+
+/* MV-BUG-0020 / reference tabs: flat solid bookmarks join a full-width rule.
+   Keep the host row/overflow sizing, with both tab bottoms 3px above its edge. */
+:root {
+    --m-ui-notebook-tab-idle-bg: color-mix(in srgb, var(--m-theme2-background) 60%, var(--m-d-bc));
+    --m-ui-notebook-tab-current-bg: color-mix(in srgb, var(--m-theme2-background) 80%, var(--m-d-bc));
+    --m-ui-notebook-tab-idle-fg: var(--m-ui-content-fg);
+    --m-ui-notebook-tab-current-fg: var(--m-ui-content-fg);
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex:has(> .layout-tab-bar) {
+    min-height: var(--b3-ui-panel-height, 42px);
+    box-shadow: inset 0 -3px var(--m-ui-notebook-tab-idle-bg);
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar {
+    display: flex;
+    height: var(--b3-ui-panel-height, 42px);
+    box-sizing: border-box;
+    border-bottom: 3px solid var(--m-ui-notebook-tab-idle-bg);
+    /* MV-BUG-0020: the line's container must be square as well as its tabs. */
+    border-radius: 0;
+}
+html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex:has(> .layout-tab-bar) {
+    min-height: var(--b3-ui-panel-height, 34px);
+}
+html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar {
+    height: var(--b3-ui-panel-height, 34px);
+}
+body:not(.body--toolbar-hide):not(.body--window) #layouts [data-type="wnd"] > .fn__flex:has(> .layout-tab-bar) {
+    background: var(--m-d-bc);
+    --m-control-idle-bg: var(--m-control-panel-idle-bg);
+    --m-control-idle-fg: var(--m-control-panel-idle-fg);
+    --m-control-hover-bg: var(--m-control-panel-hover-bg);
+    --m-control-hover-fg: var(--m-control-panel-hover-fg);
+    --m-control-focus-ring: var(--m-control-panel-focus-ring);
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) > .item:not(.item--readonly) {
+    --mv-document-tab-height: 32px;
+    box-sizing: border-box;
+    align-self: flex-end;
+    height: calc(var(--mv-document-tab-height) - 8px);
+    min-height: 0;
+    margin-block: 0;
+    transform: none;
+    border-radius: 4px 4px 0 0;
+    color: var(--m-ui-notebook-tab-idle-fg) !important;
+    background: var(--m-ui-notebook-tab-idle-bg) !important;
+    box-shadow: none;
+    outline: none;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) > .item.item--focus:not(.item--readonly) {
+    height: var(--mv-document-tab-height);
+    color: var(--m-ui-notebook-tab-current-fg) !important;
+    background: var(--m-ui-notebook-tab-current-bg) !important;
+}
+html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) > .item:not(.item--readonly) {
+    --mv-document-tab-height: 28px;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) > .item:not(.item--readonly)::before,
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) > .item:not(.item--readonly)::after {
+    display: none;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) > .item:not(.item--readonly):focus-visible {
+    outline: 2px solid var(--m-control-focus-ring);
+    outline-offset: -2px;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly > .item--readonly {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+    align-self: flex-end;
+    box-sizing: border-box;
+    height: 24px;
+    min-height: 0;
+    margin-block: 0;
+    padding-block: 0;
+}
+html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly > .item--readonly {
+    height: 20px;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon {
+    height: 24px;
+    box-sizing: border-box;
+    border-radius: 4px 4px 0 0;
+    color: var(--m-ui-panel-fg);
+    background-color: var(--m-ui-notebook-tab-idle-bg);
+}
+html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon {
+    height: 20px;
+}
+
+/* C71: reserve an actual action lane, rather than overlapping the last tab
+   with the host's negative action margin or stretching the controls apart. */
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow-x: auto;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly {
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-left: 0;
+    padding-inline: 4px;
+    overflow: hidden;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly > .item--readonly {
+    flex: 0 0 auto;
+    gap: 4px;
+    height: 28px;
+    margin-inline: 0;
+    padding: 2px 0;
+    overflow: visible;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly > .item--readonly > .fn__flex-1 {
+    display: none;
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 4px;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--m-control-idle-fg);
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon:hover {
+    background-color: var(--m-control-hover-bg);
+    color: var(--m-control-hover-fg);
+}
+body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon svg {
+    width: 16px;
+    height: 16px;
+}
+html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly > .item--readonly {
+    height: 28px;
+}
+html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon {
+    height: 24px;
+}

@@ -1,0 +1,308 @@
+/* MV-BUG-0039..0042 / C34..38. Role surfaces are local to each host container. */
+:root {
+    --m-ui-panel-fg: var(--m-d-fc);
+    --m-ui-panel-muted: var(--m-d-fc);
+    --m-ui-content-fg: var(--m-d-fc);
+    --m-ui-content-muted: var(--m-d-fc);
+    --m-ui-surface-line: color-mix(in srgb, var(--m-ui-content-fg) 14%, var(--m-d-bc));
+    --m-ui-panel-line: color-mix(in srgb, var(--m-ui-panel-fg) 14%, var(--m-left-panel-bg-color));
+    --m-ui-panel-raised: color-mix(in srgb, var(--m-ui-panel-fg) 3%, var(--m-left-panel-bg-color));
+    --m-ui-content-raised: color-mix(in srgb, var(--m-ui-content-fg) 3%, var(--m-d-bc));
+}
+
+/* Standard plugin CSS consumes these inherited SiYuan variables just as native docks do. */
+#layouts :is(.layout__dockl, .layout__dockr, .layout__dockb) .layout-tab-container,
+#layouts .dockPanel {
+    --b3-theme-background: var(--m-left-panel-bg-color);
+    --b3-theme-background-light: var(--m-ui-panel-raised);
+    --b3-theme-surface: var(--m-ui-panel-raised);
+    --b3-theme-surface-light: var(--m-ui-panel-raised);
+    --b3-theme-on-background: var(--m-ui-panel-fg);
+    --b3-theme-on-surface: var(--m-ui-panel-muted);
+    --b3-theme-on-surface-light: var(--m-ui-panel-muted);
+    --b3-border-color: var(--m-ui-panel-line);
+    --b3-list-hover: var(--m-control-panel-hover-bg);
+    --b3-list-icon-hover: var(--m-control-panel-hover-bg);
+    color: var(--b3-theme-on-background);
+    background-color: var(--b3-theme-background);
+}
+#layouts :is(.layout__dockl, .layout__dockr, .layout__dockb) .block__icons {
+    background: var(--m-left-panel-bg-color);
+    color: var(--m-ui-panel-fg);
+    border-radius: 0;
+}
+#layouts .dockPanel :is(.b3-text-field, .b3-select) {
+    color: var(--b3-theme-on-background);
+    background-color: var(--b3-theme-background);
+}
+#layouts :is(.layout__dockl, .layout__dockr, .layout__dockb) .b3-list-item:not([style*="color" i]) {
+    border: 0;
+    border-radius: var(--b3-border-radius);
+    color: var(--m-ui-panel-fg);
+    box-shadow: none;
+}
+#layouts :is(.layout__dockl, .layout__dockr, .layout__dockb) .b3-list-item:not(.b3-list-item--focus):hover {
+    background: var(--m-control-panel-hover-bg);
+    color: var(--m-control-panel-hover-fg);
+}
+#layouts :is(.layout__dockl, .layout__dockr, .layout__dockb) .b3-list-item.b3-list-item--focus {
+    background: var(--m-control-panel-selected-bg);
+    color: var(--m-control-panel-selected-fg);
+    box-shadow: inset 2px 0 var(--m-control-panel-edge);
+}
+
+/* MV-BUG-0050: the native agent composer reuses .protyle but is a panel input.
+ * The important background only counters the global important document-paper rule. */
+.agent-chat .agent-chat__input-area {
+    background: var(--m-left-panel-bg-color);
+    color: var(--m-ui-panel-fg);
+    border-color: var(--m-ui-panel-line);
+}
+.agent-chat .agent-chat__input-area .agent-chat__composer-host.protyle {
+    background: var(--m-left-panel-bg-color) !important;
+    color: var(--m-ui-panel-fg);
+    caret-color: var(--m-control-panel-edge);
+}
+.agent-chat .agent-chat__input-area:focus-within {
+    outline: 1px solid var(--m-control-panel-focus-ring);
+    outline-offset: -1px;
+}
+
+/* MV-BUG-0036: a review opened in a tab does not need a second colored title bar. */
+#layouts .layout-tab-container > [data-id] > .card__main:not(.fullscreen) > .block__icons {
+    background: var(--m-d-bc) !important;
+    color: var(--m-ui-content-fg);
+    border-radius: 0;
+    border-bottom: 1px solid var(--m-ui-surface-line);
+    box-sizing: border-box;
+}
+
+/* MV-BUG-0032: native AV controls must not borrow the cold Dock surface. */
+.av[data-av-type="table"] .av__row--header > .block__icons {
+    background: var(--m-ui-av-header-bg);
+    border-radius: 0;
+    margin: 0;
+}
+.av[data-av-type="table"] .av__row--header > .block__icons > .block__icon {
+    box-sizing: border-box;
+    border: 1px solid var(--m-ui-av-grid);
+}
+.protyle-db-row {
+    --b3-theme-background: var(--m-d-bc);
+    --b3-theme-background-light: var(--m-ui-content-raised);
+    --b3-theme-on-background: var(--m-ui-content-fg);
+    --b3-theme-on-surface: var(--m-ui-content-muted);
+    --b3-border-color: var(--m-ui-surface-line);
+    color: var(--m-ui-content-fg);
+    background: var(--m-d-bc);
+}
+.protyle-db-row > .block__icons {
+    background: var(--m-d-bc);
+    border-bottom: 1px solid var(--m-ui-surface-line);
+    border-radius: 0;
+    margin: 0;
+}
+.protyle-db-row__body :is(.custom-attr__avheader, .block__icons.av__row) {
+    background: transparent;
+    color: var(--m-ui-content-fg);
+}
+.protyle-db-row__body .block__icons.av__row {
+    border-bottom: 1px solid var(--m-ui-surface-line);
+    border-radius: 0;
+}
+.protyle-db-row__body .block__icons.av__row:hover { background: var(--m-control-content-hover-bg); }
+.protyle-db-row__body .b3-text-field {
+    color: var(--m-ui-content-fg);
+    background: var(--m-ui-content-raised);
+    box-shadow: inset 0 0 0 1px var(--m-ui-surface-line);
+}
+.protyle-db-row__body .b3-text-field:focus-visible {
+    outline: 2px solid var(--m-control-content-focus-ring);
+    outline-offset: -2px;
+}
+
+/* Management shells use content and navigation surfaces, with compact quiet edges. */
+:is([data-key="dialog-setting"], [data-key="dialog-history"], [data-key="dialog-historycompare"],
+    .b3-dialog:has(.template-manager)) .b3-dialog__container {
+    --b3-theme-background: var(--m-d-bc);
+    --b3-theme-background-light: var(--m-ui-content-raised);
+    --b3-theme-surface: var(--m-ui-content-raised);
+    --b3-theme-surface-light: var(--m-ui-content-raised);
+    --b3-theme-on-background: var(--m-ui-content-fg);
+    --b3-theme-on-surface: var(--m-ui-content-muted);
+    --b3-theme-on-surface-light: var(--m-ui-content-muted);
+    --b3-border-color: var(--m-ui-surface-line);
+    --b3-list-hover: var(--m-control-content-hover-bg);
+    color: var(--b3-theme-on-background);
+    background: var(--b3-theme-background);
+    border: 1px solid var(--b3-border-color);
+    border-radius: var(--b3-border-radius-b);
+    box-shadow: var(--b3-dialog-shadow);
+}
+:is([data-key="dialog-setting"], [data-key="dialog-history"], [data-key="dialog-historycompare"],
+    .b3-dialog:has(.template-manager)) :is(.b3-text-field, .b3-select) {
+    color: var(--b3-theme-on-background);
+    background-color: var(--b3-theme-background);
+    border-radius: var(--b3-border-radius);
+}
+:is([data-key="dialog-setting"], [data-key="dialog-history"], [data-key="dialog-historycompare"],
+    .b3-dialog:has(.template-manager)) .b3-text-field::placeholder {
+    color: var(--b3-theme-on-surface);
+    opacity: 1;
+}
+:is([data-key="dialog-setting"], [data-key="dialog-history"], [data-key="dialog-historycompare"],
+    .b3-dialog:has(.template-manager)) :is(.b3-text-field, .b3-select):focus-visible {
+    outline: 2px solid var(--m-control-content-focus-ring);
+    outline-offset: -2px;
+}
+
+/* Settings groups retain the host's search, anchor and scrolling structure. */
+/* MV-BUG-0036: retain the secondary action edge independently of state shadows. */
+[data-key="dialog-setting"] .b3-button:is(.b3-button--outline, .b3-button--cancel):not(.b3-button--error, .b3-button--warning) {
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--m-ui-content-fg) 35%, var(--m-d-bc));
+}
+[data-key="dialog-setting"] .config__side {
+    --b3-theme-background: var(--m-d-bc);
+    --b3-theme-on-background: var(--m-ui-content-fg);
+    --b3-theme-on-surface: var(--m-ui-content-muted);
+    --b3-list-hover: var(--m-control-content-hover-bg);
+    background: var(--b3-theme-background);
+    color: var(--b3-theme-on-background);
+    border-right: 1px solid var(--m-ui-surface-line);
+}
+[data-key="dialog-setting"] .config__tab-wrap {
+    background: var(--m-d-bc);
+    color: var(--m-ui-content-fg);
+}
+[data-key="dialog-setting"] .config__tab-container { padding: 20px 24px; }
+[data-key="dialog-setting"] .config-title {
+    color: var(--m-ui-content-fg);
+    font-weight: 600;
+    padding: 0 4px;
+    margin: 0 0 12px;
+}
+[data-key="dialog-setting"] .config-items {
+    background: var(--m-d-bc);
+    border: 1px solid var(--m-ui-surface-line);
+    border-radius: var(--m-ui-panel-radius);
+    padding: 0 16px;
+}
+[data-key="dialog-setting"] .config-item {
+    padding: 14px 0;
+    gap: 12px;
+    border-bottom: 1px solid var(--m-ui-surface-line);
+    background: transparent;
+}
+[data-key="dialog-setting"] .config-item:last-child { border-bottom: 0; }
+[data-key="dialog-setting"] .config-item__main { min-width: 0; }
+[data-key="dialog-setting"] .b3-label__text {
+    color: var(--m-ui-content-muted);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+[data-key="dialog-setting"] .config-name { color: var(--m-ui-content-fg); }
+html[data-ui-density="compact"] [data-key="dialog-setting"] .config-item { padding: 10px 0; }
+
+/* Shared management tab state; children inherit the row's foreground. */
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"], [data-key="dialog-setting"]) .layout-tab-bar {
+    background: var(--m-ui-content-raised);
+    border-radius: var(--b3-border-radius);
+    border-bottom: 1px solid var(--m-ui-surface-line);
+    gap: 4px;
+    padding: 4px;
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"], [data-key="dialog-setting"]) .layout-tab-bar .item {
+    color: var(--m-ui-content-fg);
+    background: transparent;
+    border-radius: var(--b3-border-radius);
+    box-shadow: none;
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"], [data-key="dialog-setting"]) .layout-tab-bar .item:hover {
+    color: var(--m-control-content-hover-fg);
+    background: var(--m-control-content-hover-bg);
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"], [data-key="dialog-setting"]) .layout-tab-bar .item.item--focus {
+    color: var(--m-control-content-selected-fg);
+    background: var(--m-control-content-selected-bg);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-control-content-edge) 30%, transparent);
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"], [data-key="dialog-setting"]) .layout-tab-bar .item :is(.item__text, svg) {
+    color: inherit;
+    background: transparent;
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"], [data-key="dialog-setting"]) .layout-tab-bar .item::after { display: none; }
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"]) :is(.history__action, .history__snapshot-toolbar, .block__icons) {
+    background: var(--m-ui-content-raised);
+    color: var(--m-ui-content-fg);
+    border-radius: 0;
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"]) .history__side {
+    --b3-list-hover: var(--m-control-panel-hover-bg);
+    --b3-theme-on-background: var(--m-ui-panel-fg);
+    background: var(--m-left-panel-bg-color);
+    color: var(--m-ui-panel-fg);
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"]) .b3-list-item {
+    border: 0;
+    border-radius: var(--b3-border-radius);
+    color: var(--m-ui-panel-fg);
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"]) .b3-list-item:hover {
+    background: var(--m-control-panel-hover-bg);
+    color: var(--m-control-panel-hover-fg);
+}
+:is([data-key="dialog-history"], [data-key="dialog-historycompare"]) .b3-list-item.b3-list-item--focus {
+    background: var(--m-control-panel-selected-bg);
+    color: var(--m-control-panel-selected-fg);
+    box-shadow: inset 2px 0 var(--m-control-panel-edge);
+}
+
+/* Structural scope also handles template dialogs without a data-key. */
+.b3-dialog:has(.template-manager) .b3-dialog__header {
+    background: var(--m-ui-content-raised);
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    border-bottom: 1px solid var(--m-ui-surface-line);
+    font-weight: 600;
+}
+.template-manager__sidebar {
+    --b3-list-hover: var(--m-control-panel-hover-bg);
+    background: var(--m-left-panel-bg-color);
+    color: var(--m-ui-panel-fg);
+    border-right-color: var(--m-ui-panel-line);
+    border-radius: var(--b3-border-radius);
+}
+.template-manager__global-actions {
+    gap: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--m-ui-surface-line);
+}
+.template-manager :is(.template-manager__source, .template-manager__preview) {
+    background-color: var(--m-d-bc);
+    color: var(--m-ui-content-fg);
+    border: 1px solid var(--m-ui-surface-line);
+    border-radius: var(--m-ui-panel-radius);
+    box-sizing: border-box;
+}
+.template-manager__preview { padding: 12px; }
+.template-manager__context {
+    padding: 10px 12px;
+    background: var(--m-ui-content-raised);
+    border: 1px solid var(--m-ui-surface-line);
+    border-radius: var(--m-ui-panel-radius);
+    margin-bottom: 8px;
+}
+.template-manager__context-fields { gap: 8px; }
+.template-manager :is(.template-manager__editor, .template-manager__source-panel, .template-manager__preview-panel) { min-width: 0; }
+.template-manager__sidebar .b3-list-item { border-radius: var(--b3-border-radius); }
+.template-manager__sidebar .b3-list-item.b3-list-item--focus {
+    color: var(--m-control-panel-selected-fg);
+    background: var(--m-control-panel-selected-bg);
+    box-shadow: inset 2px 0 var(--m-control-panel-edge);
+}
+@media (max-width: 800px) {
+    [data-key="dialog-setting"] .config__tab-container { padding: 12px; }
+    [data-key="dialog-setting"] .config-item { flex-wrap: wrap; }
+    .template-manager__global-actions { flex-wrap: wrap; }
+}

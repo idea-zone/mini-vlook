@@ -1,0 +1,67 @@
+<!doctype html>
+<html data-theme-mode="light" data-frontend="browser-desktop" lang="zh-CN">
+<meta charset="utf-8"><title>mini-vlook 文档与数据库回归夹具</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:14px sans-serif}
+:root{--b3-ui-panel-height:42px;--b3-ui-tab-min-height:29px;--b3-ui-tab-margin:6px 4px;--b3-font-size-editor:16px}
+:root[data-ui-density=compact]{--b3-ui-panel-height:34px;--b3-ui-tab-min-height:25px;--b3-ui-tab-margin:4px 3px}
+.fn__flex{display:flex;min-width:0;min-height:0}.fn__flex-column{display:flex;flex-direction:column;min-height:0}.fn__flex-1{flex:1;min-height:0;min-width:0}.fn__none,[hidden]{display:none!important}
+#toolbar{display:flex;align-items:center;height:var(--b3-ui-panel-height);flex-shrink:0;background:var(--b3-toolbar-background)}
+body.body--toolbar-hide #toolbar{position:absolute;inset:0 0 auto;height:var(--b3-ui-panel-height);z-index:20;pointer-events:none}
+body.body--toolbar-hide #toolbar>.toolbar__item{pointer-events:auto}
+.toolbar__item{min-width:28px;margin:0 4px;color:var(--b3-toolbar-color);background:transparent;border:0}#drag{flex:1}
+#layouts{display:flex;flex-direction:column;flex:1;min-height:0;background:var(--b3-body-background)}
+.layout__dockl,.layout__dockr{width:150px;background:var(--m-left-panel-bg-color);border-radius:12px;overflow:hidden}
+body.body--toolbar-hide .layout__dockl,body.body--toolbar-hide .layout__dockr{margin-top:var(--b3-ui-panel-height)}
+.layout__center{flex:1;min-width:0;display:flex;border-radius:12px;overflow:hidden}
+[data-type=wnd]{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0}
+.layout__resize--lr{width:6px;flex-shrink:0;cursor:col-resize}.horizontal{height:6px;flex-shrink:0;cursor:row-resize}
+/* SiYuan 3.8.9 retains height:100% on the vertical separator decoration. */
+.layout__resize--lr::after{position:absolute;top:0;left:0;width:1px;height:100%;content:''}
+#mainRow{overflow:auto}
+.block__icons{height:var(--b3-ui-panel-height);flex-shrink:0}.layout-tab-container{flex:1;min-height:0;background:var(--m-d-bc);padding:12px;overflow:auto;border-radius:12px}
+.layout-tab-bar{display:flex;align-items:center;list-style:none;overflow:auto;position:relative;margin:0;padding:0 4px;height:var(--b3-ui-panel-height);background:var(--b3-toolbar-background)}
+.layout-tab-bar .item{position:relative;display:flex;align-items:center;min-height:var(--b3-ui-tab-min-height);margin:var(--b3-ui-tab-margin);padding:0 8px;flex-shrink:0;cursor:pointer;transition:all .2s cubic-bezier(0,0,.2,1)}.item__text{padding:0 4px}
+.layout__dockb{height:100px;flex-shrink:0;background:var(--m-left-panel-bg-color);border-radius:12px}.layout__dockb [data-type=wnd]{flex:1}
+.protyle-background__action{display:flex;gap:6px;margin:8px 0}.protyle-background__action .b3-button{border:0;padding:5px 8px}.b3-button svg{width:14px;height:14px;fill:currentColor}
+.protyle-background__action{opacity:0;transition:opacity 150ms linear}.protyle-background:hover .protyle-background__action{opacity:1}
+.av{margin-top:16px}.av__container{overflow:auto}.av__row{display:flex;min-height:32px}.av__cell{padding:6px;min-width:120px;flex:1}.av__colsticky{position:sticky;left:0;z-index:1}.av__cell--active{outline:1px solid var(--b3-theme-primary);outline-offset:-1px}
+.av__kanban .av__cell{border:0}.b3-chip{background:rgb(237,210,178);color:rgb(65,38,0);border-radius:4px}
+.b3-dialog{position:fixed;right:12px;top:150px;width:260px;height:140px;background:var(--b3-menu-background);padding:20px;z-index:100}
+#status{height:30px;flex-shrink:0}
+</style>
+<link rel="stylesheet" href="../../theme.css">
+<svg style="position:absolute;width:0;height:0"><symbol id="fixtureIcon" viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/></symbol></svg>
+<body class="body--toolbar-hide">
+<div id="toolbar"><div id="barWorkspace" class="toolbar__item"><span class="toolbar__text">工作空间</span></div><div id="drag"></div><div id="barMore" class="toolbar__item">更多</div></div>
+<div id="layouts" class="layout fn__flex-column">
+ <div class="fn__flex fn__flex-1" id="mainRow">
+  <div class="layout__dockl fn__flex-column"><div class="block__icons">文档</div><div data-type="wnd"><div class="layout-tab-container">左侧面板</div></div></div>
+  <div class="layout__resize layout__resize--lr" id="leftResize"></div>
+  <div class="layout__center"><div data-type="wnd"><div class="fn__flex"><div class="layout-tab-bar"><div class="item" tabindex="0"><span class="item__text">后台文档</span></div><div class="item item--focus" tabindex="0"><span class="item__text">当前文档</span><span class="item__close">×</span></div></div></div>
+   <div class="layout-tab-container protyle"><div class="protyle-background"><div class="protyle-background__action"><button data-type="tag" class="b3-button b3-button--cancel"><svg><use href="#fixtureIcon"/></svg>添加标签</button><button data-type="icon" class="b3-button b3-button--cancel"><svg><use href="#fixtureIcon"/></svg>添加图标</button><button data-type="random" class="b3-button b3-button--cancel"><svg><use href="#fixtureIcon"/></svg>添加题头图</button></div></div>
+   <div class="protyle-wysiwyg"><div class="av" data-av-type="table"><div class="av__header"><div class="layout-tab-bar"><div class="item item--focus" tabindex="0"><span class="item__text">表格</span></div><div class="item" tabindex="0"><span class="item__text">视图二</span></div></div></div>
+    <div class="av__container"><div class="av__row av__row--header"><div class="av__cell av__colsticky">名称</div><div class="av__cell">状态</div></div><div class="av__row"><div class="av__cell av__colsticky" contenteditable="true" id="editableCell">测试项目</div><div class="av__cell" id="selectCell"><span class="b3-chip">进行中</span></div></div><div class="av__row"><div class="av__cell av__colsticky">第二条</div><div class="av__cell">普通文字</div></div></div>
+   </div><div class="av__kanban"><div class="av__cell" id="kanbanCell">看板不使用表格网格</div></div></div></div>
+  </div></div>
+  <div class="layout__resize layout__resize--lr" id="rightResize"></div>
+  <div class="layout__dockr fn__flex-column"><div class="block__icons">反向链接</div><div data-type="wnd"><div class="layout-tab-container">右侧面板</div></div></div>
+ </div>
+ <div class="layout__resize horizontal" id="bottomResize"></div>
+ <div class="layout__dockb fn__flex"><div data-type="wnd"><div class="block__icons">插件面板</div><div class="layout-tab-container">底部插件承载容器</div></div></div>
+</div><div id="status"><button class="toolbar__item" id="barDock">Dock</button><button class="toolbar__item" id="statusHelp">帮助</button></div>
+<script type="module">
+window.theme={config:JSON.parse(localStorage.getItem('mini-vlook-test-config')||'{}'),eventTarget:new EventTarget(),languageMode:'zh_CN'};
+const {createShellLayout}=await import('../../script/shell-layout.js');
+const {createPalette}=await import('../../script/theme-palette.js');
+const {themeColorOptions}=await import('../../script/theme-load-switchbutton.js');
+window.options=themeColorOptions;window.palette=createPalette(themeColorOptions);await palette.restore();palette.mount();
+window.layout=createShellLayout(document.getElementById('layouts'),document.getElementById('toolbar'));
+window.resizeCalls=0;document.getElementById('leftResize').addEventListener('pointerdown',()=>resizeCalls++);
+window.commands=0;
+document.querySelectorAll('.protyle-background__action button').forEach(button=>button.addEventListener('click',()=>{commands++;const popup=document.createElement('div');popup.className='b3-dialog';popup.innerHTML='<input aria-label="弹层输入" value="保留输入"><button>关闭</button>';popup.querySelector('button').onclick=()=>popup.remove();document.body.append(popup)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.b3-dialog')?.remove()});
+document.getElementById('selectCell').onclick=e=>e.currentTarget.classList.toggle('av__cell--select');
+window.ready=true;
+</script>
+</body></html>
