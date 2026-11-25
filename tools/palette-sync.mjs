@@ -19,7 +19,8 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseCss, extractVar, withAlphaSuffix, rgbTriplet, darken, rgbaStr } from './css-parse.mjs';
+import { parseCss, extractVar, replaceVariables, withAlphaSuffix, rgbTriplet, darken, rgbaStr } from './css-parse.mjs';
+import { buildNotePalette } from './note-palette.mjs';
 
 const THEME_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const VLOOK_DIR = join(THEME_ROOT, 'styles', 'vlook');
@@ -120,6 +121,7 @@ function backup(path) {
 }
 
 function save(path, text, tag) {
+  if (existsSync(path) && readFileSync(path, 'utf8') === text) { report.skipped.push(tag + ': unchanged'); log(`  [unchanged] ${tag}`); return; }
   if (!APPLY) { log(`  [dry-run] ${tag}: 将写入 ${path}`); return; }
   backup(path);
   writeFileSync(path, text, 'utf8');
@@ -330,6 +332,7 @@ const SYNC_MAP = {
   '--h-bg-start-lg': '--h-bg-start-lg', '--h-bg-start-dk': '--h-bg-start-dk',
   '--h-bg-end-lg': '--h-bg-end-lg', '--h-bg-end-dk': '--h-bg-end-dk',
   '--kbd-bg-lg': '--kbd-bg-lg', '--kbd-bg-dk': '--kbd-bg-dk',
+  '--kbd-c-lg': '--kbd-c-lg', '--kbd-c-dk': '--kbd-c-dk',
 };
 // 强调色系（同名）：基础值 + 常用变体
 for (const a of ACCENTS) {
@@ -388,6 +391,7 @@ function replaceInBlock(text, selectorRe, anchorVar, pairs) {
 }
 
 function syncFamily(family, dryRun) {
+  if (family === 'note') return deriveNote(dryRun);
   const file = join(VLOOK_DIR, `vlook-30-${family}.css`);
   if (!existsSync(file)) { report.warnings.push(`sync: ${family} 文件不存在`); return; }
   let srcLightPath, srcDarkPath;
@@ -406,18 +410,22 @@ function syncFamily(family, dryRun) {
   const srcDark = readFileSync(srcDarkPath, 'utf8');
 
   // 组装替换对：v30 文件的所有 -lg/-dk 值定义都在 :root（dark 块只有开关），统一在 :root 内替换
+  const srcLightVars = parseCss(srcLight, { lastDefinition: true }).defs;
+  const srcDarkVars = parseCss(srcDark, { lastDefinition: true }).defs;
   const pairs = [];
   const missing = [];
   for (const [oldName, srcName] of Object.entries(SYNC_MAP)) {
-    const src = oldName.endsWith('-dk') ? srcDark : srcLight;
-    const v = extractVar(src, srcName);
+    const side = oldName.endsWith('-dk') ? 'dark' : 'light';
+    const srcVars = side === 'dark' ? srcDarkVars : srcLightVars;
+    const v = (srcVars[side].get(srcName) ?? srcVars.light.get(srcName))?.value;
     if (v == null) { missing.push(srcName); continue; }
-    pairs.push([oldName, v]);
+    // Geek's translucent foreground alias is new in 2026; preserve its mode switch.
+    pairs.push([oldName, v.replaceAll('var(--df02)', 'color-mix(in srgb, var(--d-fc) 20%, transparent)')]);
   }
   // 同名开关（--X: var(--X-lg)）不替换（结构不变），仅替换 -lg/-dk 值定义。
 
   let text = readFileSync(file, 'utf8');
-  const r1 = replaceInBlock(text, ':root\\s*\\{', '--d-bc-lg', pairs);
+  const r1 = replaceVariables(text, new Map(pairs));
   text = r1.text;
 
   // 引用翻译：同步值内引用的新体系变量名 → 本文件旧体系命名（最长优先 + 词边界）
@@ -442,77 +450,24 @@ function syncFamily(family, dryRun) {
 
 function runSync() {
   log('== C. 配色同步 ==');
-  const families = ['fancy', 'geek', 'hope', 'joint', 'solaris', 'thinking', 'x-bug320', 'x-aurora', 'x-frost'];
+  const families = ['fancy', 'geek', 'hope', 'joint', 'solaris', 'thinking', 'note', 'x-bug320', 'x-aurora', 'x-frost'];
   for (const f of families) syncFamily(f, !APPLY);
 }
 
 // ---------------- D. note 主题移植（T007, ADR-003） ----------------
 function deriveNote(dryRun) {
-  log('== D. note 主题移植 ==');
-  const skeletonPath = join(VLOOK_DIR, 'vlook-30-fancy.css');
-  const srcLightPath = SOURCES.released('note', 'light');
-  const srcDarkPath = SOURCES.released('note', 'dark');
-  for (const p of [skeletonPath, srcLightPath, srcDarkPath]) {
-    if (!existsSync(p)) { report.warnings.push(`note: 源缺失 ${p}`); return; }
-  }
-  const srcLight = readFileSync(srcLightPath, 'utf8');
-  const srcDark = readFileSync(srcDarkPath, 'utf8');
-
-  let text = readFileSync(skeletonPath, 'utf8');
-
-  // :root 内全部 -lg/-dk 值定义：优先按 SYNC_MAP 改名映射（--d-bc→--db 等），否则同名取值
-  const { defs } = parseCss(text);
-  const lightPairs = [];
-  const darkPairs = [];
-  const noteMissing = [];
-  for (const name of defs.light.keys()) {
-    if (!name.endsWith('-lg') && !name.endsWith('-dk')) continue;
-    const srcName = SYNC_MAP[name] ?? name;
-    const src = name.endsWith('-dk') ? srcDark : srcLight;
-    const v = extractVar(src, srcName);
-    if (v == null) { noteMissing.push(name); continue; }
-    if (name.endsWith('-dk')) darkPairs.push([name, v]);
-    else lightPairs.push([name, v]);
-  }
-  // note 特有处理：思源适配的 --v-theme*-alt RGB 三元组从 note 强调色重算（源无此变量）
-  for (const [altName, acName] of [['--v-theme1-alt-lg', '--ac-t1-lg'], ['--v-theme2-alt-lg', '--ac-t2-lg'], ['--v-theme1-alt-dk', '--ac-t1-dk'], ['--v-theme2-alt-dk', '--ac-t2-dk']]) {
-    const idx = noteMissing.indexOf(altName);
-    if (idx < 0) continue;
-    const t = rgbTriplet(extractVar(srcLight, acName) ?? extractVar(srcDark, acName));
-    if (!t) { report.warnings.push(`note: 无法推导 ${altName}`); continue; }
-    noteMissing.splice(idx, 1);
-    if (altName.endsWith('-dk')) darkPairs.push([altName, t]);
-    else lightPairs.push([altName, t]);
-  }
-
-  const r1 = replaceInBlock(text, ':root\\s*\\{', '--d-bc-lg', lightPairs);
-  text = r1.text;
-  // note 的 -dk 值定义同样落在 :root（与骨架结构一致），dark 块开关不动
-  const r2 = replaceInBlock(text, ':root\\s*\\{', '--d-bc-lg', darkPairs);
-  text = r2.text;
-
-  // 引用翻译（新名 → 旧名）
-  const TRANSLATE = [
-    ['--df-a-lg', '--d-fc-a-lg'], ['--df-a-dk', '--d-fc-a-dk'],
-    ['--df-lg', '--d-fc-lg'], ['--df-dk', '--d-fc-dk'],
-    ['--df', '--d-fc'],
-    ['--db-lg', '--d-bc-lg'], ['--db-dk', '--d-bc-dk'],
-    ['--db', '--d-bc'],
-  ];
-  let translated = 0;
-  for (const [from, to] of TRANSLATE) {
-    const re = new RegExp('(?<![\\w-])' + from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'g');
-    text = text.replace(re, () => { translated++; return to; });
-  }
-
-  // 头部标注来源
-  text = text.replace(/^\/\*[^\n]*\*\//, `/* mini-vlook note 配色 — 派生自 VLOOK 2026.10.1 vlook-note-light/dark（fancy 结构骨架，tools/palette-sync.mjs --derive-note 生成） */`);
-
+  log('== D. Note explicit source migration ==');
+  const skeleton = readFileSync(join(VLOOK_DIR, 'vlook-30-fancy.css'), 'utf8');
+  const sources = {
+    light: readFileSync(SOURCES.released('note', 'light'), 'utf8'),
+    dark: readFileSync(SOURCES.released('note', 'dark'), 'utf8'),
+    shared: readFileSync(SOURCES.released('note', 'light').replace('vlook-note-light.css', 'vlook-note.css'), 'utf8'),
+  };
+  const {css,provenance} = buildNotePalette(skeleton, sources);
   const outPath = join(VLOOK_DIR, 'vlook-30-note.css');
-  const tag = `derive note (light:${r1.replaced} darkValues:${r2.replaced} refsTranslated:${translated}, srcMissing:${noteMissing.length})`;
-  if (dryRun) log(`  [dry-run] ${tag} -> ${outPath}`);
-  else save(outPath, text, tag);
-  if (noteMissing.length) report.warnings.push(`note: 源取不到（保留骨架值）: ${noteMissing.join(', ')}`);
+  const tag = `derive note (${provenance.length} explicit source mappings; no inherited color fallback)`;
+  if (dryRun) log(`  [dry-run] ${tag}`);
+  else save(outPath, css, tag);
 
   // switchbutton 注册
   const sbPath = join(THEME_ROOT, 'script', 'theme-load-switchbutton.js');

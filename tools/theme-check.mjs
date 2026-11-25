@@ -86,7 +86,10 @@ function resolvable(name, scope) {
   return rootDefs.has(name) || (scope === 'dark' && darkOnlyDefs.has(name));
 }
 
-const gaps = { dangling: [], missingOfficial: [], perThemeMissing: [] };
+const gaps = { dangling: [], missingOfficial: [], perThemeMissing: [], syntax: [] };
+for (const [file, p] of parsed) {
+  for (const error of p.errors) gaps.syntax.push({ file: rel(file), error });
+}
 
 // 1) 悬空引用
 for (const [f, p] of parsed) {
@@ -145,7 +148,7 @@ for (const [f, p] of parsed) {
 }
 gaps.perThemeMissing.sort((a, b) => a.file.localeCompare(b.file) || a.scope.localeCompare(b.scope) || a.name.localeCompare(b.name));
 
-const fail = gaps.dangling.length + gaps.missingOfficial.length + gaps.perThemeMissing.length > 0;
+const fail = gaps.dangling.length + gaps.missingOfficial.length + gaps.perThemeMissing.length + gaps.syntax.length > 0;
 const summary = {
   ok: !fail,
   themeRoot: THEME_ROOT,
@@ -153,12 +156,14 @@ const summary = {
   dangling: gaps.dangling.length,
   missingOfficial: gaps.missingOfficial.length,
   perThemeMissing: gaps.perThemeMissing.length,
+  syntax: gaps.syntax.length,
   details: gaps,
 };
 if (asJson) {
   console.log(JSON.stringify(summary, null, 2));
 } else {
-  console.log(`theme-check: files=${files.length} dangling=${gaps.dangling.length} missingOfficial=${gaps.missingOfficial.length} perThemeMissing=${gaps.perThemeMissing.length}`);
+  console.log(`theme-check: files=${files.length} dangling=${gaps.dangling.length} missingOfficial=${gaps.missingOfficial.length} perThemeMissing=${gaps.perThemeMissing.length} syntax=${gaps.syntax.length}`);
+  for (const g of gaps.syntax) console.log(`  ${g.file}: ${g.error}`);
   if (gaps.dangling.length) {
     console.log('\n[悬空引用]');
     for (const g of gaps.dangling) console.log(`  ${g.file} (${g.scope}) ${g.name}`);

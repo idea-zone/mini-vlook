@@ -9,71 +9,77 @@
 export const DARK_SEL = /data-theme-mode\s*=\s*["']?dark/i;
 
 export function stripComments(text) {
-  return text.replace(/\/\*[\s\S]*?\*\//g, ' ');
+  // Keep offsets stable for replacements; comment markers inside strings are data.
+  return text.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\*[\s\S]*?\*\//g,
+    token => token.startsWith('/*') ? token.replace(/[^\r\n]/g, ' ') : token);
 }
 
-export function parseCss(text) {
+function declarations(text) {
   const t = stripComments(text);
-  const defs = { light: new Map(), dark: new Map() };
-  const refs = [];
+  const items = [], errors = [];
   const stack = [];
-  let buf = '';
-  let quote = null;
-
-  function scopeNow() {
-    return stack.some((s) => DARK_SEL.test(s)) ? 'dark' : 'light';
-  }
-  function handleDecl(decl) {
-    const m = decl.match(/(?:^|[\s;])(--[A-Za-z0-9-]+)\s*:\s*([^]*)$/);
+  let start = 0, quote = null, parentheses = 0;
+  function handleDecl(end) {
+    const m = /^(\s*)(--[A-Za-z0-9-]+)\s*:\s*([\s\S]*)$/.exec(t.slice(start, end));
     if (!m) return;
-    const name = m[1];
-    const value = m[2].trim();
-    const scope = scopeNow();
-    const target = scope === 'dark' ? defs.dark : defs.light;
-    if (!target.has(name)) target.set(name, { value });
-    for (const rm of value.matchAll(/var\(\s*(--[A-Za-z0-9-]+)/g)) {
-      refs.push({ name: rm[1], scope });
-    }
+    const value = m[3].trim();
+    const valueStart = start + m[0].length - m[3].length;
+    items.push({ name: m[2], value, start: valueStart, end: valueStart + m[3].trimEnd().length,
+      scope: stack.some(s => DARK_SEL.test(s)) ? 'dark' : 'light' });
   }
-
   for (let i = 0; i < t.length; i++) {
     const ch = t[i];
     if (quote) {
-      buf += ch;
-      if (ch === '\\' && i + 1 < t.length) { buf += t[i + 1]; i++; continue; }
+      if (ch === '\\') { i++; continue; }
       if (ch === quote) quote = null;
       continue;
     }
-    if (ch === '"' || ch === "'") { quote = ch; buf += ch; continue; }
-    if (ch === '{') { stack.push(buf.trim()); buf = ''; continue; }
-    if (ch === '}') {
-      if (buf.trim()) handleDecl(buf);
-      buf = '';
-      stack.pop();
-      continue;
+    if (ch === '"' || ch === "'") { quote = ch; continue; }
+    if (ch === '(') { parentheses++; continue; }
+    if (ch === ')') { if (parentheses) parentheses--; else errors.push(`Unexpected ) at ${i}`); continue; }
+    if (parentheses) continue;
+    if (ch === '{') { stack.push(t.slice(start, i).trim()); start = i + 1; }
+    else if (ch === '}' || ch === ';') {
+      handleDecl(i);
+      start = i + 1;
+      if (ch === '}') { if (stack.length) stack.pop(); else errors.push(`Unexpected } at ${i}`); }
     }
-    if (ch === ';') {
-      if (buf.trim()) handleDecl(buf);
-      buf = '';
-      continue;
-    }
-    buf += ch;
   }
-  if (buf.trim()) handleDecl(buf);
-  return { defs, refs };
+  if (quote || parentheses || stack.length) errors.push('Unclosed CSS string, function or block');
+  handleDecl(t.length);
+  return { items, errors };
 }
 
-/** 提取文本中某变量的第一处定义值（无作用域区分，用于值溯源） */
+export function parseCss(text, { lastDefinition = false } = {}) {
+  const { items, errors } = declarations(text);
+  const defs = { light: new Map(), dark: new Map() }, refs = [];
+  for (const { name, value, scope } of items) {
+    if (lastDefinition || !defs[scope].has(name)) defs[scope].set(name, { value });
+    for (const m of value.matchAll(/var\(\s*(--[A-Za-z0-9-]+)/g)) refs.push({ name: m[1], scope });
+  }
+  return { defs, refs, errors };
+}
+
+/** 提取最终 light 定义值（完整 CSS 值，用于值溯源）。 */
 export function extractVar(text, name) {
-  const m = new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*:\\s*([^;{}]+);').exec(text);
-  return m ? m[1].trim() : null;
+  return parseCss(text, { lastDefinition: true }).defs.light.get(name)?.value ?? null;
 }
 
 /** 提取某变量在某作用域（light/dark）的定义值；light 未定义时回退 :root 之外无 */
 export function scopedValue(text, name, scope) {
-  const { defs } = parseCss(text);
+  const { defs } = parseCss(text, { lastDefinition: true });
   const hit = defs[scope].get(name) ?? defs.light.get(name);
   return hit ? hit.value : null;
+}
+
+/** Replace every declaration of selected variables, including complete data URLs. */
+export function replaceVariables(text, values, { scope } = {}) {
+  const { items, errors } = declarations(text);
+  if (errors.length) throw new Error(`Invalid CSS: ${errors.join('; ')}`);
+  const replacements = items.filter(d => (!scope || d.scope === scope) && values.has(d.name) && values.get(d.name) !== d.value)
+    .map(d => ({ ...d, value: values.get(d.name) }));
+  for (const r of replacements.reverse()) text = text.slice(0, r.start) + r.value + text.slice(r.end);
+  return { text, replaced: replacements.length };
 }
 
 // ---------- 颜色工具 ----------

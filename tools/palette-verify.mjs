@@ -8,7 +8,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { extractVar } from './css-parse.mjs';
+import { parseCss } from './css-parse.mjs';
+import { verifyNotePalette } from './note-palette.mjs';
 
 const THEME_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const VLOOK_DIR = join(THEME_ROOT, 'styles', 'vlook');
@@ -32,6 +33,7 @@ function fullList() {
     '--img-bd-invert-lg', '--img-bd-invert-dk', '--std-code-sd-lg', '--std-code-sd-dk',
     '--h-bg-start-lg', '--h-bg-start-dk', '--h-bg-end-lg', '--h-bg-end-dk',
     '--kbd-bg-lg', '--kbd-bg-dk',
+    '--kbd-c-lg', '--kbd-c-dk',
   ];
   for (const a of ACCENTS) {
     for (const suf of ['-lg', '-dk', '-a-lg', '-a-dk', '-fd-lg', '-fd-dk', '-fd-bd-lg', '-fd-bd-dk', '-tt-lg', '-tt-dk']) {
@@ -53,7 +55,7 @@ const TRANSLATE = [
   ['--d-bc', '--db'],
 ];
 function normalize(value) {
-  let v = value.replace(/\s+/g, ' ').trim();
+  let v = value.replaceAll('var(--df02)', 'color-mix(in srgb, var(--df) 20%, transparent)').replace(/\s+/g, ' ').trim();
   for (const [from, to] of TRANSLATE) {
     v = v.replace(new RegExp('(?<![\\w-])' + from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'g'), to);
   }
@@ -67,13 +69,18 @@ for (const f of families) {
   const srcPath = CUSTOM[f] ?? join(REL, `vlook-${f}-light.css`);
   const srcDarkPath = CUSTOM[f] ?? join(REL, `vlook-${f}-dark.css`);  const src = readFileSync(srcPath, 'utf8');
   const srcDark = readFileSync(srcDarkPath, 'utf8');
+  const currentVars = parseCss(cur, { lastDefinition: true }).defs;
+  const lightVars = parseCss(src, { lastDefinition: true }).defs;
+  const darkVars = parseCss(srcDark, { lastDefinition: true }).defs;
   const mismatches = [];
   let checked = 0;
   for (const name of LIST) {
     const srcName = name.replace(/^--d-bc/, '--db').replace(/^--d-fc/, '--df');
-    const cv = extractVar(cur, name);
-    const sv = extractVar(name.endsWith('-dk') ? srcDark : src, srcName);
-    if (cv == null || sv == null) continue;
+    const side = name.endsWith('-dk') ? 'dark' : 'light';
+    const sourceVars = side === 'dark' ? darkVars : lightVars;
+    const cv = (currentVars[side].get(name) ?? currentVars.light.get(name))?.value;
+    const sv = (sourceVars[side].get(srcName) ?? sourceVars.light.get(srcName))?.value;
+    if (cv == null || sv == null) { mismatches.push(`${name}: missing ${cv == null ? 'target' : 'source'}`); continue; }
     checked++;
     if (normalize(cv) !== normalize(sv)) {
       mismatches.push(`${name}: cur=${cv.slice(0, 40)} src=${sv.slice(0, 40)}`);
@@ -86,4 +93,12 @@ for (const f of families) {
   for (const m of mismatches.slice(0, 8)) console.log('   ' + m);
   if (mismatches.length > 8) console.log(`   ... 共 ${mismatches.length} 条`);
 }
+try {
+  const result=verifyNotePalette(
+    readFileSync(join(VLOOK_DIR,'vlook-30-note.css'),'utf8'),
+    readFileSync(join(VLOOK_DIR,'vlook-30-fancy.css'),'utf8'),
+    Object.fromEntries(['light','dark','shared'].map(mode=>[mode,readFileSync(join(REL,`vlook-note${mode==='shared'?'':'-'+mode}.css`),'utf8')])));
+  console.log(`${result.ok?'PASS':'FAIL'} note identity/legacy/modes/consumer audit (checked=${result.checked})`);
+  if(!result.ok){fail++;for(const message of result.failures.slice(0,15))console.log('   '+message);}
+} catch(error) { fail++;console.error('FAIL Note required source audit:',error.message); }
 process.exit(fail ? 1 : 0);
