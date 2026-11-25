@@ -1,82 +1,37 @@
-/* #region ******************** 数据表格的处理 ******************** */
-
-[data-av-type="table"] .av__container{
-    border: var(--m-theme2-background) dotted 2px !important;
-    background: var(--m-table-background-color) !important;
+/* MV-BUG-0032: calm table surfaces; host selection/editing remains authoritative. */
+[data-av-type="table"] .av__container {
+    border: 1px solid var(--m-ui-av-grid) !important;
+    background: var(--m-d-bc);
+    box-sizing: border-box;
+    padding-inline: 12px;
 }
-
-[data-av-type="table"]  .av__row{
-    border: var(--m-theme2-background) dotted 1px !important; 
+html[data-ui-density="compact"] [data-av-type="table"] .av__container { padding-inline: 8px; }
+[data-av-type="table"] .av__row {
+    border: 0;
+    border-bottom: 1px solid var(--m-ui-av-grid);
 }
-
-.av__row--header, .av__row--footer,
-.av__firstcol,
-.av__colsticky.av__firstcol, .av__colsticky>div:not(.av__cell--select):not(.av__cell--active):not(.av__calc--ashow) {
-    background: var(--m-table-background-color) !important;
+[data-av-type="table"] .av__cell {
+    border-right: 1px solid var(--m-ui-av-grid);
 }
-
-
-.av__header .block__icon,
-.av__row .block__icons,
-.av__row .block__icon,
-.av__header .block__icon svg,
-.av__row .block__icon svg{
-    color: var(--m-d-fc) !important;
-    background:  var(--m-table-background-color) !important;
+[data-av-type="table"] :is(.av__row--header, .av__row--footer) {
+    background: var(--m-ui-av-header-bg);
 }
-
-.av__row .block__icons{
-    margin: 0px 5px 0px 5px;
+[data-av-type="table"] :is(.av__colsticky, .av__firstcol) {
+    background: var(--m-d-bc);
 }
-
-.av__header .block__icon:hover  svg,
-.av__row .block__icon:hover  svg{
-    color: var(--m-theme2-on-background) !important;
-    background:  var(--m-theme2-alt-0-8) !important;
+[data-av-type="table"] :is(.av__row--header, .av__row--footer) :is(.av__colsticky, .av__firstcol) {
+    background: var(--m-ui-av-header-bg);
 }
-
-
-
-.av__container .block__icon:hover{
-    color:  var(--m-theme2-on-background) !important;
-    background: var(--m-theme2-background) !important;
+[data-av-type="table"] .av__row:not(.av__row--header, .av__row--footer):hover {
+    background: var(--m-ui-av-hover-bg);
 }
-
-.av__firstcol.av__colsticky,.av__cell{
-    border-right: var(--m-theme1-background) dotted 1px !important; 
+[data-av-type="table"] .av__row:not(.av__row--header, .av__row--footer):hover :is(.av__colsticky, .av__firstcol):not(.av__cell--select, .av__cell--active) {
+    background: var(--m-ui-av-hover-bg);
 }
-
-.av__header .layout-tab-bar .item--focus:after{
-    background-color: var(--m-theme2-alt-0-8) !important;
+[data-av-type="table"] .av__cell:is(.av__cell--select, .av__cell--active) {
+    background: var(--b3-av-background-hl);
 }
-.av__header .av__title{
-    padding-left: 8px;
-}
-
-.av__colsticky:hover [data-type="av-add-bottom"],
-.av__cell--header:hover
-{
-    background-color: var(--m-theme2-alt-0-8);
-    color: var(--m-theme2-on-background);
-}
-
-.av__cell--header:hover svg
-{
-    color: var(--m-theme2-on-background);
-}
-.av__calc:hover,
-.av__calc:hover span{
-    background: var(--m-table-background-color) !important;
-    color: var(--m-theme2-background) !important;
-}
-
-/* 简单适配kanban */
-.av__kanban .av__cell{
-    border-right: 0px !important;
-}
-
-/* #endregion ******************** 数据表格的处理  */
-
+.av__header .av__title { padding-left: 8px; }
 
 /* #region ******************** 普通表格的处理 ******************** */
 .b3-typography table, 

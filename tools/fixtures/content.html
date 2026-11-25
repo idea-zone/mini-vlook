@@ -1,0 +1,36 @@
+<!doctype html><html data-theme-mode="light" lang="zh-CN"><meta charset="utf-8">
+<title>内容样式验收夹具</title>
+<link rel="stylesheet" href="../../theme.css">
+<style>
+body{margin:0}#toolbar{height:42px;display:flex;align-items:center;padding:0 12px;background:var(--m-theme1-background)}
+.fn__flex-1{flex:1}.b3-dialog{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}.b3-dialog__scrim{position:absolute;inset:0;background:#0004}.b3-dialog__container{position:relative;background:var(--m-d-bc);color:var(--m-d-fc);display:flex;flex-direction:column;border-radius:8px}.b3-dialog__header{padding:12px}.b3-dialog__close{position:absolute;right:8px;top:8px;width:20px;height:20px;cursor:pointer}.b3-dialog__body{overflow:auto}.protyle{margin:24px;max-width:600px}.protyle-wysiwyg{padding:16px;width:100%;box-sizing:border-box}.tabs-header,.tabs-list{display:flex}.tabs-list{flex:1}.tabs-tab{padding:8px}.callout-info{display:flex}.callout-title{flex:1}.hljs{white-space:pre;padding:12px}.table table{min-width:600px}.table td{min-width:150px}td [contenteditable]{min-height:24px}img{max-width:100%}[hidden]{display:none!important}
+</style>
+<div id="toolbar"><button id="toolbarEdit">配色菜单锚点</button><button id="outside">宿主按钮</button></div>
+<div class="layout-tab-bar"><button id="host-tab">宿主页签</button></div>
+<div class="protyle"><div class="protyle-wysiwyg">
+<div class="h2" data-type="NodeHeading"><div spellcheck="false">内容样式 · 长内容与编辑兼容</div></div>
+<div class="p"><div spellcheck="false" contenteditable="true">正文与 <strong>加粗</strong>，<span style="font-family:monospace;color:rgb(200,0,0)">显式字体颜色</span></div></div>
+<div class="bq"><div class="p">普通引用</div></div><div class="bq" custom-bqcolor="red" style="background:rgb(255,0,0)">自定义引用</div>
+<div class="callout" data-subtype="NOTE"><div class="callout-info"><span class="callout-title">Note / LongTitleWithoutBreaksABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ</span><span>∨</span></div><div class="callout-content"><div class="p">正文不能被多行标题覆盖。</div></div></div>
+<div class="callout" data-subtype="TIP"><div class="callout-info"><span class="callout-title">Tip</span></div><div class="callout-content">建议</div></div>
+<div class="callout" data-subtype="IMPORTANT"><div class="callout-info"><span class="callout-title">Important</span></div><div class="callout-content">重要信息</div></div>
+<div class="callout" data-subtype="WARNING"><div class="callout-info"><span class="callout-title">Warning</span></div><div class="callout-content">风险提示</div></div>
+<div class="callout" data-subtype="CAUTION"><div class="callout-info"><span class="callout-title">Caution</span></div><div class="callout-content">操作后果</div></div>
+<div class="tabs"><div class="tabs-header"><div class="tabs-list"><button class="tabs-tab" aria-selected="true">方案一</button><button class="tabs-tab" aria-selected="false">长标题 Long tab name</button><button class="tabs-tab" aria-selected="false">第三项</button></div></div><div class="tabs"><div class="tabs-header"><div class="tabs-list"><button class="tabs-tab" aria-selected="true">嵌套页签</button></div></div><div class="p">嵌套正文</div></div></div>
+<div class="code-block"><div class="hljs" contenteditable="true">const longLine = "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ";</div></div>
+<div class="table"><table><thead><tr><th>名称</th><th>长内容</th><th>状态</th></tr></thead><tbody><tr><td><div contenteditable="true">可编辑</div></td><td>较宽的表格在容器内部滚动</td><td>正常</td></tr><tr><td>第二行</td><td style="background:rgb(255,0,0);color:rgb(255,255,255)">显式色</td><td>保留</td></tr></tbody></table></div>
+<div custom-f="card"><div class="p"><a href="https://vlook-doc.pages.dev/">VLOOK 官方链接</a></div><div class="list" data-subtype="u"><div class="li"><div class="p">固定宽卡片在窄编辑区自适应</div></div></div></div>
+</div></div>
+<script type="module">
+window.theme={config:JSON.parse(localStorage.getItem('content-test-config')||'{}'),eventTarget:new EventTarget()};
+window.isMobile=()=>false;window.siyuan={dialogs:[],zIndex:10,menus:{menu:{element:document.createElement('div'),remove(){}}}};
+if(new URLSearchParams(location.search).has('sandbox')){
+ const base=window.fetch.bind(window);window.fetch=async(url,init)=>{
+  if(url==='/api/file/putFile'){localStorage.setItem('content-test-config',await init.body.get('file').text());return new Response('{"code":0}',{headers:{'Content-Type':'application/json'}});}return base(url,init);
+ };
+}
+const {mountContentStyle}=await import('../../script/content-style.js');
+const {createPalette}=await import('../../script/theme-palette.js');const {themeColorOptions}=await import('../../script/theme-load-switchbutton.js');
+window.options=themeColorOptions;window.controller=createPalette(options);await controller.restore();controller.mount();
+window.content=mountContentStyle();window.ready=true;
+</script></html>

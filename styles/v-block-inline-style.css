@@ -344,12 +344,12 @@ div.item__readme li blockquote {
 }
 
 /* 引用块 */
-.protyle-wysiwyg [data-node-id] span[data-type~=block-ref]:not(.av__celltext),
+.protyle-wysiwyg [data-node-id] span[data-type~=block-ref].custom-codelabel-wz,
 .protyle-wysiwyg [data-node-id] span[data-type~=file-annotation-ref] {
     padding-bottom: 4px;
     border: 2px solid var(--m-theme1-alt-0-8);
 }
-.protyle-wysiwyg [data-node-id] span[data-type~=block-ref]:not(.av__celltext)::before,
+.protyle-wysiwyg [data-node-id] span[data-type~=block-ref].custom-codelabel-wz::before,
  .protyle-wysiwyg [data-node-id] span[data-type~=file-annotation-ref]::before {
     content: "[[";
     color: var(--m-theme1-on-background);
@@ -357,7 +357,7 @@ div.item__readme li blockquote {
     margin-right: 4px;
     padding: 0px 4px 4px  4px;
 }
-.protyle-wysiwyg [data-node-id] span[data-type~=block-ref]:not(.av__celltext)::after,
+.protyle-wysiwyg [data-node-id] span[data-type~=block-ref].custom-codelabel-wz::after,
  .protyle-wysiwyg [data-node-id] span[data-type~=file-annotation-ref]::after {
     content: "]]";
     color: var(--m-theme1-on-background);
@@ -406,8 +406,7 @@ div.item__readme li blockquote {
 
 /* —————————————————————————————————————次超级块大小—————————————————————————————————————— */
 .protyle-wysiwyg [data-node-id].sb[data-sb-layout="col"] .sb {
-    /* border: var(--b3-border-dashed-gray-wider); */
-    border: 0.1em dashed var(--m-theme1-alt-0-6);
+    border: 0;
     border-radius: var(--b3-border-radius-none);
     box-sizing: border-box;
     margin: 0.1em 0 0.1em 0.1em;
@@ -424,7 +423,7 @@ div.item__readme li blockquote {
 
 /* ——————————————————————————————————————每个子超级块—————————————————————————————————————— */
 .protyle-wysiwyg [data-node-id].sb[data-sb-layout="col"]>div {
-    border:  0.1em dashed var(--m-theme1-alt-0-6);
+    border: 0;
     border-radius: var(--b3-border-radius-none);
     box-sizing: border-box;
     margin: 0.1em 0 0.1em 0.1em;
@@ -438,27 +437,3 @@ div.item__readme li blockquote {
 }
  
 /* #endregion ******************** 调整超级块的块间距 ******************** */
-
-
-/* #region ******************** 分隔线 ******************** */
-
-.protyle-wysiwyg [data-node-id].hr > div::after
-{    
-    position: absolute;
-    content: " ";
-    height: 2px;
-    /* background-color: var(--b3-theme-background-light); */
-    width: calc(100% - 1px);
-    left: 0;
-    top: 13px;
-    cursor: crosshair;
-    /* border: 0; */
-    background-color: var(--ac-bk-fade);
-}
-
-/* {
-    padding-left: 100%;
-    position: relative;
-    height: 26px;
-} */
-/* #endregion ******************** 分隔线  */
