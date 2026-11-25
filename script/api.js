@@ -111,17 +111,21 @@ async function 写入文件Savor(path, filedata, then = null, obj = null, isDir 
   formdata.append("modTime", modTime);
   
   try {
-      await fetch("/api/file/putFile", {
+      const response = await fetch("/api/file/putFile", {
           body: formdata,
           method: "POST",
           // headers: {
           //     Authorization: `Token ""`,
           // },
-      }).then(() => {
-          if (then) setTimeout(() => then(obj), 200);
       });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const result = await response.json();
+      if (result.code !== 0) throw new Error(result.msg || '保存失败');
+      if (then) setTimeout(() => then(obj), 200);
+      return true;
   } catch (error) {
       console.error('写入文件出错:', error);
+      return false;
   }
 }
 
