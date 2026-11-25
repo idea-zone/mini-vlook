@@ -1,0 +1,11 @@
+✔ MV-BUG-0049: flat/legacy notebook colors, virtual reuse, reorder, late mount and teardown (8438.6288ms)
+✔ MV-BUG-0049: reference tree caps and descendant hairlines share one continuous track (636.7123ms)
+✔ MV-BUG-0049: leaf toggles do not paint gray dots on notebook rails; branch arrows survive (747.5188ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10723.6253

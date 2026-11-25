@@ -1,0 +1,12 @@
+✔ MV-BUG-0036: settings secondary actions retain a visible edge through interaction states (7580.7545ms)
+✔ MV-BUG-0050: agent composer follows panel surface without document paper in all palettes and densities (2304.9302ms)
+✔ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (7800.8854ms)
+✔ MV-BUG-0039/C38: missing surfaces, occlusion and outside-window dialogs fail; unload restores priorities (786.9749ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19309.577

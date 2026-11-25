@@ -1,0 +1,12 @@
+✔ content computed styles and nested tab isolation (light) (2443.5915ms)
+✔ content computed styles and nested tab isolation (dark) (872.6552ms)
+✔ entry imports content adapter (1.0979ms)
+✔ MV-BUG-0053: superblock columns and nested blocks have no decorative border while content styles survive (554.111ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5397.5788

@@ -1,0 +1,9 @@
+✔ MV-BUG-0049: the final notebook rail fills spare panel space and fades without virtual-scroll overflow (6070.5404ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7078.6619

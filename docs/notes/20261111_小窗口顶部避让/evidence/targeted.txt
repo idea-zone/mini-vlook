@@ -1,0 +1,14 @@
+✔ MV-BUG-0051: fullscreen small-window headers retain host caption reserves across window modes (2926.3482ms)
+✔ MV-BUG-0036: flashcard header uses toolbar ink for every state and content ink in detached windows (6374.0249ms)
+✔ MV-BUG-0036: settings secondary actions retain a visible edge through interaction states (6871.8811ms)
+✔ MV-BUG-0050: agent composer follows panel surface without document paper in all palettes and densities (2401.8284ms)
+✔ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (7338.3473ms)
+✔ MV-BUG-0039/C38: missing surfaces, occlusion and outside-window dialogs fail; unload restores priorities (573.717ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27361.6513

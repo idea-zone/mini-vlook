@@ -1,0 +1,9 @@
+✔ MV-BUG-0020: the underline has square rail ends and joins the readonly action bar (5634.2825ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6433.8828

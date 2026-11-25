@@ -1,0 +1,10 @@
+✔ MV-BUG-0049: flat/legacy notebook colors, virtual reuse, reorder, late mount and teardown (7314.9077ms)
+✔ MV-BUG-0049: reference tree caps and descendant hairlines share one continuous track (592.3765ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8890.2542

@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "active": "20200812220555-lj3enxa",
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "draft": "​",
+    "mode": "light",
+    "status": true
+  },
+  "light": {
+    "area": "rgb(252, 252, 253)",
+    "buttons": [
+      {
+        "disabled": false,
+        "label": "插入图片"
+      },
+      {
+        "disabled": false,
+        "label": "按批准设置"
+      },
+      {
+        "disabled": false,
+        "label": "qwen3.8:27b"
+      },
+      {
+        "disabled": false,
+        "label": "默认"
+      },
+      {
+        "disabled": true,
+        "label": "智能体发送 Ctrl+Enter"
+      }
+    ],
+    "docPaper": "url(\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4AQMAAAADqqSRAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlMACHhIRQoAAAAlSURBVDjLYwABRgQxyh/l05T/HxUMuHtG+SOLP5r+RvmDKP0BALD8LjNR4HGxAAAAAElFTkSuQmCC\")",
+    "focus": "rgb(41, 161, 147) solid 1px",
+    "host": "rgb(252, 252, 253)",
+    "mode": "light",
+    "paper": "none"
+  },
+  "dark": {
+    "area": "rgb(30, 30, 30)",
+    "draft": "​",
+    "focus": "rgb(44, 175, 160) solid 1px",
+    "host": "rgb(30, 30, 30)",
+    "mode": "dark",
+    "paper": "none"
+  },
+  "restored": {
+    "active": "20200812220555-lj3enxa",
+    "agentVisible": false,
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "mode": "light",
+    "status": true
+  },
+  "initialAgentVisible": false
+}

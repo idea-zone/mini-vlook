@@ -1,0 +1,27 @@
+{
+  "base": {
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "cards": 0,
+    "mode": "light",
+    "tabs": []
+  },
+  "full": {
+    "bg": "rgb(128, 100, 169)",
+    "fg": "rgb(255, 255, 255)",
+    "full": true,
+    "radius": "0px"
+  },
+  "exit": {
+    "bg": "rgb(252, 249, 242)",
+    "fg": "rgb(31, 28, 35)",
+    "full": false
+  },
+  "restored": {
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "cards": 0,
+    "full": false,
+    "mode": "light",
+    "status": true,
+    "tabs": []
+  }
+}

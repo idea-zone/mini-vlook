@@ -1,0 +1,23 @@
+{
+  "density": "standard",
+  "doc": [
+    "20261111095120-zbpbu1a"
+  ],
+  "merged": true,
+  "mode": "light",
+  "palette": "bug320",
+  "tabs": [
+    {
+      "active": false,
+      "text": "全新的开始"
+    },
+    {
+      "active": false,
+      "text": "未命名文档"
+    },
+    {
+      "active": true,
+      "text": "未命名文档"
+    }
+  ]
+}

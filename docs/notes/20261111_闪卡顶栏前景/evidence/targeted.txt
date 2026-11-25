@@ -1,0 +1,13 @@
+✔ MV-BUG-0036: flashcard header uses toolbar ink for every state and content ink in detached windows (6526.9923ms)
+✔ MV-BUG-0036: settings secondary actions retain a visible edge through interaction states (6039.5558ms)
+✔ MV-BUG-0050: agent composer follows panel surface without document paper in all palettes and densities (2225.6756ms)
+✔ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (7319.9752ms)
+✔ MV-BUG-0039/C38: missing surfaces, occlusion and outside-window dialogs fail; unload restores priorities (575.9274ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23473.6218

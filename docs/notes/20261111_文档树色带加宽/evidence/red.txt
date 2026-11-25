@@ -1,0 +1,36 @@
+✖ MV-BUG-0049: reference tree caps and descendant hairlines share one continuous track (1810.1867ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2843.9588
+
+✖ failing tests:
+
+test at tools\tests\appearance-browser.test.mjs:590:1
+✖ MV-BUG-0049: reference tree caps and descendant hairlines share one continuous track (1810.1867ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   8,
+  +   1,
+  +   1
+  -   12,
+  -   3,
+  -   3
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:604:13)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 8, 1, 1 ],
+    expected: [ 12, 3, 3 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

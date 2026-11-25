@@ -1,0 +1,9 @@
+✔ MV-BUG-0052: legacy badge parsing leaves native database controls intact and still renders content badges (1309.8183ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2073.913

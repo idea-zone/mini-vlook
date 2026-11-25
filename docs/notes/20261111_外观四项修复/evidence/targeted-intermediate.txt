@@ -1,0 +1,31 @@
+✔ MV-BUG-0020: document tab tops differ by 4px with equal bottoms in both toolbar modes (11978.898ms)
+✔ host tab geometry aligns the sidebar and editor at both densities without selected-tab jumps (3350.9031ms)
+✖ MV-BUG-0026: visible status reserves one full-width row; hidden status reserves none (3988.0846ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12873.323
+
+✖ failing tests:
+
+test at tools\tests\shell-browser.test.mjs:239:1
+✖ MV-BUG-0026: visible status reserves one full-width row; hidden status reserves none (3988.0846ms)
+  Error: fancy/dark/standard: status-control-0: contrast 3.54 < 4.5
+  status-control-1: contrast 3.54 < 4.5
+  status-control-2: contrast 3.54 < 4.5
+  status-control-barDock: contrast 3.54 < 4.5
+  status-control-statusHelp: contrast 3.54 < 4.5
+  status-control-5: contrast 3.54 < 4.5
+  status-control-6: contrast 3.54 < 4.5
+  status-control-7: contrast 3.54 < 4.5
+  
+  false !== true
+  
+      at file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/shell-browser.test.mjs:248:54
+      at async TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/shell-browser.test.mjs:248:6)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

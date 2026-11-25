@@ -1,0 +1,14 @@
+✔ MV-BUG-0020/0031/0032: 22 palettes have readable quiet actions, tab states and solid scoped grids (7471.8363ms)
+✔ MV-BUG-0020/0029: tab groups blend into their own surfaces in all modes and release contextual foregrounds (5437.5079ms)
+✔ MV-BUG-0020: reference bookmark strip uses solid tabs, content rail and shared bottom rule (15652.4398ms)
+✔ MV-BUG-0044/0020: database gutters and distinct current document tiles adapt in 22 palettes (5164.0221ms)
+✔ MV-BUG-0020: document tab tops differ by 8px with equal bottoms in both toolbar modes (10680.6312ms)
+✔ MV-BUG-0049: reference tree caps and descendant hairlines share one continuous track (577.8124ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45894.2324

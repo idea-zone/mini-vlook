@@ -1,0 +1,45 @@
+{
+  "base": {
+    "active": "20200812220555-lj3enxa",
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "mode": "light"
+  },
+  "light": {
+    "bg": "rgb(128, 100, 169)",
+    "icons": [
+      {
+        "ink": "rgb(255, 255, 255)",
+        "type": "filter"
+      },
+      {
+        "ink": "rgb(255, 255, 255)",
+        "type": "fullscreen"
+      },
+      {
+        "ink": "rgb(255, 255, 255)",
+        "type": "more"
+      },
+      {
+        "ink": "rgb(255, 255, 255)",
+        "type": "sticktab"
+      }
+    ],
+    "title": "rgb(255, 255, 255)"
+  },
+  "dark": {
+    "bg": "rgb(134, 107, 173)",
+    "icon": "rgb(255, 255, 255)",
+    "mode": "dark",
+    "title": "rgb(255, 255, 255)"
+  },
+  "menu": {
+    "fg": "rgb(31, 28, 35)"
+  },
+  "restored": {
+    "active": "20200812220555-lj3enxa",
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "flash": false,
+    "mode": "light",
+    "status": true
+  }
+}

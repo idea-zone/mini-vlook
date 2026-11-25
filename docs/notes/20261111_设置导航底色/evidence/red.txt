@@ -1,0 +1,31 @@
+✖ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (1447.5163ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2242.1588
+
+✖ failing tests:
+
+test at tools\tests\management-browser.test.mjs:68:1
+✖ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (1447.5163ms)
+  AssertionError [ERR_ASSERTION]: MV-BUG-0040: settings navigation follows its content surface
+  + actual - expected
+  
+  + 'rgb(252, 252, 253)'
+  - 'rgb(252, 249, 242)'
+               ^
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/management-browser.test.mjs:83:14)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'rgb(252, 252, 253)',
+    expected: 'rgb(252, 249, 242)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

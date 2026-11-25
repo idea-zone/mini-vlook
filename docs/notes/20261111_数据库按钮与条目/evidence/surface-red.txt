@@ -1,0 +1,30 @@
+✖ MV-BUG-0032: database actions and row details use their own content surfaces in every palette (1264.3207ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2009.8874
+
+✖ failing tests:
+
+test at tools\tests\management-browser.test.mjs:34:1
+✖ MV-BUG-0032: database actions and row details use their own content surfaces in every palette (1264.3207ms)
+  AssertionError [ERR_ASSERTION]: bug320/light/standard header action surface
+  + actual - expected
+  
+  + 'rgb(252, 252, 253)'
+  - 'color(srgb 0.964902 0.953137 0.944902)'
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/management-browser.test.mjs:47:14)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'rgb(252, 252, 253)',
+    expected: 'color(srgb 0.964902 0.953137 0.944902)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

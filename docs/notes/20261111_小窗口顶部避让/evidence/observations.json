@@ -1,0 +1,66 @@
+{
+  "base": {
+    "active": null,
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "flash": false,
+    "frontend": "browser-desktop",
+    "mode": "light"
+  },
+  "flash": {
+    "buttons": [
+      {
+        "right": 662,
+        "type": "filter",
+        "x": 638
+      },
+      {
+        "right": 694,
+        "type": "fullscreen",
+        "x": 670
+      },
+      {
+        "right": 726,
+        "type": "sticktab",
+        "x": 702
+      }
+    ],
+    "fullscreen": true,
+    "padding": "8px",
+    "width": 734
+  },
+  "graph": {
+    "buttons": [
+      {
+        "right": 622,
+        "type": "search",
+        "x": 598
+      },
+      {
+        "right": 654,
+        "type": "refresh",
+        "x": 630
+      },
+      {
+        "right": 686,
+        "type": "fullscreen",
+        "x": 662
+      },
+      {
+        "right": 718,
+        "type": "menu",
+        "x": 694
+      }
+    ],
+    "fullscreen": true,
+    "padding": "8px",
+    "width": 734
+  },
+  "restored": {
+    "active": null,
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "flash": false,
+    "full": false,
+    "mode": "light",
+    "status": true
+  }
+}

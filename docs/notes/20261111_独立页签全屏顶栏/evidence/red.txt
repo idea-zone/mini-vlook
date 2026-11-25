@@ -1,0 +1,31 @@
+✖ MV-BUG-0036: detached review fullscreen joins the window controls and restores embedded content colors (1270.6865ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2006.0668
+
+✖ failing tests:
+
+test at tools\tests\management-browser.test.mjs:34:1
+✖ MV-BUG-0036: detached review fullscreen joins the window controls and restores embedded content colors (1270.6865ms)
+  AssertionError [ERR_ASSERTION]: bug320/light/standard/true
+  + actual - expected
+  
+  + 'rgb(252, 249, 242)'
+  - 'rgb(128, 100, 169)'
+         ^
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/management-browser.test.mjs:54:16)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'rgb(252, 249, 242)',
+    expected: 'rgb(128, 100, 169)',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

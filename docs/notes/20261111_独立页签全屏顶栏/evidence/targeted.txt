@@ -1,0 +1,16 @@
+✔ MV-BUG-0036: detached review fullscreen joins the window controls and restores embedded content colors (4148.9596ms)
+✔ MV-BUG-0036: embedded flashcard tabs use content surfaces while dialogs and fullscreen retain toolbar roles (5380.9741ms)
+✔ MV-BUG-0051: fullscreen small-window headers retain host caption reserves across window modes (1092.6684ms)
+✔ MV-BUG-0036: flashcard header uses toolbar ink for every state and content ink in detached windows (5487.5143ms)
+✔ MV-BUG-0036: settings secondary actions retain a visible edge through interaction states (6302.6306ms)
+✔ MV-BUG-0050: agent composer follows panel surface without document paper in all palettes and densities (1948.6393ms)
+✔ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (7074.4061ms)
+✔ MV-BUG-0039/C38: missing surfaces, occlusion and outside-window dialogs fail; unload restores priorities (538.2145ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32756.3047

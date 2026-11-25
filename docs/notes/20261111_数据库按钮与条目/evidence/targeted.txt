@@ -1,0 +1,18 @@
+✔ MV-BUG-0032: database actions and row details use their own content surfaces in every palette (2971.8805ms)
+✔ MV-BUG-0052: legacy badge parsing leaves native database controls intact and still renders content badges (455.6873ms)
+✔ MV-BUG-0036: detached review fullscreen joins the window controls and restores embedded content colors (3354.9031ms)
+✔ MV-BUG-0036: embedded flashcard tabs use content surfaces while dialogs and fullscreen retain toolbar roles (5183.519ms)
+✔ MV-BUG-0051: fullscreen small-window headers retain host caption reserves across window modes (959.6629ms)
+✔ MV-BUG-0036: flashcard header uses toolbar ink for every state and content ink in detached windows (5460.1717ms)
+✔ MV-BUG-0036: settings secondary actions retain a visible edge through interaction states (5743.188ms)
+✔ MV-BUG-0050: agent composer follows panel surface without document paper in all palettes and densities (2005.7798ms)
+✔ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (6903.6946ms)
+✔ MV-BUG-0039/C38: missing surfaces, occlusion and outside-window dialogs fail; unload restores priorities (518.1215ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34311.5714

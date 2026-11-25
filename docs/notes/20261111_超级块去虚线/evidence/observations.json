@@ -1,0 +1,69 @@
+{
+  "blocks": [
+    {
+      "border": "0px none rgb(31, 28, 35)",
+      "children": [
+        {
+          "border": "0px none rgb(31, 28, 35)",
+          "text": "段落一​段落二居中​​"
+        },
+        {
+          "border": "0px none rgb(31, 28, 35)",
+          "text": ""
+        },
+        {
+          "border": "0px none rgb(31, 28, 35)",
+          "text": "段落三​段落四居右​​"
+        },
+        {
+          "border": "0px none rgb(31, 28, 35)",
+          "text": "​"
+        }
+      ],
+      "id": "20210604234955-651jbge",
+      "layout": "col"
+    },
+    {
+      "border": "0px none rgb(31, 28, 35)",
+      "children": [
+        {
+          "border": "0px none rgb(248, 168, 221)",
+          "text": "段落一​"
+        },
+        {
+          "border": "0px none rgb(243, 128, 25)",
+          "text": "段落二居中​"
+        },
+        {
+          "border": "0px none rgb(31, 28, 35)",
+          "text": "​"
+        }
+      ],
+      "id": "20210604234946-4tvu1br",
+      "layout": "row"
+    },
+    {
+      "border": "0px none rgb(31, 28, 35)",
+      "children": [
+        {
+          "border": "0px none rgb(16, 75, 192)",
+          "text": "段落三​"
+        },
+        {
+          "border": "0px none rgb(96, 112, 16)",
+          "text": "段落四居右​"
+        },
+        {
+          "border": "0px none rgb(31, 28, 35)",
+          "text": "​"
+        }
+      ],
+      "id": "20210604234949-meouz74",
+      "layout": "row"
+    }
+  ],
+  "restored": {
+    "mode": "light",
+    "status": true
+  }
+}

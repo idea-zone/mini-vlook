@@ -1,0 +1,128 @@
+{
+  "base": {
+    "active": "20200812220555-lj3enxa",
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "mode": "light"
+  },
+  "light": [
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "networkProxyConfirm",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "确定"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "exportData",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "导出"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "导入"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "exportConf",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "导出"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "导入"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "refreshWorkspaceStorage",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "查看"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "reloadUI",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "刷新界面"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "vacuumDataIndex",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "优化索引"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "rebuildDataIndex",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "重建索引"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "clearTempFiles",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "清理"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "resetSettings",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "重置"
+    },
+    {
+      "border": "1px solid color(srgb 0.684902 0.673137 0.664902)",
+      "id": "exportLog",
+      "rect": {
+        "height": 30,
+        "width": 200
+      },
+      "text": "导出"
+    }
+  ],
+  "dark": {
+    "border": "1px solid color(srgb 0.424902 0.413137 0.421373)",
+    "mode": "dark"
+  },
+  "restored": {
+    "active": "20200812220555-lj3enxa",
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "mode": "light",
+    "settings": false,
+    "status": true
+  }
+}

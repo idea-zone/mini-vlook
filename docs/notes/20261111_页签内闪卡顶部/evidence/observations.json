@@ -1,0 +1,26 @@
+{
+  "light": {
+    "bg": "rgb(252, 249, 242)",
+    "fg": "rgb(31, 28, 35)",
+    "line": "1px",
+    "radius": "0px"
+  },
+  "dark": {
+    "bg": "rgb(31, 28, 35)",
+    "fg": "rgb(252, 249, 242)",
+    "line": "1px"
+  },
+  "fullscreen": {
+    "bg": "rgb(134, 107, 173)",
+    "fg": "rgb(255, 255, 255)",
+    "full": true
+  },
+  "restored": {
+    "active": null,
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "cards": 0,
+    "full": false,
+    "mode": "light",
+    "status": true
+  }
+}

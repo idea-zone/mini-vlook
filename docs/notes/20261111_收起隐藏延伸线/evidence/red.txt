@@ -1,0 +1,28 @@
+✖ MV-BUG-0049: the final notebook rail fills spare panel space and fades without virtual-scroll overflow (4359.9437ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5151.6279
+
+✖ failing tests:
+
+test at tools\tests\appearance-browser.test.mjs:693:1
+✖ MV-BUG-0049: the final notebook rail fills spare panel space and fades without virtual-scroll overflow (4359.9437ms)
+  AssertionError [ERR_ASSERTION]: collapsed final notebook has no tail, even if earlier notebooks and stale child rows remain visible
+  
+  '2' !== null
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:714:11)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '2',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

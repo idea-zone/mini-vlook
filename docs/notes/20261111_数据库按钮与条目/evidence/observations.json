@@ -1,0 +1,34 @@
+{
+  "base": {
+    "active": "20200812220555-lj3enxa",
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "mode": "light"
+  },
+  "light": {
+    "actions": "color(srgb 0.964902 0.953137 0.944902)",
+    "badge": 0,
+    "header": "color(srgb 0.964902 0.953137 0.944902)",
+    "nav": "rgb(252, 249, 242)",
+    "row": "rgba(0, 0, 0, 0)"
+  },
+  "dark": {
+    "mode": "dark",
+    "nav": "rgb(30, 30, 30)",
+    "primary": [
+      "主键",
+      "native-notes-one",
+      "native-notes-two"
+    ],
+    "row": "rgb(30, 30, 30)"
+  },
+  "restored": {
+    "body": "fn__flex-column body--windows body--win32-browser",
+    "details": 0,
+    "mode": "light",
+    "status": true,
+    "tabs": [
+      "native-notes",
+      "🎉请从这里开始"
+    ]
+  }
+}
