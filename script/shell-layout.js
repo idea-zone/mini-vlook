@@ -50,8 +50,10 @@ export function createShellLayout(layouts, toolbar) {
       const row = e.parentElement.getBoundingClientRect();
       const overlaps = doc.body.classList.contains('body--toolbar-hide') && tr && row.top < tr.bottom && row.bottom > tr.top;
       const boundaries = overlaps ? protectedControls.filter(r => r.top < row.bottom && r.bottom > row.top).map(r => r.left) : [];
-      return {e, reserve:boundaries.length ? Math.max(0, row.right - Math.min(...boundaries) + 8) : 0,
-        host:e.style.getPropertyValue('margin-right') || tabReserves.get(e)?.host || win.getComputedStyle(e).marginRight};
+      // SiYuan clears the inline margin when the row no longer needs its reserve.
+      // The computed margin already includes our override and would carry it forward.
+      const host = e.style.marginRight || '0px';
+      return {e, reserve:boundaries.length ? Math.max(0, row.right - Math.min(...boundaries) + 8) : 0, host};
     });
     const bounds = layouts.getBoundingClientRect();
     // Read the complete batch before writing to avoid interleaving layout reads/writes.
@@ -75,7 +77,7 @@ export function createShellLayout(layouts, toolbar) {
     }
     for (const {e,reserve,host} of reserveValues) {
       if (!tabReserves.has(e)) {
-        tabReserves.set(e, {host, attribute:e.getAttribute(reserveAttribute), row:e.parentElement,
+        tabReserves.set(e, {attribute:e.getAttribute(reserveAttribute), row:e.parentElement,
           styles:reserveNames.map(name=>[name,e.style.getPropertyValue(name),e.style.getPropertyPriority(name)])});
         resizeObserver.observe(e); resizeObserver.observe(e.parentElement);
       }

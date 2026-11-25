@@ -51,6 +51,124 @@ test('MV-BUG-0020/C71: split tab actions have their own fixed lane and never ove
  }finally{await page.close();}
 });
 
+test('MV-BUG-0058: native fused title rows give spare width to SiYuan’s drag region', async () => {
+  const page = await fixture();
+  try {
+    await page.evaluate(() => {
+      document.documentElement.dataset.frontend = 'desktop';
+      document.body.classList.add('body--toolbar-hide');
+      const host = document.createElement('style');
+      host.textContent = `
+        .layout-tab-bar { list-style: none; align-items: center; margin: 0; padding: 0 4px; }
+        .layout-tab-bar .item { display: flex; align-items: center; flex: 0 0 auto; }
+        .fn__none { display: none !important; }
+      `;
+      document.head.prepend(host);
+      const pane = marker => `
+        <div class="${marker}" style="flex:1;min-width:0">
+          <section data-type="wnd"><div class="fn__flex">
+            <ul class="layout-tab-bar fn__flex"></ul>
+            <ul class="layout-tab-bar layout-tab-bar--readonly fn__flex-1" style="min-width:56px;margin-right:90px">
+              <li class="item item--readonly">
+                <button class="block__icon" data-type="new">+</button>
+                <span class="fn__flex-1" style="align-self:stretch;-webkit-app-region:${marker ? 'drag' : 'none'}"></span>
+                <button class="block__icon" data-type="more">⌄</button>
+              </li>
+            </ul>
+          </div><div class="layout-tab-container">Content</div></section>
+        </div>`;
+      const layouts = document.querySelector('#layouts');
+      layouts.style.cssText = 'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content';
+      layouts.innerHTML = pane('layout__wnd--center') + pane('layout__wnd--center') + pane('');
+      window.headerClicks = [];
+      document.querySelector('#layouts').addEventListener('click', event => {
+        window.headerClicks.push(event.target.closest('[data-type]')?.dataset.type);
+      });
+    });
+    const panes = page.locator('#layouts > div');
+    const fused = page.locator('#layouts > .layout__wnd--center');
+    for (const width of [1280, 640]) {
+      await page.setViewportSize({width, height:720});
+      for (const density of ['standard', 'compact']) {
+        await page.evaluate(density => { document.documentElement.dataset.uiDensity = density; }, density);
+        for (const count of [0, 1, 12]) {
+          await panes.evaluateAll((elements, count) => {
+            for (const pane of elements) {
+              pane.querySelector('.layout-tab-bar').innerHTML = Array.from({length:count}, (_, i) =>
+                `<li class="item" data-type="tab-header" draggable="true"><span>Document ${i}</span><button type="button" class="item__close" data-type="close">×</button></li>`
+              ).join('');
+              pane.querySelector('[data-type="new"]').classList.toggle('fn__none', count === 0);
+            }
+          }, count);
+          const results = await fused.evaluateAll(elements => elements.map(pane => {
+            const bar = pane.querySelector('.layout-tab-bar');
+            const actions = bar.nextElementSibling;
+            const spacer = actions.querySelector('.item--readonly > .fn__flex-1');
+            const buttons = [...actions.querySelectorAll('button:not(.fn__none)')];
+            const visible = [...buttons, ...bar.querySelectorAll('.item__close')].filter(element => {
+              const rect = element.getBoundingClientRect();
+              return element.closest('.layout-tab-bar').getBoundingClientRect().right >= rect.right;
+            });
+            const box = element => element.getBoundingClientRect();
+            return {
+              spacer: box(spacer).toJSON(), actions: box(actions).toJSON(),
+              bar: box(bar).toJSON(), width: pane.clientWidth,
+              firstAction: box(buttons[0]).left, lastAction: box(buttons.at(-1)).right,
+              buttonGap: buttons.length === 2 ? box(buttons[1]).left - box(buttons[0]).right : 0,
+              region: getComputedStyle(spacer).webkitAppRegion,
+              scrolls: bar.scrollWidth > bar.clientWidth,
+              clickable: visible.every(element => {
+                const rect = box(element);
+                return element.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
+              }),
+            };
+          }));
+          assert.equal(results.length, 2);
+          for (const result of results) {
+            assert.equal(result.region, 'drag');
+            if (count < 2) {
+              assert(result.spacer.width > 16, `spare title width remains draggable at ${width}/${density}/${count}: ${result.spacer.width}`);
+              assert(result.spacer.height >= result.bar.height - 3, 'drag region spans the title row');
+            } else {
+              assert(result.scrolls, 'document bar owns overflowing tabs');
+              assert.equal(result.spacer.width, 0);
+              assert.equal(result.actions.width, 60);
+            }
+            assert(result.bar.right <= result.actions.left + 0.1);
+            assert(result.spacer.right <= result.firstAction + 0.1);
+            assert.equal(result.buttonGap, count ? 4 : 0);
+            assert(Math.abs(result.lastAction - result.bar.left - result.width + 94) < 1, 'caption reserve');
+            assert(result.clickable);
+          }
+        }
+      }
+    }
+    const dragRegion = fused.first().locator('.item--readonly > .fn__flex-1');
+    await page.setViewportSize({width:1280,height:720});
+    await fused.first().locator('.layout-tab-bar').first().evaluate(bar => {
+      while (bar.children.length > 1) bar.lastElementChild.remove();
+    });
+    const dragBounds = await dragRegion.boundingBox();
+    await dragRegion.evaluate(element => { element.style.webkitAppRegion = ''; });
+    assert.equal(await dragRegion.evaluate(element => getComputedStyle(element).webkitAppRegion), 'none');
+    assert.deepEqual(await dragRegion.boundingBox(), dragBounds, 'host tab drags temporarily suspend window dragging without reflow');
+    for (const selector of ['[data-type="new"]', '[data-type="more"]', '[data-type="close"]']) {
+      await fused.first().locator(selector).click();
+    }
+    assert.deepEqual(await page.evaluate(() => window.headerClicks), ['new', 'more', 'close']);
+    assert.equal(await panes.last().locator('.item--readonly > .fn__flex-1').isVisible(), false);
+    await page.evaluate(() => { document.documentElement.dataset.frontend = 'browser-desktop'; });
+    assert.equal(await dragRegion.isVisible(), false);
+    await page.evaluate(() => {
+      document.documentElement.dataset.frontend = 'desktop';
+      document.body.classList.remove('body--toolbar-hide');
+    });
+    assert.equal(await dragRegion.isVisible(), false);
+  } finally {
+    await page.close();
+  }
+});
+
 test('MV-BUG-0054: VLOOK separators keep palette geometry, 8px margins and adaptive ink without host height', async () => {
   const page=await fixture();
   try {

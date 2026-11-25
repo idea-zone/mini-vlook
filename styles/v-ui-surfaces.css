@@ -269,3 +269,33 @@ html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd
 html[data-ui-density="compact"] body:not(.body--window) #layouts [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon {
     height: 24px;
 }
+
+/* MV-BUG-0058: SiYuan marks the native spacer in title rows as draggable.
+   Let it fill the gap before the two buttons and keep the host in control
+   of app-region, including when it suspends window dragging during tab drags. */
+html[data-frontend="desktop"] body.body--toolbar-hide:not(.body--window) #layouts .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar:not(.layout-tab-bar--readonly) {
+    flex: 0 1 auto;
+}
+html[data-frontend="desktop"] body.body--toolbar-hide:not(.body--window) #layouts .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly {
+    flex: 1 0 auto;
+}
+html[data-frontend="desktop"] body.body--toolbar-hide:not(.body--window) #layouts .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly > .item--readonly {
+    flex: 1 1 auto;
+    align-self: stretch;
+    height: auto;
+    gap: 0;
+    padding-block: 0;
+}
+html[data-frontend="desktop"] body.body--toolbar-hide:not(.body--window) #layouts .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly > .item--readonly > .fn__flex-1 {
+    display: block;
+    flex: 1 1 0%;
+    min-width: 0;
+    order: -1;
+}
+html[data-frontend="desktop"] body.body--toolbar-hide:not(.body--window) #layouts .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon {
+    align-self: flex-end;
+    margin-bottom: 2px;
+}
+html[data-frontend="desktop"] body.body--toolbar-hide:not(.body--window) #layouts .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly .block__icon:not(.fn__none) ~ .block__icon {
+    margin-inline-start: 4px;
+}

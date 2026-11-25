@@ -507,6 +507,88 @@ test('MV-BUG-0045: tab switch tracks real toolbar controls across dock widths, d
  }finally{await page.close();}
 });
 
+test('MV-BUG-0058: moving a fused title row left releases its cleared host reserve', async () => {
+  const page = await fixture();
+  try {
+    await page.evaluate(() => {
+      document.documentElement.dataset.frontend = 'desktop';
+      const toolbar = document.getElementById('toolbar');
+      toolbar.innerHTML = '<div id="drag" class="fn__flex-1"></div><button class="toolbar__item" style="flex:0 0 220px">Toolbar control</button>';
+      const layouts = document.getElementById('layouts');
+      Object.assign(layouts.style, {flexDirection:'row', width:'100%'});
+      const pane = (id, margin) => `
+        <div class="layout__wnd--center" id="${id}" style="flex:1;min-width:0">
+          <div data-type="wnd">
+            <div class="fn__flex window-controls-overlay__top-row">
+              <ul class="layout-tab-bar fn__flex"><li class="item" data-type="tab-header">Document</li></ul>
+              <ul class="layout-tab-bar layout-tab-bar--readonly fn__flex-1" style="min-width:56px;margin-right:${margin}px">
+                <li class="item item--readonly">
+                  <button class="block__icon" data-type="new">+</button>
+                  <span class="fn__flex-1" style="align-self:stretch;app-region:drag"></span>
+                  <button class="block__icon" data-type="more">⌄</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>`;
+      layouts.innerHTML = pane('firstPane', 300.639);
+      window.addTestSplit = () => layouts.insertAdjacentHTML('beforeend', pane('secondPane', 300.639));
+      document.body.classList.add('body--toolbar-hide');
+    });
+    const first = page.locator('#firstPane .layout-tab-bar--readonly');
+    const second = page.locator('#secondPane .layout-tab-bar--readonly');
+    const metrics = actions => actions.evaluate(element => {
+      const row = element.parentElement.getBoundingClientRect();
+      const spacer = element.querySelector('.item--readonly > .fn__flex-1');
+      const dragZone = spacer.getBoundingClientRect();
+      const more = element.querySelector('[data-type="more"]').getBoundingClientRect();
+      return {
+        inline: element.style.marginRight,
+        themeHost: element.style.getPropertyValue('--mini-vlook-host-tab-reserve'),
+        themeReserve: element.style.getPropertyValue('--mini-vlook-tab-reserve'),
+        margin: getComputedStyle(element).marginRight,
+        gap: row.right - element.getBoundingClientRect().right,
+        dragRegion: getComputedStyle(spacer).webkitAppRegion,
+        dragCoversFormerGap: dragZone.left < row.right - 100 && dragZone.right > row.right - 100,
+        moreInset: row.right - more.right,
+      };
+    });
+    await settle(page);
+    assert.equal((await metrics(first)).themeHost, '300.639px');
+    await page.evaluate(() => {
+      window.addTestSplit();
+      document.querySelector('#firstPane .layout-tab-bar--readonly').style.removeProperty('margin-right');
+    });
+    await settle(page);
+    const left = await metrics(first);
+    assert.equal(left.inline, '');
+    assert.equal(left.themeReserve, '0px', 'left pane ends before right toolbar controls');
+    assert.equal(left.themeHost, '0px', 'host reset discards the previous single-pane reserve');
+    assert.equal(left.margin, '0px');
+    assert.equal(left.gap, 0);
+    assert.equal(left.dragRegion, 'drag');
+    assert(left.dragCoversFormerGap);
+    assert.equal(left.moreInset, 4);
+    const right = await metrics(second);
+    assert.equal(right.themeHost, '300.639px');
+    assert(right.gap >= 300);
+    await second.evaluate(element => { element.style.marginRight = '350px'; });
+    await settle(page);
+    assert.equal((await metrics(second)).themeHost, '350px');
+    await second.evaluate(element => element.style.removeProperty('margin-right'));
+    await settle(page);
+    const rightMeasured = await metrics(second);
+    assert.equal(rightMeasured.themeHost, '0px');
+    assert(rightMeasured.gap > 0, 'real toolbar reserve remains when host clears its own');
+    assert.equal(rightMeasured.margin, rightMeasured.themeReserve);
+    await page.evaluate(() => window.layout.destroy());
+    assert.equal((await metrics(first)).themeHost, '');
+    assert.equal((await metrics(second)).inline, '');
+  } finally {
+    await page.close();
+  }
+});
+
 
 test('MV-BUG-0049: flat/legacy notebook colors, virtual reuse, reorder, late mount and teardown', async()=>{
   const page=await fixture();
