@@ -16,11 +16,11 @@
     --b3-theme-success:var(--m-ac-gn); /*#65b84d;*/
 
     /* 文字颜色 */
-    --b3-theme-on-primary: var(--m-theme1-on-background);
-    --b3-theme-on-secondary: var(--m-theme2-on-background);
+    --b3-theme-on-primary: var(--m-ui-on-theme2);
+    --b3-theme-on-secondary: var(--m-ui-on-theme2);
     --b3-theme-on-background: var(--m-d-fc);
-    --b3-theme-on-surface: #5f6368;
-    --b3-theme-on-surface-light: rgba(95, 99, 104, .68);
+    --b3-theme-on-surface: color-mix(in srgb, var(--m-d-fc) 85%, var(--m-d-bc));
+    --b3-theme-on-surface-light: var(--b3-theme-on-surface);
     --b3-theme-on-error: #fff;
 
     /* 字体 */
@@ -42,9 +42,9 @@
     --m-left-panel-bg-color: #fcfcfd;
 
     /* 顶部工具栏 */
-    --b3-toolbar-background: var(--m-theme1-background);
+    --b3-toolbar-background: var(--m-menu-item-bg-color-1);
     --b3-toolbar-blur-background: var(--m-theme1-on-background);
-    --b3-toolbar-color: var(--b3-theme-on-surface);
+    --b3-toolbar-color: var(--m-ui-on-toolbar);
     --b3-toolbar-hover: var(--b3-theme-background-light);
     --b3-toolbar-left-mac: 74px;
 
@@ -69,7 +69,7 @@
 
     /* 提示 */
     --b3-tooltips-background: var(--m-theme2-alt-0-8);  /*rgba(0, 0, 0, .9);*/
-    --b3-tooltips-color: var(--m-theme2-on-background); 
+    --b3-tooltips-color: var(--b3-theme-on-background);
     --b3-tooltips-second-color: var(--m-theme1-background);
     --b3-tooltips-shadow: 0 2px 8px rgba(0, 0, 0, .1);
 
@@ -347,6 +347,6 @@
     --b3-font-family: "Emojis Additional", "Emojis Reset", BlinkMacSystemFont, Helvetica, "Luxi Sans", "DejaVu Sans", "Yu Gothic UI", arial, sans-serif, emojis;
 }
 
-.b3-typography .code-block, .protyle-wysiwyg .code-block {
+.b3-typography .code-block, .protyle-wysiwyg .code-block, .mindmap-view__content .code-block {
     background-color: rgba(27, 31, 35, .05);
 }

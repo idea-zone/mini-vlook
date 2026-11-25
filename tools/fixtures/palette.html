@@ -1,0 +1,80 @@
+<!doctype html>
+<html data-theme-mode="light" data-frontend="browser-desktop" lang="zh-CN">
+<meta charset="utf-8">
+<title>mini-vlook 独立样式测试页</title>
+<!-- Host 3.8.9 geometry subset: kept before the theme so overrides are exercised. -->
+<style>
+.fn__flex {display:flex}.fn__flex-1 {flex:1;min-width:0;min-height:.1px}
+.layout-tab-bar {list-style:none;align-items:center;overflow:auto;position:relative;border-bottom:1px solid transparent;padding:0 4px;margin:0}
+.layout-tab-bar--readonly {flex-shrink:0;min-width:71px;margin-left:var(--b3-ui-tab-actions-margin-left,-8px)}
+.layout-tab-bar .item {display:flex;align-items:center;line-height:22px;min-height:var(--b3-ui-tab-min-height,29px);margin:var(--b3-ui-tab-margin,6px 4px);max-width:186px;flex-shrink:0;position:relative;border-radius:6px}
+.layout-tab-bar .item--readonly {max-width:none}
+.layout-tab-bar .item__text {padding:var(--b3-ui-tab-text-padding,0 8px)}
+.layout-tab-bar .block__icon {height:24px;width:24px;padding:0;border:0;border-radius:6px}
+:root[data-ui-density=compact] {--b3-ui-panel-height:34px;--b3-ui-tab-min-height:25px;--b3-ui-tab-margin:4px 3px;--b3-ui-tab-actions-margin-left:-7px;--b3-ui-tab-text-padding:0 6px}
+body.body--toolbar-hide .layout__dockl {margin-top:var(--b3-ui-panel-height,42px)}
+</style>
+<link rel="stylesheet" href="../../theme.css">
+<style>
+:root { --b3-font-size-editor:16px }
+body { margin:0; font-family:var(--b3-font-family); color:var(--b3-theme-on-background); background:var(--b3-theme-background) }
+#toolbar { height:42px; display:flex; align-items:center; justify-content:flex-end; gap:8px }
+#toolbar svg,.toolbar__window svg {width:16px;height:16px}
+.toolbar__window {display:flex;align-items:center;height:42px}
+.toolbar__window .toolbar__item {height:42px;padding:12px}
+html.window-controls-overlay .body--windows .toolbar__window .toolbar__item {min-height:42px}
+#barWorkspace {min-width:0;flex-shrink:1;display:flex;align-items:center}
+#barWorkspace .toolbar__text {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#windowControls {display:flex;flex-shrink:0}
+#toolbarEdit,#minivlookToolbar {flex-shrink:0}
+main { max-width:960px; margin:24px auto; padding:0 24px }
+.protyle-wysiwyg { padding:0 }
+.fixture-controls {display:flex;gap:12px;align-items:center;margin:20px 0}
+.fixture-surface {background:var(--b3-theme-surface);padding:12px;border-radius:var(--b3-border-radius)}
+.fixture-helper {color:var(--b3-theme-on-surface)}
+.fixture-placeholder {color:var(--b3-theme-on-surface-light)}
+.fixture-tab-pane {background:var(--b3-theme-background)}
+.fixture-shell {display:flex;height:200px}
+.fixture-shell .layout__dockl {width:160px;flex-shrink:0;background:var(--b3-theme-background)}
+.fixture-shell .layout__center {flex:1;min-width:0}
+.fixture-tab-pane {display:flex;flex-direction:column;height:100%}
+.fixture-tab-pane .layout-tab-container {flex:1}
+.fixture-config-side {background:var(--b3-theme-background)}
+.fixture-config-side .b3-list-item--focus {background:var(--b3-list-hover);padding:6px}
+</style>
+<div id="toolbar"><div id="barWorkspace" class="toolbar__item" data-menu="true"><span class="toolbar__text">工作空间</span><svg class="toolbar__svg"><use href="#iconDown"></use></svg></div><button id="toolbarEdit">工具栏锚点</button><button id="fixture-plugin-render" class="toolbar__item" aria-label="渲染整个页面"><svg><use href="#iconPreview"></use></svg></button><button id="fixture-plugin-parse" class="toolbar__item" aria-label="标签解析增强"><svg><use href="#iconSuper"></use></svg></button><div id="windowControls"><div id="minWindow" class="toolbar__item"><svg></svg></div><div id="maxWindow" class="toolbar__item"><svg></svg></div><div id="closeWindow" class="toolbar__item"><svg></svg></div></div></div>
+<main id="layouts">
+  <div class="fixture-shell"><div class="layout__dockl">侧栏</div><div class="layout__center"><div data-type="wnd" class="fixture-tab-pane"><div class="fn__flex"><div class="layout-tab-bar fn__flex"><div class="item" tabindex="0"><span class="item__text">后台页签</span></div><div class="item item--focus" tabindex="0"><span class="item__text">当前页签</span></div></div><div class="layout-tab-bar layout-tab-bar--readonly fn__flex fn__flex-1"><div class="item item--readonly fn__flex-1"><button class="block__icon" aria-label="新增页签">+</button></div></div></div><div class="layout-tab-container">编辑容器顶部</div></div></div></div>
+  <div class="config__side fixture-config-side"><div class="b3-list-item b3-list-item--focus"><span class="b3-list-item__text">选中设置分类</span></div></div>
+  <p>独立样式样例，用于补足实际编辑区缺少的内容类型。<button id="fixtureMode">切换明暗</button></p>
+  <div class="protyle"><div class="protyle-wysiwyg" contenteditable="false">
+    <div class="h1" data-type="NodeHeading" data-subtype="h1"><div contenteditable="false">一级标题 Heading</div></div>
+    <div class="p" data-type="NodeParagraph"><div contenteditable="false">正文与 <a href="#sample">链接</a>、<span data-type="block-ref" data-id="fixture-ref">块引用</span>、<span data-type="kbd">Ctrl+Shift+P</span>、<kbd>Enter</kbd> 和 <span data-type="code">inline code</span>。</div></div>
+    <div class="list" data-type="NodeList"><div class="li" data-type="NodeListItem"><div class="protyle-action">•</div><div class="p" data-type="NodeParagraph"><div contenteditable="false">列表与嵌套项目</div></div></div></div>
+    <div class="bq" data-type="NodeBlockquote"><div class="p" data-type="NodeParagraph"><div contenteditable="false">引用正文 Blockquote</div></div></div>
+    <div class="callout" data-type="NodeCallout" data-subtype="TIP"><div class="callout-icon">💡</div><div class="callout-content"><div class="p" data-type="NodeParagraph"><div contenteditable="false">Callout 提示文字</div></div></div></div>
+    <div class="table" data-type="NodeTable"><table><thead><tr><th>字段</th><th>状态</th></tr></thead><tbody><tr><td>浅色/深色</td><td>可读内容</td></tr><tr><td>第二行</td><td>表格边框</td></tr></tbody></table></div>
+    <div class="code-block" data-type="NodeCodeBlock"><div class="hljs" contenteditable="false"><div>const theme = "mini-vlook";</div><div>console.log(theme);</div></div></div>
+  </div></div>
+  <div class="fixture-surface"><span class="fixture-helper">设置说明文字</span> <span class="fixture-placeholder">输入占位提示</span><div class="fixture-controls"><input class="b3-text-field" aria-label="测试输入" value="输入框"><select class="b3-select" aria-label="测试下拉"><option>选项一</option><option>选项二</option></select><input type="checkbox" class="b3-switch" aria-label="测试开关" checked><button id="outside" class="b3-button">菜单外部</button></div></div>
+</main>
+<script type="module">
+window.theme = { config: JSON.parse(localStorage.getItem('mini-vlook-test-config') || '{}'), eventTarget:new EventTarget(), languageMode:'zh_CN' };
+if (new URLSearchParams(location.search).has('sandbox')) {
+  const originalFetch=window.fetch.bind(window);
+  window.fetch=async (url,init)=>{
+    if(url==='/api/file/putFile'){
+      localStorage.setItem('mini-vlook-test-config',await init.body.get('file').text());
+      return new Response(JSON.stringify({code:0}),{headers:{'Content-Type':'application/json'}});
+    }
+    return originalFetch(url,init);
+  };
+}
+document.getElementById('fixtureMode').onclick=()=>document.documentElement.dataset.themeMode=document.documentElement.dataset.themeMode==='dark'?'light':'dark';
+const { createPalette } = await import('../../script/theme-palette.js');
+const { themeColorOptions } = await import('../../script/theme-load-switchbutton.js');
+window.options=themeColorOptions;
+window.controller=createPalette(themeColorOptions);
+await controller.restore();controller.mount();window.ready=true;
+</script>
+</html>

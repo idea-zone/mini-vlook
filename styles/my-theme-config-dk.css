@@ -222,8 +222,10 @@ html[data-theme-mode="dark"] {
   --wz-breadcrumb-padding-x: 15px;  /* 默认左右 padding */
 
   /* 主题色 */
-  --m-theme1-alt: var(--v-theme1-alt-dk);
-  --m-theme2-alt: var(--v-theme2-alt-dk);
+  --m-ui-theme1-rgb: var(--v-theme1-alt-dk);
+  --m-ui-theme2-rgb: var(--v-theme2-alt-dk);
+  --m-theme1-alt: var(--m-ui-theme1-rgb);
+  --m-theme2-alt: var(--m-ui-theme2-rgb);
 
   --m-theme1-alt-0-2: rgba(var(--m-theme1-alt), 0.2);
   --m-theme2-alt-0-2: rgba(var(--m-theme2-alt), 0.2);
@@ -242,8 +244,8 @@ html[data-theme-mode="dark"] {
 
   /* 注意：这里在 vlook25 的时候， --ac-t1-a-dk 是黑色的，
           这里所以依旧用 -lg */
-  --m-theme1-on-background: var(--v-theme1-on-background);
-  --m-theme2-on-background: var(--v-theme2-on-background);
+  --m-theme1-on-background: var(--m-ui-on-theme1);
+  --m-theme2-on-background: var(--m-ui-on-theme2);
 
   /* 文字颜色 */
   /* --b3-theme-on-primary: var(--m-theme1-on-background);
@@ -313,7 +315,7 @@ html[data-theme-mode="dark"] {
   /* --b3-protyle-inline-mark-background */
 
   /* 键盘 */
-  --m-inline-kbd-color: var(--m-d-bc);
+  --m-inline-kbd-color: var(--kbd-c-dk);
   /* --b3-theme-on-surface */
   --m-inline-kbd-bg-color: var(--m-key-bg);
   /* --b3-theme-surface */
@@ -331,9 +333,9 @@ html[data-theme-mode="dark"] {
   --m-table-background-color: var(--m-para-text-bg-color);
   /* --av-background */
 
-  --m-head-item-bgcolor: var(--m-theme2-alt-0-6);
-  --m-head-item-color: var(--m-theme2-on-background);
-  --m-head-item-focus-bgcolor: var(--m-theme2-alt-0-8);
+  --m-head-item-bgcolor: transparent;
+  --m-head-item-color: var(--m-ui-on-tab);
+  --m-head-item-focus-bgcolor: color-mix(in srgb, var(--m-menu-item-bg-color-1) 80%, var(--m-d-bc));
 
   /* 输入框颜色 */
   --m-text-filed-bgcolor: var(--m-d-bc);

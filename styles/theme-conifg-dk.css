@@ -17,11 +17,11 @@ html[data-theme-mode="dark"] {
     --b3-theme-success: var(--m-ac-gn); 
 
     /* 文字颜色 */
-    --b3-theme-on-primary: var(--m-theme1-on-background);
-    --b3-theme-on-secondary: var(--m-theme2-on-background);
+    --b3-theme-on-primary: var(--m-ui-on-theme2);
+    --b3-theme-on-secondary: var(--m-ui-on-theme2);
     --b3-theme-on-background: var(--m-d-fc);
-    --b3-theme-on-surface: #dadada;
-    --b3-theme-on-surface-light: #bababa;
+    --b3-theme-on-surface: color-mix(in srgb, var(--m-d-fc) 85%, var(--m-d-bc));
+    --b3-theme-on-surface-light: var(--b3-theme-on-surface);
     --b3-theme-on-error: #fff;
 
     /* 字体 */
@@ -43,9 +43,9 @@ html[data-theme-mode="dark"] {
     --m-left-panel-bg-color: #1e1e1e;
 
     /* 顶部工具栏 */
-    --b3-toolbar-background: var(--m-theme1-background);
+    --b3-toolbar-background: var(--m-menu-item-bg-color-1);
     --b3-toolbar-blur-background: var(--m-theme1-on-background);
-    --b3-toolbar-color: var(--b3-theme-on-surface);
+    --b3-toolbar-color: var(--m-ui-on-toolbar);
     --b3-toolbar-hover: var(--b3-theme-background-light);
     --b3-toolbar-left-mac: 74px;
 
@@ -69,7 +69,7 @@ html[data-theme-mode="dark"] {
 
     /* 提示 */
     --b3-tooltips-background: var(--m-theme2-alt-0-8);  /*#030303;*/
-    --b3-tooltips-color: var(--m-theme2-on-background); 
+    --b3-tooltips-color: var(--b3-theme-on-background);
     --b3-tooltips-second-color: var(--m-theme1-background);
     --b3-tooltips-shadow: 0 2px 8px rgba(0, 0, 0, .1);
 

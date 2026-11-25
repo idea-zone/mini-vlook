@@ -1,4 +1,20 @@
 :root {
+    /* Updated by the palette controller from each actual accent background. */
+    --m-ui-on-theme1: #fff;
+    --m-ui-on-theme2: #fff;
+    --m-ui-on-toolbar: var(--m-ui-on-theme1);
+    --m-ui-on-toolbar-hover: var(--m-ui-on-theme1);
+    --m-ui-theme1-rgb: var(--v-theme1-alt);
+    --m-ui-theme2-rgb: var(--v-theme2-alt);
+    --m-ui-on-tab: var(--m-ui-on-theme2);
+    --m-ui-on-tab-active: var(--m-ui-on-theme2);
+    --m-ui-on-nav-active: var(--m-ui-on-theme2);
+    --m-ui-on-counter: var(--m-ui-on-theme2);
+    --m-ui-on-counter-hover: var(--m-ui-on-theme1);
+    --m-menu-item-bg-color-2: var(--v-menu-item-bg-color-2);
+    --m-menu-item-color-2: var(--m-ui-on-theme2);
+    --m-menu-item-bg-color-1: var(--v-menu-item-bg-color-1);
+    --m-menu-item-color-1: var(--m-ui-on-toolbar);
 
     /* 兼容旧版内容
      */
@@ -220,8 +236,8 @@
 
 
     /* 主题色 */
-    --m-theme1-alt: var(--v-theme1-alt);
-    --m-theme2-alt: var(--v-theme2-alt);
+    --m-theme1-alt: var(--m-ui-theme1-rgb);
+    --m-theme2-alt: var(--m-ui-theme2-rgb);
 
     --m-theme1-alt-0-2: rgba(var(--m-theme1-alt), 0.2);
     --m-theme2-alt-0-2: rgba(var(--m-theme2-alt), 0.2);
@@ -241,8 +257,8 @@
     --m-theme1-on-background: var(--ac-t1-a-lg);
     --m-theme2-on-background: var(--ac-t2-a-lg);
 
-    --m-theme1-on-background: var(--v-theme1-on-background);
-    --m-theme2-on-background: var(--v-theme2-on-background);
+    --m-theme1-on-background: var(--m-ui-on-theme1);
+    --m-theme2-on-background: var(--m-ui-on-theme2);
 
     /* 段落设置 */
     --m-para-line-height: 1.625;
@@ -306,7 +322,7 @@
     /* --b3-protyle-inline-mark-background */
 
     /* 键盘 */
-    --m-inline-kbd-color: var(--m-d-bc);
+    --m-inline-kbd-color: var(--kbd-c-lg);
     /* --b3-theme-on-surface */
     --m-inline-kbd-bg-color: var(--m-key-bg);
     /* --b3-theme-surface */
@@ -324,9 +340,9 @@
     --m-table-background-color: var(--m-para-text-bg-color);
     /* --av-background */
 
-    --m-head-item-bgcolor: var(--m-theme2-alt-0-6);
-    --m-head-item-color: var(--m-theme2-on-background);
-    --m-head-item-focus-bgcolor: var(--m-theme2-alt-0-8);
+    --m-head-item-bgcolor: transparent;
+    --m-head-item-color: var(--m-ui-on-tab);
+    --m-head-item-focus-bgcolor: color-mix(in srgb, var(--m-menu-item-bg-color-1) 80%, var(--m-d-bc));
 
     /* 输入框颜色 */
     --m-text-filed-bgcolor: var(--m-d-bc);

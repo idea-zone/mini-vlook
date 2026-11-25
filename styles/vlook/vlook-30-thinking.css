@@ -1192,3 +1192,5 @@ html[data-theme-mode="dark"] {
   --thm-c-bn-green: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjU3MCIgdmlld0JveD0iMCAwIDEyMDAgNTcwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGhpbmtpbmctYmFubmVyLWdyZWVuLWEiIHgxPSIwJSIgeDI9Ijg5LjQ0OCUiIHkxPSI1MCUiIHkyPSI1MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjdDMkJEIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMjdDMkJEIiBzdG9wLW9wYWNpdHk9Ii44Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9InVybCgjdGhpbmtpbmctYmFubmVyLWdyZWVuLWEpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiLz4KPC9zdmc+Cg==");
 
 }
+/* Keycap foreground from VLOOK 2026.10.1; Owl retains its historical inverse pair. */
+:root { --kbd-c-lg: #333; --kbd-c-dk: #eee; }
