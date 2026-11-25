@@ -417,6 +417,8 @@ html[data-frontend^="desktop"] body.body--win32 .fullscreen>.block__icons {
 #status .status__msg:empty { display: none; }
 #status .status__counter:not(:empty) { padding: 0 4px; color: inherit; }
 #status > .toolbar__item {
+    align-items: center;
+    justify-content: center;
     box-sizing: border-box;
     height: 24px;
     min-height: 24px;

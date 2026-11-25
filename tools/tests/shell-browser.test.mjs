@@ -254,6 +254,55 @@ test('MV-BUG-0026/0034 C76: 44 palettes/densities use a 24px capsule and hide on
  }finally{await page.close()}
 });
 
+test('MV-BUG-0026: status icons share the text centerline in the native toolbar box', async () => {
+  const page = await fixture(0);
+  try {
+    await page.evaluate(() => {
+      const host = document.createElement('style');
+      host.textContent = ':where(.status) > .toolbar__item { align-items: normal; justify-content: normal; line-height: 16px; }';
+      document.head.append(host);
+      for (const button of document.querySelectorAll('#status > :is(#statusHelp, #barDock)')) {
+        button.innerHTML = '<svg><use href="#iconFixture"></use></svg>';
+      }
+    });
+    const status = page.locator('#status');
+    for (const [width, density] of [[1280, 'standard'], [360, 'compact']]) {
+      await page.setViewportSize({width, height:720});
+      await page.evaluate(density => { document.documentElement.dataset.uiDensity = density; }, density);
+      const visible = await status.evaluate(bar => {
+        const centerY = element => {
+          const rect = element.getBoundingClientRect();
+          return rect.top + rect.height / 2;
+        };
+        return {
+          center: centerY(bar.querySelector('.status__counter')),
+          icons: [...bar.querySelectorAll(':scope > :is(#statusHelp, #barDock) > svg')].map(icon => ({
+            y: centerY(icon),
+            x: icon.getBoundingClientRect().left - icon.parentElement.getBoundingClientRect().left,
+            height: icon.getBoundingClientRect().height,
+          })),
+        };
+      });
+      assert.equal(visible.icons.length, 2);
+      for (const icon of visible.icons) {
+        assert.equal(icon.height, 12);
+        assert.equal(icon.y, visible.center, 'native SVG and counter are centered on the same line');
+        assert.equal(icon.x, 6, 'SVG is centered inside its 24px click target');
+      }
+    }
+    await status.evaluate(bar => bar.classList.add('fn__none'));
+    const dock = page.locator('#barDock');
+    assert(await dock.isVisible());
+    assert.equal(await page.locator('#statusHelp').isVisible(), false);
+    assert.equal(await dock.evaluate(button => {
+      const icon = button.querySelector('svg').getBoundingClientRect();
+      return icon.top - button.getBoundingClientRect().top;
+    }), 6);
+  } finally {
+    await page.close();
+  }
+});
+
 test('MV-BUG-0026 C77: one 8px outer bottom gap survives hidden status, split/dock layouts and narrow windows',async()=>{
  const page=await fixture(0,false,1280);
  try{
