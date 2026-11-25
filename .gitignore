@@ -24,3 +24,6 @@ tools/.backup/
 # AI 相关
 .claude/
 .agents/
+.aen/
+.cache/
+norms/
