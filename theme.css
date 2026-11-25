@@ -64,6 +64,7 @@
 @import url(./styles/v-control-states.css);
 /* VLOOK content surfaces; paper texture has a separate opt-in attribute. */
 @import url(./styles/vlook-content.css);
+@import url(./styles/vlook-paragraph-decorations.css);
 
 
 

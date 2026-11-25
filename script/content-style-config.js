@@ -1,3 +1,5 @@
+import { defaultParagraphStyles, normalizeParagraphStyles } from './paragraph-style-config.js';
+
 export const contentStyleKey = 'mvOptionContentStyle';
 export const contentStyleOptions = {
   font: { label: '字体组合', values: {theme:'跟随主题',local:'系统',book:'书籍',zen:'正楷',yuan:'亲和',dyn:'活力',serif:'优雅',sans:'清新',ink:'手写'} },
@@ -7,18 +9,19 @@ export const contentStyleOptions = {
   alert: { label: '提示块', values: {theme:'跟随配色',soft:'柔和填充',split:'标题分区'} },
   table: { label: '表格', values: {theme:'跟随主题',lines:'简洁边线',striped:'隔行底色'} },
   blockRefStyle: { label: '块引用样式', attribute:'data-mv-content-block-ref-style', values: {link:'普通链接',reference:'引用链接',button:'紧凑按钮'} },
-  badgeColorVisibility: { label: '徽章色号显示', attribute:'data-mv-content-badge-color-visibility', values: {always:'始终显示',cursor:'光标整行显示',item:'光标单个显示'} },
+  badgeColorVisibility: { label: 'VLOOK 色号显示', attribute:'data-mv-content-badge-color-visibility', values: {always:'始终显示',cursor:'光标整行显示',item:'光标单个显示'} },
   slashMenuEnabled: { label: '多栏显示', group:'slash', attribute:'data-mv-slash-enabled', type:'boolean' },
   slashMenuColumns: { label: '显示列数', group:'slash', attribute:'data-mv-slash-columns', type:'integer', values:{1:'1 栏',2:'2 栏',3:'3 栏',4:'4 栏',5:'5 栏',6:'6 栏'} },
   blockRefBrackets: { label: '块引用显示 [[ 和 ]]', attribute:'data-mv-content-block-ref-brackets', type:'boolean' },
 };
-export const defaultContentStyle = Object.freeze({version:1,font:'theme',spacing:'standard',radius:'theme',paper:'theme',alert:'theme',table:'theme',blockRefStyle:'reference',blockRefBrackets:false,badgeColorVisibility:'item',slashMenuEnabled:true,slashMenuColumns:4});
+export const defaultContentStyle = Object.freeze({version:1,font:'theme',spacing:'standard',radius:'theme',paper:'theme',alert:'theme',table:'theme',blockRefStyle:'reference',blockRefBrackets:false,badgeColorVisibility:'item',slashMenuEnabled:true,slashMenuColumns:4,paragraphStyles:defaultParagraphStyles});
 export function normalizeContentStyle(value) {
   const clean = {...defaultContentStyle};
   if (!value || typeof value !== 'object' || Array.isArray(value) || (value.version !== undefined && value.version !== 1)) return clean;
   for (const [key, option] of Object.entries(contentStyleOptions)) {
     if (option.type === 'boolean' ? typeof value[key] === 'boolean' : option.type === 'integer' ? Number.isInteger(value[key]) && Object.hasOwn(option.values, value[key]) : Object.hasOwn(option.values, value[key])) clean[key] = value[key];
   }
+  clean.paragraphStyles = normalizeParagraphStyles(value.paragraphStyles);
   return clean;
 }
 
