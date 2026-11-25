@@ -1,0 +1,91 @@
+{
+  "order": [
+    "barWorkspace",
+    "barSync",
+    "barDailyNote",
+    "barRiffCard",
+    "barBack",
+    "barForward",
+    "drag",
+    "toolbarVIP",
+    "toolbarTitle",
+    "barPlugins",
+    "barCommand",
+    "barSearch",
+    "barZoom",
+    "barMode",
+    "minivlookToolbar",
+    "toolbar-theme-style-codelabelrender",
+    "toolbar-theme-style-codelabel",
+    "barMore",
+    "windowControls",
+    "minivlookToolbarOverflow"
+  ],
+  "rects": [
+    {
+      "id": "drag",
+      "rect": {
+        "bottom": 42,
+        "height": 42,
+        "left": 234.5,
+        "right": 1052.5,
+        "top": 0,
+        "width": 818,
+        "x": 234.5,
+        "y": 0
+      }
+    },
+    {
+      "id": "minivlookToolbar",
+      "rect": {
+        "bottom": 33,
+        "height": 24,
+        "left": 1192,
+        "right": 1216,
+        "top": 9,
+        "width": 24,
+        "x": 1192,
+        "y": 9
+      }
+    },
+    {
+      "id": "toolbar-theme-style-codelabelrender",
+      "rect": {
+        "bottom": 32.75,
+        "height": 23.5,
+        "left": 1220,
+        "right": 1243.5,
+        "top": 9.25,
+        "width": 23.5,
+        "x": 1220,
+        "y": 9.25
+      }
+    },
+    {
+      "id": "toolbar-theme-style-codelabel",
+      "rect": {
+        "bottom": 32.75,
+        "height": 23.5,
+        "left": 1247.5,
+        "right": 1271,
+        "top": 9.25,
+        "width": 23.5,
+        "x": 1247.5,
+        "y": 9.25
+      }
+    },
+    {
+      "id": "barMore",
+      "rect": {
+        "bottom": 0,
+        "height": 0,
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "width": 0,
+        "x": 0,
+        "y": 0
+      }
+    }
+  ]
+}

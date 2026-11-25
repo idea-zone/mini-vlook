@@ -1,0 +1,31 @@
+{
+  html: '<div class="block__icons" data-context="panel" style="position: relative; display: block; width: 160px; min-height: 70px; background: var(--m-left-panel-bg-color);"><button class="block__icon" aria-label="panel状态"><svg width="12" height="12"><rect width="12" height="12" fill="currentColor"></rect></svg></button></div>',
+  styles: '#fcfcfd',
+  bg: 'rgba(0, 0, 0, 0)',
+  rules: []
+}
+✖ MV-BUG-0036/C26..31: 22 palettes resolve real hover/open/press/focus on five distinct surfaces (2278.2367ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3026.7763
+
+✖ failing tests:
+
+test at tools\tests\appearance-browser.test.mjs:291:1
+✖ MV-BUG-0036/C26..31: 22 palettes resolve real hover/open/press/focus on five distinct surfaces (2278.2367ms)
+  AssertionError [ERR_ASSERTION]: bug320/light/panel/idle: readable shared foreground {"sample":{"bg":"rgba(0, 0, 0, 0)","fg":"rgb(31, 28, 35)","ring":"rgb(31, 28, 35)","width":"3px","shadow":"rgba(0, 0, 0, 0) 0px 0px 0px 0px","transition":"0s"},"surface":[0,0,0]}
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:333:11)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

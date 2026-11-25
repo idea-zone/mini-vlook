@@ -1,0 +1,27 @@
+{
+  "ids": [
+    "barSync",
+    "barDailyNote",
+    "barRiffCard",
+    "barBack",
+    "barForward",
+    "toolbarVIP",
+    "barPlugins",
+    "barCommand",
+    "barSearch",
+    "barMode",
+    "toolbar-theme-style-codelabel"
+  ],
+  "open": true,
+  "parseVisible": true,
+  "rect": {
+    "bottom": 542.75,
+    "height": 506,
+    "left": 11,
+    "right": 351,
+    "top": 36.75,
+    "width": 340,
+    "x": 11,
+    "y": 36.75
+  }
+}

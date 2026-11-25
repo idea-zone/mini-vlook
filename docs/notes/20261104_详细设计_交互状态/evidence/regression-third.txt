@@ -1,0 +1,115 @@
+✖ MV-BUG-0020/0031/0032: 22 palettes have readable quiet actions, tab states and solid scoped grids (6185.5797ms)
+✖ MV-BUG-0020/0029: tab groups blend into their own surfaces in all modes and release contextual foregrounds (3939.5868ms)
+✔ MV-BUG-0031: actual popup lifetime marks only its trigger; command and input identity survive (1028.1457ms)
+✔ MV-BUG-0032: selection, editable values, frozen surfaces and attribute colors remain distinct (802.6581ms)
+✔ MV-BUG-0023/0033: measured lines preserve hit areas across density, toolbar, mutation and unload (1181.5576ms)
+✔ MV-BUG-0008: Note/Thinking switch and reload use distinct source colors and the original IDs (1540.6136ms)
+✖ MV-BUG-0008/C25: Note renders neutral shell and states; switching and reload preserve role isolation (782.5158ms)
+✔ MV-BUG-0031/32/33: new runtime gates reject absent required targets and invalid decoration (579.6597ms)
+✔ MV-BUG-0008: actual Note cover resolves its own source images and foreground outline in both modes (725.2926ms)
+✔ MV-BUG-0036/C28: contrast repair takes the first readable 5% step, with black/white fallback (3.8762ms)
+✔ MV-BUG-0036/C26..28: every state and surface is required; Note halves tint without changing primary (3.6397ms)
+✔ default, real labels, keyboard navigation, same selection, outside close and viewport scrolling (2773.9338ms)
+✔ successful selection saves one complete snapshot and reload restores it (1122.3865ms)
+✔ CSS load failure and stale completion preserve the active theme; last request wins (725.0526ms)
+✔ a stalled stylesheet times out without changing colors or config and can be retried (10694.8441ms)
+✔ serialized writes, failed persistence retry and lifecycle cleanup (876.4711ms)
+✔ runtime checks reject missing settings, content samples, obscured and overflowing menus (791.5178ms)
+✖ 11 palettes × 2 modes resolve source colors, readable menu and keycaps in Chromium (1866.1209ms)
+✔ detached title bar keeps host density and readable tabs in every palette and mode (4554.034ms)
+✔ host tab geometry aligns the sidebar and editor at both densities without selected-tab jumps (915.1321ms)
+✖ 11 palettes × 2 modes have quiet idle tabs/buttons and readable hover, focus, press and open states (16456.2942ms)
+✔ delayed detached toolbar mounts once and unloading cancels the pending observer (740.7858ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 17
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42772.9233
+
+✖ failing tests:
+
+test at tools\tests\appearance-browser.test.mjs:43:1
+✖ MV-BUG-0020/0031/0032: 22 palettes have readable quiet actions, tab states and solid scoped grids (6185.5797ms)
+  AssertionError [ERR_ASSERTION]: document-group-tab-0: contrast 4.49 < 4.5
+      at audit (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:41:98)
+      at async TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:63:25)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools\tests\appearance-browser.test.mjs:72:1
+✖ MV-BUG-0020/0029: tab groups blend into their own surfaces in all modes and release contextual foregrounds (3939.5868ms)
+  AssertionError [ERR_ASSERTION]: document-group-tab-0: contrast 4.49 < 4.5
+      at audit (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:41:98)
+      at async TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:104:7)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools\tests\appearance-browser.test.mjs:203:1
+✖ MV-BUG-0008/C25: Note renders neutral shell and states; switching and reload preserve role isolation (782.5158ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   245,
+  +   249,
+  +   254
+  -   244.8,
+  -   249.48,
+  -   253.68
+    ]
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/appearance-browser.test.mjs:236:14)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 245, 249, 254 ],
+    expected: [ 244.8, 249.48, 253.68 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tools\tests\palette-browser.test.mjs:204:1
+✖ 11 palettes × 2 modes resolve source colors, readable menu and keycaps in Chromium (1866.1209ms)
+  AssertionError [ERR_ASSERTION]: Aurora/light: focused menu text
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/palette-browser.test.mjs:224:7)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tools\tests\palette-browser.test.mjs:338:1
+✖ 11 palettes × 2 modes have quiet idle tabs/buttons and readable hover, focus, press and open states (16456.2942ms)
+  AssertionError [ERR_ASSERTION]: owl/light: hovered tab contrast
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/palette-browser.test.mjs:376:7)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,17 @@
+✔ MV-BUG-0024/25: both sides 0/5/20/50 preserve one row and every original command is reachable (37229.2975ms)
+✔ MV-BUG-0025: custom input/select retain identity, values, focus and editing keys in the popup (708.2257ms)
+✔ MV-BUG-0025: nested plugin menu keeps its anchor, and Escape dismisses the inner popup first (571.0562ms)
+✔ MV-BUG-0025: dynamic deletion, user visibility, resize and unload restore only surviving controls (794.4331ms)
+✔ MV-BUG-0025: keyboard traversal preserves order, supports div commands, and cleans temporary attributes (465.9959ms)
+✔ MV-BUG-0022/23/24: menu child surfaces, panel joins and ordinary/custom toolbar styles (521.5416ms)
+✔ MV-BUG-0026: arbitrary status/dock nodes, full/partial hidden status, and scrolling without collisions (525.5601ms)
+✔ MV-BUG-0029/30: content views stay readable in 22 palettes, and theme commands use native overflow (2488.5191ms)
+✔ MV-BUG-0027: absent prerequisites, occlusion, bounds and collisions are real audit failures (612.6395ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44734.2164

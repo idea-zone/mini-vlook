@@ -1,0 +1,33 @@
+{
+  "before": [
+    {
+      "Path": "D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\styles\\v-control-states.css",
+      "Hash": "AB3F2625B3E201E7A68C16D4D4BC73714E88630E75953F50F307CE262E945233"
+    },
+    {
+      "Path": "D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\styles\\vlook\\vlook-30-note.css",
+      "Hash": "F6485E99FEDE350DD06080DDE2305D5B89AFBF50C087BC83ACCC66643AD8EEE1"
+    }
+  ],
+  "first": [
+    {
+      "Path": "D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\styles\\v-control-states.css",
+      "Hash": "AB3F2625B3E201E7A68C16D4D4BC73714E88630E75953F50F307CE262E945233"
+    },
+    {
+      "Path": "D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\styles\\vlook\\vlook-30-note.css",
+      "Hash": "F6485E99FEDE350DD06080DDE2305D5B89AFBF50C087BC83ACCC66643AD8EEE1"
+    }
+  ],
+  "second": [
+    {
+      "Path": "D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\styles\\v-control-states.css",
+      "Hash": "AB3F2625B3E201E7A68C16D4D4BC73714E88630E75953F50F307CE262E945233"
+    },
+    {
+      "Path": "D:\\Code\\Bug320\\SiyuanPlugins\\siyuan-av-migrator\\tests\\siyuan_workspace\\data\\themes\\mini-vlook\\styles\\vlook\\vlook-30-note.css",
+      "Hash": "F6485E99FEDE350DD06080DDE2305D5B89AFBF50C087BC83ACCC66643AD8EEE1"
+    }
+  ],
+  "identical": true
+}

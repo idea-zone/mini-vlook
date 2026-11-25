@@ -1,0 +1,1 @@
+theme-check: files=55 dangling=0 missingOfficial=0 perThemeMissing=0 syntax=0

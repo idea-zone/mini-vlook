@@ -1,0 +1,87 @@
+{
+  "buttons": [
+    {
+      "id": "minivlookToolbar",
+      "rect": {
+        "bottom": 33,
+        "height": 24,
+        "left": 1192,
+        "right": 1216,
+        "top": 9,
+        "width": 24,
+        "x": 1192,
+        "y": 9
+      }
+    },
+    {
+      "id": "toolbar-theme-style-codelabelrender",
+      "rect": {
+        "bottom": 32.75,
+        "height": 23.5,
+        "left": 1220,
+        "right": 1243.5,
+        "top": 9.25,
+        "width": 23.5,
+        "x": 1220,
+        "y": 9.25
+      }
+    },
+    {
+      "id": "toolbar-theme-style-codelabel",
+      "rect": {
+        "bottom": 32.75,
+        "height": 23.5,
+        "left": 1247.5,
+        "right": 1271,
+        "top": 9.25,
+        "width": 23.5,
+        "x": 1247.5,
+        "y": 9.25
+      }
+    }
+  ],
+  "doc": "notes1",
+  "dpr": 1,
+  "height": 720,
+  "merged": true,
+  "mode": "light",
+  "order": [
+    "barWorkspace",
+    "barSync",
+    "barDailyNote",
+    "barRiffCard",
+    "barBack",
+    "barForward",
+    "drag",
+    "toolbarVIP",
+    "toolbarTitle",
+    "barPlugins",
+    "barCommand",
+    "barSearch",
+    "barZoom",
+    "barMode",
+    "minivlookToolbar",
+    "toolbar-theme-style-codelabelrender",
+    "toolbar-theme-style-codelabel",
+    "barMore",
+    "windowControls",
+    "minivlookToolbarOverflow"
+  ],
+  "palette": "owl",
+  "rightBacklink": "dock__item ariaLabel dock__item--active",
+  "width": 1280,
+  "zoom": "1",
+  "palettePopup": {
+    "open": true,
+    "rect": {
+      "bottom": 377,
+      "height": 340,
+      "left": 1040,
+      "right": 1216,
+      "top": 37,
+      "width": 176,
+      "x": 1040,
+      "y": 37
+    }
+  }
+}

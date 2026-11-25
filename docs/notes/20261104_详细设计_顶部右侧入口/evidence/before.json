@@ -1,0 +1,110 @@
+{
+  "buttons": [
+    {
+      "id": "barWorkspace",
+      "width": 82,
+      "x": 10
+    },
+    {
+      "id": "minivlookToolbar",
+      "width": 24,
+      "x": 99
+    },
+    {
+      "id": "toolbar-theme-style-codelabelrender",
+      "width": 23.5,
+      "x": 127
+    },
+    {
+      "id": "toolbar-theme-style-codelabel",
+      "width": 23.5,
+      "x": 154.5
+    },
+    {
+      "id": "barSync",
+      "width": 23.5,
+      "x": 182
+    },
+    {
+      "id": "barDailyNote",
+      "width": 23.5,
+      "x": 209.5
+    },
+    {
+      "id": "barRiffCard",
+      "width": 23.5,
+      "x": 237
+    },
+    {
+      "id": "barBack",
+      "width": 23.5,
+      "x": 264.5
+    },
+    {
+      "id": "barForward",
+      "width": 23.5,
+      "x": 292
+    },
+    {
+      "id": "drag",
+      "width": 818,
+      "x": 317.5
+    },
+    {
+      "id": "toolbarVIP",
+      "width": 27.5,
+      "x": 1135.5
+    },
+    {
+      "id": "toolbarTitle",
+      "width": 0,
+      "x": 0
+    },
+    {
+      "id": "barPlugins",
+      "width": 23.5,
+      "x": 1165
+    },
+    {
+      "id": "barCommand",
+      "width": 23.5,
+      "x": 1192.5
+    },
+    {
+      "id": "barSearch",
+      "width": 23.5,
+      "x": 1220
+    },
+    {
+      "id": "barZoom",
+      "width": 0,
+      "x": 0
+    },
+    {
+      "id": "barMode",
+      "width": 23.5,
+      "x": 1247.5
+    },
+    {
+      "id": "barMore",
+      "width": 0,
+      "x": 0
+    },
+    {
+      "id": "windowControls",
+      "width": 0,
+      "x": 1275
+    },
+    {
+      "id": "minivlookToolbarOverflow",
+      "width": 0,
+      "x": 0
+    }
+  ],
+  "doc": "notes1",
+  "height": 720,
+  "merged": true,
+  "mode": "light",
+  "palette": "owl",
+  "width": 1280
+}

@@ -1,0 +1,10 @@
+exit_code=0
+warning: in the working copy of '.aen/aen.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.aen/aen.yaml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README_en_US.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'script/vlook13/ui.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'styles/vlook/vlook-30-note.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/css-parse.mjs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/theme-check.mjs', LF will be replaced by CRLF the next time Git touches it

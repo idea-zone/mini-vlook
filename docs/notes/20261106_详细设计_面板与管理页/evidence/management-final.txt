@@ -1,0 +1,10 @@
+✔ MV-BUG-0039..0042: 22 palettes give standard/custom docks and management pages readable local surfaces (7571.6415ms)
+✔ MV-BUG-0039/C38: missing surfaces, occlusion and outside-window dialogs fail; unload restores priorities (638.4298ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9030.3343

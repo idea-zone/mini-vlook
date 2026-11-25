@@ -1,0 +1,19 @@
+{
+  "density": "standard",
+  "documentTitle": "notes1",
+  "dpr": 1,
+  "height": 720,
+  "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+  "mergedToolbar": true,
+  "mode": "light",
+  "palette": "fancy",
+  "statusVisible": true,
+  "t1": "#d97757",
+  "t2": "#629987",
+  "toolbarHeight": 42,
+  "viewportScale": 1,
+  "width": 1280,
+  "zoom": "1",
+  "rightBacklinkActive": "dock__item ariaLabel",
+  "screenshot": "restored-fancy-light-1793806037624-57.jpg"
+}

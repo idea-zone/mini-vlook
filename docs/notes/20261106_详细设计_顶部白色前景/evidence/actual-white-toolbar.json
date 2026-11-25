@@ -1,0 +1,566 @@
+[
+  {
+    "id": "Bug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(37, 105, 100)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Bug320-light-idle-1793938818735-1.jpg",
+      "open": "Bug320-light-menu-1793938819884-2.jpg"
+    }
+  },
+  {
+    "id": "Aurora",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(106, 93, 113)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Aurora-light-idle-1793938821521-3.jpg",
+      "open": "Aurora-light-menu-1793938822631-4.jpg"
+    }
+  },
+  {
+    "id": "Frost",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#81a1c1",
+      "t2": "#97b87a",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(88, 105, 87)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Frost-light-idle-1793938824338-5.jpg",
+      "open": "Frost-light-menu-1793938825425-6.jpg"
+    }
+  },
+  {
+    "id": "Bug320",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#866bad",
+      "t2": "#2cafa0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(117, 201, 189)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Bug320-dark-idle-1793938883667-7.jpg",
+      "open": "Bug320-dark-menu-1793938884664-8.jpg"
+    }
+  },
+  {
+    "id": "Aurora",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(205, 181, 201)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Aurora-dark-idle-1793938886251-9.jpg",
+      "open": "Aurora-dark-menu-1793938887197-10.jpg"
+    }
+  },
+  {
+    "id": "Frost",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#88c0d0",
+      "t2": "#97b87a",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(176, 201, 155)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Frost-dark-idle-1793938888709-11.jpg",
+      "open": "Frost-dark-menu-1793938889613-12.jpg"
+    }
+  },
+  {
+    "id": "Bug320",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": false,
+      "mode": "dark",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#866bad",
+      "t2": "#2cafa0",
+      "toolbarHeight": 32,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(117, 201, 189)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Bug320-dark-idle-1793938999862-13.jpg",
+      "open": "Bug320-dark-menu-1793939000681-14.jpg"
+    }
+  },
+  {
+    "id": "Aurora",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": false,
+      "mode": "dark",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 32,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(205, 181, 201)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Aurora-dark-idle-1793939002129-15.jpg",
+      "open": "Aurora-dark-menu-1793939002939-16.jpg"
+    }
+  },
+  {
+    "id": "Frost",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": false,
+      "mode": "dark",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#88c0d0",
+      "t2": "#97b87a",
+      "toolbarHeight": 32,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(176, 201, 155)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Frost-dark-idle-1793939004369-17.jpg",
+      "open": "Frost-dark-menu-1793939005191-18.jpg"
+    }
+  },
+  {
+    "id": "Bug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": false,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 32,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(37, 105, 100)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Bug320-light-idle-1793939063705-19.jpg",
+      "open": "Bug320-light-menu-1793939064501-20.jpg"
+    }
+  },
+  {
+    "id": "Aurora",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": false,
+      "mode": "light",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 32,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(106, 93, 113)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Aurora-light-idle-1793939065859-21.jpg",
+      "open": "Aurora-light-menu-1793939066685-22.jpg"
+    }
+  },
+  {
+    "id": "Frost",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": false,
+      "mode": "light",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#81a1c1",
+      "t2": "#97b87a",
+      "toolbarHeight": 32,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "openColors": {
+      "menu": "rgb(88, 105, 87)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "files": {
+      "idle": "Frost-light-idle-1793939068092-23.jpg",
+      "open": "Frost-light-menu-1793939068896-24.jpg"
+    }
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "actual": {
+    "density": "standard",
+    "documentTitle": "全新的开始",
+    "dpr": 1,
+    "height": 720,
+    "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+    "mergedToolbar": true,
+    "mode": "light",
+    "palette": "Aurora",
+    "statusVisible": true,
+    "t1": "#d08770",
+    "t2": "#b48ead",
+    "toolbarHeight": 42,
+    "viewportScale": 1,
+    "width": 1280,
+    "zoom": "1"
+  },
+  "dialogs": 0
+}

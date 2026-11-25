@@ -1,0 +1,402 @@
+[
+  {
+    "id": "mvButtonNote",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#0075de",
+      "t2": "#005bab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonNote-light-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonThinking-light-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonBug320-light-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04aac2",
+      "t2": "#7735cc",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonOwl-light-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#4395de",
+      "t2": "#3373ab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonNote-dark-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#3395d6",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonThinking-dark-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#866bad",
+      "t2": "#2cafa0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonBug320-dark-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "notes1",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04b7d1",
+      "t2": "#935ed6",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 500,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "overflow": {
+          "ids": [
+            "toolbarVIP",
+            "barPlugins",
+            "barCommand",
+            "barSearch",
+            "barMode"
+          ],
+          "more": {
+            "bottom": 32.75,
+            "height": 23.5,
+            "left": 467.5,
+            "right": 491,
+            "top": 9.25,
+            "width": 23.5,
+            "x": 467.5,
+            "y": 9.25
+          },
+          "open": true
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonOwl-dark-more-500.jpg",
+    "openAfterCapture": true,
+    "visualReview": "REVIEWED"
+  }
+]

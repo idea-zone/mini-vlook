@@ -1,0 +1,452 @@
+[
+  {
+    "id": "Thinking",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(34, 112, 110)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Thinking-light-1793946252659-1.jpg"
+  },
+  {
+    "id": "Owl",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04aac2",
+      "t2": "#7735cc",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(119, 53, 204)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Owl-light-1793946256710-2.jpg"
+  },
+  {
+    "id": "Geek",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "geek",
+      "statusVisible": true,
+      "t1": "#07c160",
+      "t2": "#6467ef",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(71, 76, 149)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Geek-light-1793946260742-3.jpg"
+  },
+  {
+    "id": "Fancy",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "fancy",
+      "statusVisible": true,
+      "t1": "#d97757",
+      "t2": "#629987",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(66, 95, 84)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Fancy-light-1793946265477-4.jpg"
+  },
+  {
+    "id": "Joint",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#fabb0c",
+      "t2": "#6464d1",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(86, 86, 173)",
+      "trigger": "rgb(48, 42, 29)"
+    },
+    "retired": 0,
+    "file": "Joint-light-1793946269918-5.jpg"
+  },
+  {
+    "id": "Thinking",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#3395d6",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(98, 207, 204)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Thinking-dark-1793946945610-6.jpg"
+  },
+  {
+    "id": "Owl",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04b7d1",
+      "t2": "#935ed6",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(190, 170, 219)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Owl-dark-1793946949594-7.jpg"
+  },
+  {
+    "id": "Geek",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "geek",
+      "statusVisible": true,
+      "t1": "#e1ebe6",
+      "t2": "#6467ef",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(208, 213, 246)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Geek-dark-1793946953598-8.jpg"
+  },
+  {
+    "id": "Fancy",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "fancy",
+      "statusVisible": true,
+      "t1": "#d97757",
+      "t2": "#629987",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(255, 255, 255)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(212, 225, 218)",
+      "trigger": "rgb(255, 255, 255)"
+    },
+    "retired": 0,
+    "file": "Fancy-dark-1793946957660-9.jpg"
+  },
+  {
+    "id": "Joint",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "内容块类型",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#f0b30c",
+      "t2": "#7171d5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "colors": [
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": "#barWorkspace .toolbar__text"
+      },
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": "#barSearch svg"
+      },
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": ".layout-tab-bar .item--focus .item__text"
+      },
+      {
+        "color": "rgb(48, 42, 29)",
+        "selector": "#minivlookToolbar svg"
+      }
+    ],
+    "open": {
+      "menu": "rgb(175, 176, 226)",
+      "trigger": "rgb(48, 42, 29)"
+    },
+    "retired": 0,
+    "file": "Joint-dark-1793946961785-10.jpg"
+  }
+]

@@ -1,0 +1,7077 @@
+[
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 4.869975465500209
+          },
+          ".config-name": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              239,
+              237
+            ],
+            "contrast": 4.864074593569196
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              227,
+              239,
+              231
+            ],
+            "contrast": 4.923969452880476
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": true
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [
+          "Control obscured: 模板源码"
+        ],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": false
+      }
+    },
+    "files": {
+      "main": "mvButtonBug320-light-main-1793931369310-1.jpg",
+      "settings": "mvButtonBug320-light-settings-1793931371249-2.jpg",
+      "history": "mvButtonBug320-light-history-1793931373497-3.jpg",
+      "template": "mvButtonBug320-light-template-1793931375759-4.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 4.869975465500209
+          },
+          ".config-name": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              239,
+              237
+            ],
+            "contrast": 4.864074593569196
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [
+          "Control obscured: 打开",
+          "Control obscured: 绑定"
+        ],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              227,
+              239,
+              231
+            ],
+            "contrast": 4.923969452880476
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": false
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonBug320-light-main-1793931763945-1.jpg",
+      "settings": "mvButtonBug320-light-settings-1793931765970-2.jpg",
+      "history": "mvButtonBug320-light-history-1793931769481-3.jpg",
+      "template": "mvButtonBug320-light-template-1793931771510-4.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonAurora",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 4.6135118843046605
+          },
+          ".config-name": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              240,
+              234,
+              240
+            ],
+            "contrast": 4.820690124466242
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [
+          "Control obscured: 打开",
+          "Control obscured: 绑定"
+        ],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              243,
+              239,
+              243
+            ],
+            "contrast": 4.624256053799093
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": false
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonAurora-light-main-1793931773459-5.jpg",
+      "settings": "mvButtonAurora-light-settings-1793931775403-6.jpg",
+      "history": "mvButtonAurora-light-history-1793931778809-7.jpg",
+      "template": "mvButtonAurora-light-template-1793931780964-8.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonFrost",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#81a1c1",
+      "t2": "#97b87a",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 4.6135118843046605
+          },
+          ".config-name": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              236,
+              241,
+              232
+            ],
+            "contrast": 4.711774135378118
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              240,
+              244,
+              237
+            ],
+            "contrast": 4.854378301283444
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonFrost-light-main-1793931866046-9.jpg",
+      "settings": "mvButtonFrost-light-settings-1793931867635-10.jpg",
+      "history": "mvButtonFrost-light-history-1793931871538-11.jpg",
+      "template": "mvButtonFrost-light-template-1793931873713-12.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonFancy",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "fancy",
+      "statusVisible": true,
+      "t1": "#d97757",
+      "t2": "#629987",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 17.15661245294686
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              243.279945,
+              242.28009,
+              238.279905
+            ],
+            "contrast": 5.067036420864757
+          },
+          ".config-name": {
+            "background": [
+              243.279945,
+              242.28009,
+              238.279905
+            ],
+            "contrast": 15.7421532157039
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              227,
+              236,
+              234
+            ],
+            "contrast": 4.856590061217475
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 17.15661245294686
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              243.279945,
+              242.28009,
+              238.279905
+            ],
+            "contrast": 15.7421532157039
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              232,
+              237,
+              232
+            ],
+            "contrast": 4.928277239514777
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              243.279945,
+              242.28009,
+              238.279905
+            ],
+            "contrast": 15.7421532157039
+          },
+          ".template-manager__search": {
+            "background": [
+              250,
+              249,
+              245
+            ],
+            "contrast": 16.69754624865516
+          },
+          ".template-manager__source": {
+            "background": [
+              250,
+              249,
+              245
+            ],
+            "contrast": 16.69754624865516
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonFancy-light-main-1793931875414-13.jpg",
+      "settings": "mvButtonFancy-light-settings-1793931877034-14.jpg",
+      "history": "mvButtonFancy-light-history-1793931879915-15.jpg",
+      "template": "mvButtonFancy-light-template-1793931881700-16.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonGeek",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "geek",
+      "statusVisible": true,
+      "t1": "#07c160",
+      "t2": "#6467ef",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 14.254632686644396
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              237.75996,
+              243.76011000000003,
+              241.75989
+            ],
+            "contrast": 4.59503256039173
+          },
+          ".config-name": {
+            "background": [
+              237.75996,
+              243.76011000000003,
+              241.75989
+            ],
+            "contrast": 13.096673727320008
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              228,
+              228,
+              251
+            ],
+            "contrast": 4.78640455870914
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 14.254632686644396
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              237.75996,
+              243.76011000000003,
+              241.75989
+            ],
+            "contrast": 13.096673727320008
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              227,
+              232,
+              247
+            ],
+            "contrast": 4.602825583956697
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              237.75996,
+              243.76011000000003,
+              241.75989
+            ],
+            "contrast": 13.096673727320008
+          },
+          ".template-manager__search": {
+            "background": [
+              244,
+              250,
+              248
+            ],
+            "contrast": 13.833363495075902
+          },
+          ".template-manager__source": {
+            "background": [
+              244,
+              250,
+              248
+            ],
+            "contrast": 13.833363495075902
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonGeek-light-main-1793931913043-17.jpg",
+      "settings": "mvButtonGeek-light-settings-1793931914629-18.jpg",
+      "history": "mvButtonGeek-light-history-1793931917532-19.jpg",
+      "template": "mvButtonGeek-light-template-1793931919190-20.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonHope",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#0b50d9",
+      "t2": "#77c750",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 4.912652804352525
+          },
+          ".config-name": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              231,
+              244,
+              225
+            ],
+            "contrast": 4.848041009524847
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              239,
+              248,
+              234
+            ],
+            "contrast": 4.571881281329091
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonHope-light-main-1793931920662-21.jpg",
+      "settings": "mvButtonHope-light-settings-1793931922161-22.jpg",
+      "history": "mvButtonHope-light-history-1793931924896-23.jpg",
+      "template": "mvButtonHope-light-template-1793931926674-24.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonJoint",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#fabb0c",
+      "t2": "#6464d1",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 4.912652804352525
+          },
+          ".config-name": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              228,
+              228,
+              246
+            ],
+            "contrast": 4.694992876391764
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              236,
+              236,
+              249
+            ],
+            "contrast": 4.739716321560942
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonJoint-light-main-1793931968147-25.jpg",
+      "settings": "mvButtonJoint-light-settings-1793931969662-26.jpg",
+      "history": "mvButtonJoint-light-history-1793931972449-27.jpg",
+      "template": "mvButtonJoint-light-template-1793931974179-28.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04aac2",
+      "t2": "#7735cc",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 15.190081499938474
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 4.635970629838807
+          },
+          ".config-name": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 14.718885730971516
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              231,
+              220,
+              245
+            ],
+            "contrast": 5.039740675699901
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 15.190081499938474
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 14.718885730971516
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              239,
+              231,
+              249
+            ],
+            "contrast": 5.5182795985261555
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 14.718885730971516
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 15.57453473418478
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 15.57453473418478
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonOwl-light-main-1793931975726-29.jpg",
+      "settings": "mvButtonOwl-light-settings-1793931977225-30.jpg",
+      "history": "mvButtonOwl-light-history-1793931980030-31.jpg",
+      "template": "mvButtonOwl-light-template-1793931981745-32.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#0075de",
+      "t2": "#005bab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "contrast": 15.84020651197388
+          },
+          "dock-l": {
+            "actual": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "expected": [
+              248,
+              248.69997,
+              249.39995
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "expected": [
+              248,
+              248.69997,
+              249.39995
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 4.912652804352525
+          },
+          ".config-name": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              228,
+              236,
+              243
+            ],
+            "contrast": 5.703113148435363
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "contrast": 15.84020651197388
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              240,
+              245,
+              250
+            ],
+            "contrast": 6.2073300602928905
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonNote-light-main-1793931983243-33.jpg",
+      "settings": "mvButtonNote-light-settings-1793931984627-34.jpg",
+      "history": "mvButtonNote-light-history-1793931993149-35.jpg",
+      "template": "mvButtonNote-light-template-1793931994793-36.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonSolaris",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b24d7a",
+      "t2": "#6868b0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 14.670429266313793
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              247.670025,
+              240.67002,
+              233.240085
+            ],
+            "contrast": 4.683276581015945
+          },
+          ".config-name": {
+            "background": [
+              247.670025,
+              240.67002,
+              233.240085
+            ],
+            "contrast": 13.395524585265958
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              228,
+              228,
+              241
+            ],
+            "contrast": 4.662530604550373
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 14.670429266313793
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              247.670025,
+              240.67002,
+              233.240085
+            ],
+            "contrast": 13.395524585265958
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              236,
+              230,
+              231
+            ],
+            "contrast": 4.766844233505921
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              247.670025,
+              240.67002,
+              233.240085
+            ],
+            "contrast": 13.395524585265958
+          },
+          ".template-manager__search": {
+            "background": [
+              254,
+              247,
+              239
+            ],
+            "contrast": 14.157040861100404
+          },
+          ".template-manager__source": {
+            "background": [
+              254,
+              247,
+              239
+            ],
+            "contrast": 14.157040861100404
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonSolaris-light-main-1793932052267-37.jpg",
+      "settings": "mvButtonSolaris-light-settings-1793932054012-38.jpg",
+      "history": "mvButtonSolaris-light-history-1793932057095-39.jpg",
+      "template": "mvButtonSolaris-light-template-1793932058809-40.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 4.912652804352525
+          },
+          ".config-name": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              243,
+              243
+            ],
+            "contrast": 5.011444368940957
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              229,
+              248,
+              247
+            ],
+            "contrast": 4.756141664282644
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonThinking-light-main-1793932060434-41.jpg",
+      "settings": "mvButtonThinking-light-settings-1793932061832-42.jpg",
+      "history": "mvButtonThinking-light-history-1793932064546-43.jpg",
+      "template": "mvButtonThinking-light-template-1793932066276-44.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#866bad",
+      "t2": "#2cafa0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.854685234847372
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 6.895061388026631
+          },
+          ".config-name": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 14.80020068831284
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              33,
+              62,
+              59
+            ],
+            "contrast": 4.668124121236104
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.854685234847372
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 14.80020068831284
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              33,
+              54,
+              58
+            ],
+            "contrast": 4.685225185511961
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 14.80020068831284
+          },
+          ".template-manager__search": {
+            "background": [
+              31,
+              28,
+              35
+            ],
+            "contrast": 15.994714581914776
+          },
+          ".template-manager__source": {
+            "background": [
+              31,
+              28,
+              35
+            ],
+            "contrast": 15.994714581914776
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonBug320-dark-main-1793932070431-45.jpg",
+      "settings": "mvButtonBug320-dark-settings-1793932071994-46.jpg",
+      "history": "mvButtonBug320-dark-history-1793932074733-47.jpg",
+      "template": "mvButtonBug320-dark-template-1793932076528-48.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonAurora",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 16.259633620085015
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 5.625290569929518
+          },
+          ".config-name": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 11.13252480161531
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              63,
+              55,
+              61
+            ],
+            "contrast": 4.567519410930198
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 16.259633620085015
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 11.13252480161531
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              70,
+              68,
+              84
+            ],
+            "contrast": 4.717018397356289
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 11.13252480161531
+          },
+          ".template-manager__search": {
+            "background": [
+              46,
+              52,
+              64
+            ],
+            "contrast": 12.181303339080884
+          },
+          ".template-manager__source": {
+            "background": [
+              46,
+              52,
+              64
+            ],
+            "contrast": 12.181303339080884
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonAurora-dark-main-1793932109847-49.jpg",
+      "settings": "mvButtonAurora-dark-settings-1793932111294-50.jpg",
+      "history": "mvButtonAurora-dark-history-1793932114082-51.jpg",
+      "template": "mvButtonAurora-dark-template-1793932115854-52.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonFrost",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#88c0d0",
+      "t2": "#97b87a",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 16.259633620085015
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 5.625290569929518
+          },
+          ".config-name": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 11.13252480161531
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              57,
+              64,
+              50
+            ],
+            "contrast": 4.839329276781527
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 16.259633620085015
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 11.13252480161531
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              65,
+              76,
+              74
+            ],
+            "contrast": 4.55103470808684
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              52.179885,
+              58.000004999999994,
+              69.67008
+            ],
+            "contrast": 11.13252480161531
+          },
+          ".template-manager__search": {
+            "background": [
+              46,
+              52,
+              64
+            ],
+            "contrast": 12.181303339080884
+          },
+          ".template-manager__source": {
+            "background": [
+              46,
+              52,
+              64
+            ],
+            "contrast": 12.181303339080884
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonFrost-dark-main-1793932117480-53.jpg",
+      "settings": "mvButtonFrost-dark-settings-1793932118950-54.jpg",
+      "history": "mvButtonFrost-dark-history-1793932121596-55.jpg",
+      "template": "mvButtonFrost-dark-template-1793932123243-56.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonFancy",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "fancy",
+      "statusVisible": true,
+      "t1": "#d97757",
+      "t2": "#629987",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.82456823001356
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              32.72007,
+              31.71996,
+              27.72003
+            ],
+            "contrast": 7.117117181740491
+          },
+          ".config-name": {
+            "background": [
+              32.72007,
+              31.71996,
+              27.72003
+            ],
+            "contrast": 15.526433131442433
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              45,
+              57,
+              53
+            ],
+            "contrast": 4.750907848281036
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.82456823001356
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              32.72007,
+              31.71996,
+              27.72003
+            ],
+            "contrast": 15.526433131442433
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              39,
+              48,
+              42
+            ],
+            "contrast": 4.7689935402840495
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              32.72007,
+              31.71996,
+              27.72003
+            ],
+            "contrast": 15.526433131442433
+          },
+          ".template-manager__search": {
+            "background": [
+              26,
+              25,
+              21
+            ],
+            "contrast": 16.69754624865516
+          },
+          ".template-manager__source": {
+            "background": [
+              26,
+              25,
+              21
+            ],
+            "contrast": 16.69754624865516
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonFancy-dark-main-1793932124797-57.jpg",
+      "settings": "mvButtonFancy-dark-settings-1793932126350-58.jpg",
+      "history": "mvButtonFancy-dark-history-1793932129121-59.jpg",
+      "template": "mvButtonFancy-dark-template-1793932130729-60.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonGeek",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "geek",
+      "statusVisible": true,
+      "t1": "#e1ebe6",
+      "t2": "#6467ef",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.779110350148304
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              42.239985,
+              48.23988,
+              46.239915
+            ],
+            "contrast": 6.155433955056791
+          },
+          ".config-name": {
+            "background": [
+              42.239985,
+              48.23988,
+              46.239915
+            ],
+            "contrast": 12.692336121056718
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              45,
+              46,
+              76
+            ],
+            "contrast": 4.744758968181023
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.779110350148304
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              42.239985,
+              48.23988,
+              46.239915
+            ],
+            "contrast": 12.692336121056718
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              48,
+              53,
+              76
+            ],
+            "contrast": 4.715295793912495
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              42.239985,
+              48.23988,
+              46.239915
+            ],
+            "contrast": 12.692336121056718
+          },
+          ".template-manager__search": {
+            "background": [
+              36,
+              42,
+              40
+            ],
+            "contrast": 13.833363495075902
+          },
+          ".template-manager__source": {
+            "background": [
+              36,
+              42,
+              40
+            ],
+            "contrast": 13.833363495075902
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonGeek-dark-main-1793932223832-61.jpg",
+      "settings": "mvButtonGeek-dark-settings-1793932225297-62.jpg",
+      "history": "mvButtonGeek-dark-history-1793932228053-63.jpg",
+      "template": "mvButtonGeek-dark-template-1793932229779-64.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonHope",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#2469f3",
+      "t2": "#85c763",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 6.283679698096371
+          },
+          ".config-name": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              53,
+              67,
+              45
+            ],
+            "contrast": 5.193859715420796
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              47,
+              60,
+              43
+            ],
+            "contrast": 5.741568223038604
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".template-manager__search": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          ".template-manager__source": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonHope-dark-main-1793932231400-65.jpg",
+      "settings": "mvButtonHope-dark-settings-1793932232866-66.jpg",
+      "history": "mvButtonHope-dark-history-1793932235786-67.jpg",
+      "template": "mvButtonHope-dark-template-1793932237532-68.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonJoint",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#f0b30c",
+      "t2": "#7171d5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 6.283679698096371
+          },
+          ".config-name": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              48,
+              48,
+              70
+            ],
+            "contrast": 4.745287120895645
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              43,
+              45,
+              64
+            ],
+            "contrast": 4.6444149739514495
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".template-manager__search": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          ".template-manager__source": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonJoint-dark-main-1793932239249-69.jpg",
+      "settings": "mvButtonJoint-dark-settings-1793932240664-70.jpg",
+      "history": "mvButtonJoint-dark-history-1793932243367-71.jpg",
+      "template": "mvButtonJoint-dark-template-1793932245197-72.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04b7d1",
+      "t2": "#935ed6",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 12.241500954330764
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 5.261083406975979
+          },
+          ".config-name": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              56,
+              44,
+              70
+            ],
+            "contrast": 4.571491082070338
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 12.241500954330764
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              54,
+              46,
+              70
+            ],
+            "contrast": 4.833820750437821
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".template-manager__search": {
+            "background": [
+              34,
+              36,
+              38
+            ],
+            "contrast": 11.436259975019452
+          },
+          ".template-manager__source": {
+            "background": [
+              34,
+              36,
+              38
+            ],
+            "contrast": 11.436259975019452
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonOwl-dark-main-1793932354885-73.jpg",
+      "settings": "mvButtonOwl-dark-settings-1793932356534-74.jpg",
+      "history": "mvButtonOwl-dark-history-1793932359500-75.jpg",
+      "template": "mvButtonOwl-dark-template-1793932361600-76.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#4395de",
+      "t2": "#3373ab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "contrast": 12.753700963631628
+          },
+          "dock-l": {
+            "actual": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "expected": [
+              37.79993,
+              39.79989,
+              41.15011
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "expected": [
+              37.79993,
+              39.79989,
+              41.15011
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 6.283679698096371
+          },
+          ".config-name": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              39,
+              48,
+              55
+            ],
+            "contrast": 4.744469663582337
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "contrast": 12.753700963631628
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              30,
+              38,
+              44
+            ],
+            "contrast": 4.636112826730106
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".template-manager__search": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          ".template-manager__source": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonNote-dark-main-1793932363921-77.jpg",
+      "settings": "mvButtonNote-dark-settings-1793932366583-78.jpg",
+      "history": "mvButtonNote-dark-history-1793932371270-79.jpg",
+      "template": "mvButtonNote-dark-template-1793932373536-80.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonSolaris",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b85b85",
+      "t2": "#7272b5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.690631362411688
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              49.330005,
+              42.330000000000005,
+              52.76001
+            ],
+            "contrast": 6.2628063712908855
+          },
+          ".config-name": {
+            "background": [
+              49.330005,
+              42.330000000000005,
+              52.76001
+            ],
+            "contrast": 13.010949226571752
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              48,
+              48,
+              63
+            ],
+            "contrast": 4.84576495426014
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.690631362411688
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              49.330005,
+              42.330000000000005,
+              52.76001
+            ],
+            "contrast": 13.010949226571752
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              56,
+              50,
+              71
+            ],
+            "contrast": 4.5769901439458485
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              49.330005,
+              42.330000000000005,
+              52.76001
+            ],
+            "contrast": 13.010949226571752
+          },
+          ".template-manager__search": {
+            "background": [
+              43,
+              36,
+              47
+            ],
+            "contrast": 14.157040861100404
+          },
+          ".template-manager__source": {
+            "background": [
+              43,
+              36,
+              47
+            ],
+            "contrast": 14.157040861100404
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonSolaris-dark-main-1793932375550-81.jpg",
+      "settings": "mvButtonSolaris-dark-settings-1793932377236-82.jpg",
+      "history": "mvButtonSolaris-dark-history-1793932380620-83.jpg",
+      "template": "mvButtonSolaris-dark-template-1793932382735-84.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#3395d6",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 6.283679698096371
+          },
+          ".config-name": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              32,
+              66,
+              65
+            ],
+            "contrast": 4.975298715703664
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              30,
+              60,
+              59
+            ],
+            "contrast": 5.404772713260616
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".template-manager__search": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          ".template-manager__source": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonThinking-dark-main-1793932384896-85.jpg",
+      "settings": "mvButtonThinking-dark-settings-1793932386838-86.jpg",
+      "history": "mvButtonThinking-dark-history-1793932389902-87.jpg",
+      "template": "mvButtonThinking-dark-template-1793932391951-88.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 4.869975465500209
+          },
+          ".config-name": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              239,
+              237
+            ],
+            "contrast": 4.864074593569196
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              227,
+              239,
+              231
+            ],
+            "contrast": 4.923969452880476
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonBug320-light-main-1793932663233-89.jpg",
+      "settings": "mvButtonBug320-light-settings-1793932664954-90.jpg",
+      "history": "mvButtonBug320-light-history-1793932667922-91.jpg",
+      "template": "mvButtonBug320-light-template-1793932669750-92.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonAurora",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 4.6135118843046605
+          },
+          ".config-name": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              240,
+              234,
+              240
+            ],
+            "contrast": 4.820690124466242
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 190,
+            "right": 1090,
+            "top": 36,
+            "width": 900,
+            "x": 190,
+            "y": 36
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              243,
+              239,
+              243
+            ],
+            "contrast": 4.624256053799093
+          },
+          "bounds": {
+            "bottom": 648,
+            "height": 576,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 72,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 72
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.82,
+              246.00003,
+              247.33011
+            ],
+            "contrast": 11.56271642040729
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 12.181303339080884
+          },
+          "bounds": {
+            "bottom": 684,
+            "height": 648,
+            "left": 76.796875,
+            "right": 1203.1875,
+            "top": 36,
+            "width": 1126.390625,
+            "x": 76.796875,
+            "y": 36
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonAurora-light-main-1793932671355-93.jpg",
+      "settings": "mvButtonAurora-light-settings-1793932672923-94.jpg",
+      "history": "mvButtonAurora-light-history-1793932675886-95.jpg",
+      "template": "mvButtonAurora-light-template-1793932677621-96.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#0075de",
+      "t2": "#005bab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "contrast": 15.84020651197388
+          },
+          "dock-l": {
+            "actual": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "expected": [
+              248,
+              248.69997,
+              249.39995
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "expected": [
+              248,
+              248.69997,
+              249.39995
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 4.912652804352525
+          },
+          ".config-name": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              228,
+              236,
+              243
+            ],
+            "contrast": 5.703113148435363
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              247.999995,
+              248.69997,
+              249.399945
+            ],
+            "contrast": 15.84020651197388
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              240,
+              245,
+              250
+            ],
+            "contrast": 6.2073300602928905
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonNote-light-main-1793932745888-97.jpg",
+      "settings": "mvButtonNote-light-settings-1793932747713-98.jpg",
+      "history": "mvButtonNote-light-history-1793932750881-99.jpg",
+      "template": "mvButtonNote-light-template-1793932752595-100.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 4.912652804352525
+          },
+          ".config-name": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              243,
+              243
+            ],
+            "contrast": 5.011444368940957
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              229,
+              248,
+              247
+            ],
+            "contrast": 4.756141664282644
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonThinking-light-main-1793932754283-101.jpg",
+      "settings": "mvButtonThinking-light-settings-1793932756123-102.jpg",
+      "history": "mvButtonThinking-light-history-1793932759111-103.jpg",
+      "template": "mvButtonThinking-light-template-1793932760870-104.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 4.869975465500209
+          },
+          ".config-name": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              239,
+              237
+            ],
+            "contrast": 4.864074593569196
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              227,
+              239,
+              231
+            ],
+            "contrast": 4.923969452880476
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonBug320-light-main-1793935366205-105.jpg",
+      "settings": "mvButtonBug320-light-settings-1793935368099-106.jpg",
+      "history": "mvButtonBug320-light-history-1793935371188-107.jpg",
+      "template": "mvButtonBug320-light-template-1793935373313-108.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04aac2",
+      "t2": "#7735cc",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 15.190081499938474
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 4.635970629838807
+          },
+          ".config-name": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 14.718885730971516
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              231,
+              220,
+              245
+            ],
+            "contrast": 5.039740675699901
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 15.190081499938474
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 14.718885730971516
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              239,
+              231,
+              249
+            ],
+            "contrast": 5.5182795985261555
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.37,
+              248.429925,
+              248.490105
+            ],
+            "contrast": 14.718885730971516
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 15.57453473418478
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 15.57453473418478
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonOwl-light-main-1793935374934-109.jpg",
+      "settings": "mvButtonOwl-light-settings-1793935376766-110.jpg",
+      "history": "mvButtonOwl-light-history-1793935379683-111.jpg",
+      "template": "mvButtonOwl-light-template-1793935381433-112.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#4395de",
+      "t2": "#3373ab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "contrast": 12.753700963631628
+          },
+          "dock-l": {
+            "actual": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "expected": [
+              37.79993,
+              39.79989,
+              41.15011
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "expected": [
+              37.79993,
+              39.79989,
+              41.15011
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 6.283679698096371
+          },
+          ".config-name": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              39,
+              48,
+              55
+            ],
+            "contrast": 4.744469663582337
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "contrast": 12.753700963631628
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              30,
+              38,
+              44
+            ],
+            "contrast": 4.636112826730106
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".template-manager__search": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          ".template-manager__source": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonNote-dark-main-1793935396345-113.jpg",
+      "settings": "mvButtonNote-dark-settings-1793935398075-114.jpg",
+      "history": "mvButtonNote-dark-history-1793935400884-115.jpg",
+      "template": "mvButtonNote-dark-template-1793935402569-116.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#3395d6",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 6.283679698096371
+          },
+          ".config-name": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              32,
+              66,
+              65
+            ],
+            "contrast": 4.975298715703664
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 14.323529695058095
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              30,
+              60,
+              59
+            ],
+            "contrast": 5.404772713260616
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".template-manager__search": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          ".template-manager__source": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonThinking-dark-main-1793935404201-117.jpg",
+      "settings": "mvButtonThinking-dark-settings-1793935405875-118.jpg",
+      "history": "mvButtonThinking-dark-history-1793935408742-119.jpg",
+      "template": "mvButtonThinking-dark-template-1793935410613-120.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#866bad",
+      "t2": "#2cafa0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.854685234847372
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 6.895061388026631
+          },
+          ".config-name": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 14.80020068831284
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              33,
+              62,
+              59
+            ],
+            "contrast": 4.668124121236104
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 15.854685234847372
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 14.80020068831284
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              33,
+              54,
+              58
+            ],
+            "contrast": 4.685225185511961
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              37.630095,
+              34.63002,
+              41.21004
+            ],
+            "contrast": 14.80020068831284
+          },
+          ".template-manager__search": {
+            "background": [
+              31,
+              28,
+              35
+            ],
+            "contrast": 15.994714581914776
+          },
+          ".template-manager__source": {
+            "background": [
+              31,
+              28,
+              35
+            ],
+            "contrast": 15.994714581914776
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonBug320-dark-main-1793935422751-121.jpg",
+      "settings": "mvButtonBug320-dark-settings-1793935424911-122.jpg",
+      "history": "mvButtonBug320-dark-history-1793935428037-123.jpg",
+      "template": "mvButtonBug320-dark-template-1793935429806-124.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04b7d1",
+      "t2": "#935ed6",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 12.241500954330764
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 5.261083406975979
+          },
+          ".config-name": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              56,
+              44,
+              70
+            ],
+            "contrast": 4.571491082070338
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 12.241500954330764
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              54,
+              46,
+              70
+            ],
+            "contrast": 4.833820750437821
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".template-manager__search": {
+            "background": [
+              34,
+              36,
+              38
+            ],
+            "contrast": 11.436259975019452
+          },
+          ".template-manager__source": {
+            "background": [
+              34,
+              36,
+              38
+            ],
+            "contrast": 11.436259975019452
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonOwl-dark-main-1793935432033-125.jpg",
+      "settings": "mvButtonOwl-dark-settings-1793935435369-126.jpg",
+      "history": "mvButtonOwl-dark-history-1793935438571-127.jpg",
+      "template": "mvButtonOwl-dark-template-1793935440411-128.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "dark",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#4395de",
+      "t2": "#3373ab",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "contrast": 12.753700963631628
+          },
+          "dock-l": {
+            "actual": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "expected": [
+              37.79993,
+              39.79989,
+              41.15011
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "expected": [
+              37.79993,
+              39.79989,
+              41.15011
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 6.283679698096371
+          },
+          ".config-name": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              39,
+              48,
+              55
+            ],
+            "contrast": 4.744469663582337
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              37.799925,
+              39.79989,
+              41.150115
+            ],
+            "contrast": 12.753700963631628
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              30,
+              38,
+              44
+            ],
+            "contrast": 4.636112826730106
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              34.23987,
+              36.240089999999995,
+              37.239945
+            ],
+            "contrast": 13.353965813795304
+          },
+          ".template-manager__search": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          ".template-manager__source": {
+            "background": [
+              28,
+              30,
+              31
+            ],
+            "contrast": 14.378207602798703
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonNote-dark-main-1793935462107-129.jpg",
+      "settings": "mvButtonNote-dark-settings-1793935463849-130.jpg",
+      "history": "mvButtonNote-dark-history-1793935466877-131.jpg",
+      "template": "mvButtonNote-dark-template-1793935468755-132.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "dark",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04b7d1",
+      "t2": "#935ed6",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 12.241500954330764
+          },
+          "dock-l": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              30,
+              30,
+              30
+            ],
+            "expected": [
+              30,
+              30,
+              30
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 5.261083406975979
+          },
+          ".config-name": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              56,
+              44,
+              70
+            ],
+            "contrast": 4.571491082070338
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              30,
+              30,
+              30
+            ],
+            "contrast": 12.241500954330764
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              54,
+              46,
+              70
+            ],
+            "contrast": 4.833820750437821
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              39.54999,
+              41.549955,
+              43.54992
+            ],
+            "contrast": 10.64218694416642
+          },
+          ".template-manager__search": {
+            "background": [
+              34,
+              36,
+              38
+            ],
+            "contrast": 11.436259975019452
+          },
+          ".template-manager__source": {
+            "background": [
+              34,
+              36,
+              38
+            ],
+            "contrast": 11.436259975019452
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonOwl-dark-main-1793935470610-133.jpg",
+      "settings": "mvButtonOwl-dark-settings-1793935472419-134.jpg",
+      "history": "mvButtonOwl-dark-history-1793935475418-135.jpg",
+      "template": "mvButtonOwl-dark-template-1793935477182-136.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 4.869975465500209
+          },
+          ".config-name": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              239,
+              237
+            ],
+            "contrast": 4.864074593569196
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.403239490882843
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              227,
+              239,
+              231
+            ],
+            "contrast": 4.923969452880476
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              245.369925,
+              242.370105,
+              235.790085
+            ],
+            "contrast": 15.096164413004182
+          },
+          ".template-manager__search": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          ".template-manager__source": {
+            "background": [
+              252,
+              249,
+              242
+            ],
+            "contrast": 15.994714581914776
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonBug320-light-main-1793935633590-137.jpg",
+      "settings": "mvButtonBug320-light-settings-1793935635266-138.jpg",
+      "history": "mvButtonBug320-light-history-1793935638322-139.jpg",
+      "template": "mvButtonBug320-light-template-1793935640078-140.jpg"
+    },
+    "visualReview": "PENDING"
+  },
+  {
+    "id": "mvButtonThinking",
+    "mode": "light",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    },
+    "scenes": {
+      "main": {
+        "failures": [],
+        "measurements": {
+          ":scope > :first-child": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          },
+          "dock-l": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          },
+          "dock-r": {
+            "actual": [
+              252,
+              252,
+              253
+            ],
+            "expected": [
+              252,
+              252,
+              253
+            ]
+          }
+        },
+        "ok": true
+      },
+      "settings": {
+        "failures": [],
+        "measurements": {
+          ".b3-label__text": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 4.912652804352525
+          },
+          ".config-name": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".config__side .b3-list-item--focus": {
+            "background": [
+              218,
+              243,
+              243
+            ],
+            "contrast": 5.011444368940957
+          },
+          "bounds": {
+            "bottom": 1026,
+            "height": 972,
+            "left": 320,
+            "right": 1600,
+            "top": 54,
+            "width": 1280,
+            "x": 320,
+            "y": 54
+          },
+          "emptyHistory": false,
+          "input.b3-text-field": {
+            "background": [
+              252,
+              252,
+              253
+            ],
+            "contrast": 16.321702311664705
+          }
+        },
+        "ok": true
+      },
+      "history": {
+        "failures": [],
+        "measurements": {
+          ".history__action": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".layout-tab-bar .item--focus": {
+            "background": [
+              229,
+              248,
+              247
+            ],
+            "contrast": 4.756141664282644
+          },
+          "bounds": {
+            "bottom": 972,
+            "height": 864,
+            "left": 115.203125,
+            "right": 1804.796875,
+            "top": 108,
+            "width": 1689.59375,
+            "x": 115.203125,
+            "y": 108
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      },
+      "template": {
+        "failures": [],
+        "measurements": {
+          ".template-manager__context": {
+            "background": [
+              248.18997,
+              248.249895,
+              248.279985
+            ],
+            "contrast": 15.790392079030172
+          },
+          ".template-manager__search": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          ".template-manager__source": {
+            "background": [
+              255,
+              255,
+              255
+            ],
+            "contrast": 16.73479629290176
+          },
+          "bounds": {
+            "bottom": 940,
+            "height": 800,
+            "left": 240,
+            "right": 1680,
+            "top": 140,
+            "width": 1440,
+            "x": 240,
+            "y": 140
+          },
+          "emptyHistory": false
+        },
+        "ok": true
+      }
+    },
+    "files": {
+      "main": "mvButtonThinking-light-main-1793935641847-141.jpg",
+      "settings": "mvButtonThinking-light-settings-1793935643506-142.jpg",
+      "history": "mvButtonThinking-light-history-1793935646447-143.jpg",
+      "template": "mvButtonThinking-light-template-1793935648157-144.jpg"
+    },
+    "visualReview": "PENDING"
+  }
+]

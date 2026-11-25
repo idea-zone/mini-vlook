@@ -1,0 +1,2576 @@
+[
+  {
+    "id": "mvButtonBug320",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(128, 100, 169)",
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.868298634981795,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(38, 119, 112)",
+          "contrast": 4.69,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(38, 119, 112)",
+          "contrast": 4.69,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(38, 119, 112)",
+          "contrast": 4.69,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 15.99,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 4.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 4.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 13.87,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 13.87,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(31, 28, 35)",
+          "contrast": 4.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonBug320-light-final-main-1793804621210-45.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonAurora",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(208, 135, 112)",
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.381538937913989,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(120, 102, 124)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(120, 102, 124)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(120, 102, 124)",
+          "contrast": 4.87,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(59, 61, 75)",
+          "contrast": 4.62,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(59, 61, 75)",
+          "contrast": 4.62,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.38,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 10.64,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 10.64,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(59, 61, 75)",
+          "contrast": 4.62,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.38,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.38,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonAurora-light-final-main-1793804622307-46.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonFrost",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(129, 161, 193)",
+          "color": "rgb(46, 52, 64)",
+          "contrast": 4.639843515409693,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(99, 118, 93)",
+          "contrast": 4.55,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(99, 118, 93)",
+          "contrast": 4.55,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(99, 118, 93)",
+          "contrast": 4.55,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(57, 65, 70)",
+          "contrast": 4.71,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(57, 65, 70)",
+          "contrast": 4.71,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.8,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 10.64,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 10.64,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(57, 65, 70)",
+          "contrast": 4.71,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.8,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(46, 52, 64)",
+          "contrast": 4.64,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonFrost-light-final-main-1793804623527-47.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonFancy",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(217, 119, 87)",
+          "color": "rgb(26, 25, 21)",
+          "contrast": 5.6346778560352115,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(76, 115, 101)",
+          "contrast": 4.76,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(76, 115, 101)",
+          "contrast": 4.76,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(76, 115, 101)",
+          "contrast": 4.76,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(26, 25, 21)",
+          "contrast": 16.7,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(26, 25, 21)",
+          "contrast": 16.7,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(26, 25, 21)",
+          "contrast": 16.7,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(44, 57, 50)",
+          "contrast": 4.76,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(44, 57, 50)",
+          "contrast": 4.76,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.73,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(26, 25, 21)",
+          "contrast": 12.7,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(26, 25, 21)",
+          "contrast": 12.7,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(44, 57, 50)",
+          "contrast": 4.76,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 6.73,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(26, 25, 21)",
+          "contrast": 5.63,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonFancy-light-final-main-1793804624652-48.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonGeek",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(7, 193, 96)",
+          "color": "rgb(36, 42, 40)",
+          "contrast": 6.128676825022477,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(90, 94, 209)",
+          "contrast": 4.77,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(90, 94, 209)",
+          "contrast": 4.77,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(90, 94, 209)",
+          "contrast": 4.77,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(36, 42, 40)",
+          "contrast": 13.83,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(36, 42, 40)",
+          "contrast": 13.83,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(36, 42, 40)",
+          "contrast": 13.83,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(58, 63, 110)",
+          "contrast": 4.72,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(58, 63, 110)",
+          "contrast": 4.72,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(36, 42, 40)",
+          "contrast": 10.06,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(36, 42, 40)",
+          "contrast": 10.06,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(58, 63, 110)",
+          "contrast": 4.72,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 8.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(36, 42, 40)",
+          "contrast": 6.13,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonGeek-light-final-main-1793804625804-49.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonHope",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(11, 80, 217)",
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.637913746404399,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(74, 115, 56)",
+          "contrast": 5.03,
+          "rect": {
+            "bottom": 229.75,
+            "height": 17,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 212.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 212.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(74, 115, 56)",
+          "contrast": 5.03,
+          "rect": {
+            "bottom": 229.75,
+            "height": 17,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 212.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 212.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(74, 115, 56)",
+          "contrast": 5.03,
+          "rect": {
+            "bottom": 229.75,
+            "height": 17,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 212.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 212.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.63,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.63,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 4.63,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(255, 255, 255)",
+          "contrast": 6.64,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonHope-light-final-main-1793804627009-50.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonJoint",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(250, 187, 12)",
+          "color": "rgb(28, 30, 31)",
+          "contrast": 9.704777032221449,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(100, 100, 209)",
+          "contrast": 4.74,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(100, 100, 209)",
+          "contrast": 4.74,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(100, 100, 209)",
+          "contrast": 4.74,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(78, 79, 156)",
+          "contrast": 4.57,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(78, 79, 156)",
+          "contrast": 4.57,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(78, 79, 156)",
+          "contrast": 4.57,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 12.18,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 9.7,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonJoint-light-final-main-1793804628295-51.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonOwl",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(4, 170, 194)",
+          "color": "rgb(34, 36, 38)",
+          "contrast": 5.587594936743748,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(119, 53, 204)",
+          "contrast": 6.24,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(119, 53, 204)",
+          "contrast": 6.24,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(119, 53, 204)",
+          "contrast": 6.24,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 15.57,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(77, 45, 121)",
+          "contrast": 4.56,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(77, 45, 121)",
+          "contrast": 4.56,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 13.27,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 13.27,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(77, 45, 121)",
+          "contrast": 4.56,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 7.53,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(34, 36, 38)",
+          "contrast": 5.59,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonOwl-light-final-main-1793804629509-52.png",
+    "visualReview": "REVIEWED"
+  },
+  {
+    "id": "mvButtonNote",
+    "mode": "light",
+    "audit": {
+      "failures": [],
+      "measurements": {
+        "bottom": {
+          "docks": [
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 0,
+              "right": 42,
+              "top": 42,
+              "width": 42,
+              "x": 0,
+              "y": 42
+            },
+            {
+              "bottom": 688,
+              "height": 646,
+              "left": 1238,
+              "right": 1280,
+              "top": 42,
+              "width": 42,
+              "x": 1238,
+              "y": 42
+            }
+          ],
+          "status": {
+            "bottom": 720,
+            "height": 32,
+            "left": 0,
+            "right": 1280,
+            "top": 688,
+            "width": 1280,
+            "x": 0,
+            "y": 688
+          }
+        },
+        "caption": {
+          "background": "rgb(235, 237, 239)",
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.25845065524885,
+          "sampleId": "barWorkspace"
+        },
+        "database-current-tab": {
+          "color": "rgb(0, 91, 171)",
+          "contrast": 6.29,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-group-tab-0": {
+          "color": "rgb(0, 91, 171)",
+          "contrast": 6.29,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "database-tab-0": {
+          "color": "rgb(0, 91, 171)",
+          "contrast": 6.29,
+          "rect": {
+            "bottom": 230.75,
+            "height": 19,
+            "left": 412.5,
+            "right": 456.5,
+            "top": 211.75,
+            "width": 44,
+            "x": 412.5,
+            "y": 211.75
+          }
+        },
+        "dock": {
+          "bottom": 688,
+          "height": 646,
+          "left": 0,
+          "right": 42,
+          "top": 42,
+          "width": 42,
+          "x": 0,
+          "y": 42
+        },
+        "document-action-icon": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 469.890625,
+            "right": 561.890625,
+            "top": 84,
+            "width": 92,
+            "x": 469.890625,
+            "y": 84
+          }
+        },
+        "document-action-random": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 565.78125,
+            "right": 671.78125,
+            "top": 84,
+            "width": 106,
+            "x": 565.78125,
+            "y": 84
+          }
+        },
+        "document-action-tag": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 16.73,
+          "rect": {
+            "bottom": 112,
+            "height": 28,
+            "left": 374,
+            "right": 466,
+            "top": 84,
+            "width": 92,
+            "x": 374,
+            "y": 84
+          }
+        },
+        "document-current-tab": {
+          "color": "rgb(0, 91, 171)",
+          "contrast": 6.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-0": {
+          "color": "rgb(0, 91, 171)",
+          "contrast": 6.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "document-group-tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 17.89,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "frontend": "browser-desktop",
+        "separators": [
+          {
+            "direction": "vertical",
+            "expected": 42,
+            "rect": {
+              "bottom": 688,
+              "height": 688,
+              "left": 274,
+              "right": 278,
+              "top": 0,
+              "width": 4,
+              "x": 274,
+              "y": 0
+            },
+            "top": "42px"
+          }
+        ],
+        "status-control-barDock": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 13,
+            "right": 28.5,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 13,
+            "y": 696.75
+          }
+        },
+        "status-control-statusHelp": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 712.25,
+            "height": 15.5,
+            "left": 1251.5,
+            "right": 1267,
+            "top": 696.75,
+            "width": 15.5,
+            "x": 1251.5,
+            "y": 696.75
+          }
+        },
+        "tab-0": {
+          "color": "rgb(0, 91, 171)",
+          "contrast": 6.81,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 325.5,
+            "right": 383.546875,
+            "top": 9.5,
+            "width": 58.046875,
+            "x": 325.5,
+            "y": 9.5
+          }
+        },
+        "tab-1": {
+          "color": "rgb(0, 0, 0)",
+          "contrast": 17.89,
+          "rect": {
+            "bottom": 31.5,
+            "height": 22,
+            "left": 413.546875,
+            "right": 486.359375,
+            "top": 9.5,
+            "width": 72.8125,
+            "x": 413.546875,
+            "y": 9.5
+          }
+        },
+        "toolbar": {
+          "bottom": 42,
+          "height": 42,
+          "left": 0,
+          "right": 1280,
+          "top": 0,
+          "width": 1280,
+          "x": 0,
+          "y": 0
+        },
+        "workspace-label": {
+          "color": "rgb(28, 30, 31)",
+          "contrast": 14.26,
+          "rect": {
+            "bottom": 27.75,
+            "height": 13.5,
+            "left": 18,
+            "right": 66,
+            "top": 14.25,
+            "width": 48,
+            "x": 18,
+            "y": 14.25
+          }
+        }
+      },
+      "ok": true
+    },
+    "file": "mvButtonNote-light-final-main-1793804630701-53.png",
+    "visualReview": "REVIEWED"
+  }
+]

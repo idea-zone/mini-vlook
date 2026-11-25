@@ -1,0 +1,11 @@
+✔ MV-BUG-0035: wrong, offscreen and ambiguous editors fail the identity gate (1.8529ms)
+✔ MV-BUG-0035: batch rejects an unverified page before any UI action (1.5797ms)
+✔ MV-BUG-0035/0037: screenshots capture full layout and preserve both evidence files (16.6894ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.0399

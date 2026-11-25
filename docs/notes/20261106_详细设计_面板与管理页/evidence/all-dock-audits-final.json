@@ -1,0 +1,1300 @@
+[
+  {
+    "id": "Bug320",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#866bad",
+      "t2": "#2cafa0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.854685234847372
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Aurora",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 16.259633620085015
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Frost",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#88c0d0",
+      "t2": "#97b87a",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 16.259633620085015
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Fancy",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "fancy",
+      "statusVisible": true,
+      "t1": "#d97757",
+      "t2": "#629987",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.82456823001356
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Geek",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "geek",
+      "statusVisible": true,
+      "t1": "#e1ebe6",
+      "t2": "#6467ef",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.779110350148304
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Hope",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#2469f3",
+      "t2": "#85c763",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 14.323529695058095
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Joint",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#f0b30c",
+      "t2": "#7171d5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 14.323529695058095
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Owl",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04b7d1",
+      "t2": "#935ed6",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 12.241500954330764
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Note",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#4395de",
+      "t2": "#3373ab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            37.799925,
+            39.79989,
+            41.150115
+          ],
+          "contrast": 12.753700963631628
+        },
+        "dock-l": {
+          "actual": [
+            37.799925,
+            39.79989,
+            41.150115
+          ],
+          "expected": [
+            37.79993,
+            39.79989,
+            41.15011
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            37.799925,
+            39.79989,
+            41.150115
+          ],
+          "expected": [
+            37.79993,
+            39.79989,
+            41.15011
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Solaris",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b85b85",
+      "t2": "#7272b5",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 15.690631362411688
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Thinking",
+    "mode": "dark",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "dark",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#3395d6",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            30,
+            30,
+            30
+          ],
+          "contrast": 14.323529695058095
+        },
+        "dock-l": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            30,
+            30,
+            30
+          ],
+          "expected": [
+            30,
+            30,
+            30
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Bug320",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 16.403239490882843
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Aurora",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-aurora.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "Aurora",
+      "statusVisible": true,
+      "t1": "#d08770",
+      "t2": "#b48ead",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 12.181303339080884
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Frost",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-frost.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "Frost",
+      "statusVisible": true,
+      "t1": "#81a1c1",
+      "t2": "#97b87a",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 12.181303339080884
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Fancy",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-fancy.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "fancy",
+      "statusVisible": true,
+      "t1": "#d97757",
+      "t2": "#629987",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 17.15661245294686
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Geek",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-geek.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "geek",
+      "statusVisible": true,
+      "t1": "#07c160",
+      "t2": "#6467ef",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 14.254632686644396
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Hope",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-hope.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "hope",
+      "statusVisible": true,
+      "t1": "#0b50d9",
+      "t2": "#77c750",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 16.321702311664705
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Joint",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-joint.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "joint",
+      "statusVisible": true,
+      "t1": "#fabb0c",
+      "t2": "#6464d1",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 16.321702311664705
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Owl",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-owl.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "owl",
+      "statusVisible": true,
+      "t1": "#04aac2",
+      "t2": "#7735cc",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 15.190081499938474
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Note",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-note.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "note",
+      "statusVisible": true,
+      "t1": "#0075de",
+      "t2": "#005bab",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            247.999995,
+            248.69997,
+            249.399945
+          ],
+          "contrast": 15.84020651197388
+        },
+        "dock-l": {
+          "actual": [
+            247.999995,
+            248.69997,
+            249.399945
+          ],
+          "expected": [
+            248,
+            248.69997,
+            249.39995
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            247.999995,
+            248.69997,
+            249.399945
+          ],
+          "expected": [
+            248,
+            248.69997,
+            249.39995
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Solaris",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-solaris.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "solaris",
+      "statusVisible": true,
+      "t1": "#b24d7a",
+      "t2": "#6868b0",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 14.670429266313793
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  },
+  {
+    "id": "Thinking",
+    "mode": "light",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    },
+    "audit": {
+      "failures": [],
+      "measurements": {
+        ":scope > :first-child": {
+          "background": [
+            252,
+            252,
+            253
+          ],
+          "contrast": 16.321702311664705
+        },
+        "dock-l": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        },
+        "dock-r": {
+          "actual": [
+            252,
+            252,
+            253
+          ],
+          "expected": [
+            252,
+            252,
+            253
+          ]
+        }
+      },
+      "ok": true
+    }
+  }
+]

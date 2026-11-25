@@ -1,0 +1,10 @@
+{
+  "completeImages": 62,
+  "expected": {
+    "base": "22 at1280x720",
+    "wide": "32 at1920x1080",
+    "more": "8 at500x720"
+  },
+  "reportLinks": 19,
+  "ok": true
+}

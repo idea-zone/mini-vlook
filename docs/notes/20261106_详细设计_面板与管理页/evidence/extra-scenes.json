@@ -1,0 +1,128 @@
+[
+  {
+    "name": "history-deleted",
+    "file": "history-deleted-1793935751730-145.jpg",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    }
+  },
+  {
+    "name": "history-snapshot",
+    "file": "history-snapshot-1793935752750-146.jpg",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    }
+  },
+  {
+    "name": "settings-search-focus",
+    "file": "settings-search-focus-1793935828960-147.jpg",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    }
+  },
+  {
+    "name": "template-search-focus",
+    "file": "template-search-focus-1793935831246-148.jpg",
+    "actual": {
+      "density": "compact",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 1080,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-thinking.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "thinking",
+      "statusVisible": true,
+      "t1": "#298bcc",
+      "t2": "#27c2bd",
+      "toolbarHeight": 34,
+      "viewportScale": 1,
+      "width": 1920,
+      "zoom": "1"
+    }
+  },
+  {
+    "name": "restored-main",
+    "file": "restored-main-1793935867735-149.jpg",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    }
+  },
+  {
+    "name": "restored-main-final",
+    "file": "restored-main-final-1793936713744-150.jpg",
+    "actual": {
+      "density": "standard",
+      "documentTitle": "全新的开始",
+      "dpr": 1,
+      "height": 720,
+      "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+      "mergedToolbar": true,
+      "mode": "light",
+      "palette": "bug320",
+      "statusVisible": true,
+      "t1": "#8064a9",
+      "t2": "#2aa899",
+      "toolbarHeight": 42,
+      "viewportScale": 1,
+      "width": 1280,
+      "zoom": "1"
+    }
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "before": {
+    "density": "standard",
+    "documentTitle": "内容块类型",
+    "dpr": 1,
+    "height": 720,
+    "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+    "mergedToolbar": true,
+    "mode": "light",
+    "palette": "bug320",
+    "statusVisible": true,
+    "t1": "#8064a9",
+    "t2": "#2aa899",
+    "toolbarHeight": 42,
+    "viewportScale": 1,
+    "width": 1280,
+    "zoom": "1"
+  },
+  "after": {
+    "density": "standard",
+    "documentTitle": "内容块类型",
+    "dpr": 1,
+    "height": 720,
+    "href": "/appearance/themes/mini-vlook/styles/vlook/vlook-30-x-bug320.css",
+    "mergedToolbar": true,
+    "mode": "light",
+    "palette": "bug320",
+    "statusVisible": true,
+    "t1": "#8064a9",
+    "t2": "#2aa899",
+    "toolbarHeight": 42,
+    "viewportScale": 1,
+    "width": 1280,
+    "zoom": "1"
+  },
+  "retired": 0,
+  "dialogs": 0
+}
