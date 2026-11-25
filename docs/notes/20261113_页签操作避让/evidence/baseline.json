@@ -1,0 +1,78 @@
+{
+  "body": "fn__flex-column body--windows body--win32-browser",
+  "groups": [
+    {
+      "html": "<div class=\"fn__flex fn__none\">\n        <ul class=\"fn__flex layout-tab-bar\"></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "bd181bcc-a719-455c-85e5-1db026b0f14d",
+      "tabs": []
+    },
+    {
+      "html": "<div class=\"fn__flex fn__none\">\n        <ul class=\"fn__flex layout-tab-bar\"></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "b6fdda9b-c975-4e3c-a320-ddd3143ac46b",
+      "tabs": []
+    },
+    {
+      "html": "<div class=\"fn__flex\">\n        <ul class=\"fn__flex layout-tab-bar\"><li data-type=\"tab-header\" draggable=\"true\" data-id=\"83033035-1449-48f6-a061-1aac6b28a8e6\" class=\"item\" data-activetime=\"1794444204724\" data-initdata=\"{&quot;action&quot;:&quot;cb-get-scroll&quot;,&quot;blockId&quot;:&quot;20261029232008-bbueczd&quot;,&quot;instance&quot;:&quot;Editor&quot;,&quot;mode&quot;:&quot;wysiwyg&quot;,&quot;notebookId&quot;:&quot;20261029232008-buqb2ir&quot;,&quot;rootId&quot;:&quot;20261029232008-bbueczd&quot;}\"><span class=\"item__text\">native-notes</span>\n<span class=\"item__close\"><svg><use xlink:href=\"#iconClose\"></use></svg></span></li><li data-type=\"tab-header\" draggable=\"true\" data-id=\"842abf45-203e-4b79-adcd-fbadc9e5bdbb\" class=\"item item--focus\" data-activetime=\"1794552928791\"><span class=\"item__icon\">📰</span><span class=\"item__text\" data-document-title-id=\"20200825162036-4dx365o\" data-notebook-id=\"20210808180117-czj9bvb\">排版元素</span>\n<span class=\"item__close\"><svg><use xlink:href=\"#iconClose\"></use></svg></span></li><li data-type=\"tab-header\" draggable=\"true\" data-id=\"d40a13a7-50a8-49cc-ac92-b1fb9e93ed4d\" class=\"item\" data-activetime=\"1794552673230\" data-initdata=\"{&quot;action&quot;:&quot;cb-get-scroll&quot;,&quot;blockId&quot;:&quot;20261029232018-1dvv4yx&quot;,&quot;instance&quot;:&quot;Editor&quot;,&quot;mode&quot;:&quot;wysiwyg&quot;,&quot;notebookId&quot;:&quot;20261029232018-np8n2tl&quot;,&quot;rootId&quot;:&quot;20261029232018-1dvv4yx&quot;}\"><span class=\"item__text\">native-projects</span>\n<span class=\"item__close\"><svg><use xlink:href=\"#iconClose\"></use></svg></span></li><li data-type=\"tab-header\" draggable=\"true\" data-id=\"bb06d8c4-611b-4d42-bef5-5ccbce9b6980\" class=\"item\" data-activetime=\"1794552673695\" data-initdata=\"{&quot;action&quot;:&quot;cb-get-scroll&quot;,&quot;blockId&quot;:&quot;20261029232019-44ya45n&quot;,&quot;instance&quot;:&quot;Editor&quot;,&quot;mode&quot;:&quot;wysiwyg&quot;,&quot;notebookId&quot;:&quot;20261029232018-np8n2tl&quot;,&quot;rootId&quot;:&quot;20261029232019-44ya45n&quot;}\"><span class=\"item__text\">shared-bound</span>\n<span class=\"item__close\"><svg><use xlink:href=\"#iconClose\"></use></svg></span></li><li data-type=\"tab-header\" draggable=\"true\" data-id=\"7c7c6a3c-096d-4ef4-93d6-400d67417a0d\" class=\"item\" data-activetime=\"1794451184775\" data-initdata=\"{&quot;action&quot;:&quot;cb-get-scroll&quot;,&quot;blockId&quot;:&quot;20200812220555-lj3enxa&quot;,&quot;instance&quot;:&quot;Editor&quot;,&quot;mode&quot;:&quot;wysiwyg&quot;,&quot;notebookId&quot;:&quot;20210808180117-czj9bvb&quot;,&quot;rootId&quot;:&quot;20200812220555-lj3enxa&quot;}\"><span class=\"item__icon\">🎉</span><span class=\"item__text\">请从这里开始</span>\n<span class=\"item__close\"><svg><use xlink:href=\"#iconClose\"></use></svg></span></li></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\" data-mini-vlook-tab-reserve=\"\" style=\"--mini-vlook-tab-reserve: 0px; --mini-vlook-host-tab-reserve: 0px;\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "96b57001-3065-4a36-96a1-d340de205329",
+      "tabs": [
+        {
+          "active": "item",
+          "text": "native-notes\n"
+        },
+        {
+          "active": "item item--focus",
+          "text": "📰排版元素\n"
+        },
+        {
+          "active": "item",
+          "text": "native-projects\n"
+        },
+        {
+          "active": "item",
+          "text": "shared-bound\n"
+        },
+        {
+          "active": "item",
+          "text": "🎉请从这里开始\n"
+        }
+      ]
+    },
+    {
+      "html": "<div class=\"fn__flex\">\n        <ul class=\"fn__flex layout-tab-bar\"><li data-type=\"tab-header\" draggable=\"true\" data-id=\"6ac84773-06c5-42ef-9ab8-2efba31c33f5\" class=\"item\" data-activetime=\"1794552665728\" data-initdata=\"{&quot;action&quot;:&quot;cb-get-scroll&quot;,&quot;blockId&quot;:&quot;20200905090211-2vixtlf&quot;,&quot;instance&quot;:&quot;Editor&quot;,&quot;mode&quot;:&quot;wysiwyg&quot;,&quot;notebookId&quot;:&quot;20210808180117-czj9bvb&quot;,&quot;rootId&quot;:&quot;20200905090211-2vixtlf&quot;}\"><span class=\"item__text\">内容块类型</span>\n<span class=\"item__close\"><svg><use xlink:href=\"#iconClose\"></use></svg></span></li><li data-type=\"tab-header\" draggable=\"true\" data-id=\"70f82396-6784-4b15-88b3-fe4fb0c9e89e\" class=\"item item--focus\" data-activetime=\"1794552929092\"><span class=\"item__text\" data-document-title-id=\"20261029232018-8ixrrts\" data-notebook-id=\"20261029232018-np8n2tl\">native-notes</span>\n<span class=\"item__close\"><svg><use xlink:href=\"#iconClose\"></use></svg></span></li></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\" data-mini-vlook-tab-reserve=\"\" style=\"--mini-vlook-tab-reserve: 0px; --mini-vlook-host-tab-reserve: 0px;\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "f5a73039-e3a7-4bb2-a2ae-bf8fe8cb8f79",
+      "tabs": [
+        {
+          "active": "item",
+          "text": "内容块类型\n"
+        },
+        {
+          "active": "item item--focus",
+          "text": "native-notes\n"
+        }
+      ]
+    },
+    {
+      "html": "<div class=\"fn__flex fn__none\">\n        <ul class=\"fn__flex layout-tab-bar\"></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "f20860a9-5766-4252-9130-615757550f3a",
+      "tabs": []
+    },
+    {
+      "html": "<div class=\"fn__flex fn__none\">\n        <ul class=\"fn__flex layout-tab-bar\"></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "2b097a74-6b19-4c72-9f3b-ca1168fa851e",
+      "tabs": []
+    },
+    {
+      "html": "<div class=\"fn__flex fn__none\">\n        <ul class=\"fn__flex layout-tab-bar\"></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "1d514a48-f38e-4791-a88e-f0c1f9b5fbe8",
+      "tabs": []
+    },
+    {
+      "html": "<div class=\"fn__flex fn__none\">\n        <ul class=\"fn__flex layout-tab-bar\"></ul>\n        <ul class=\"layout-tab-bar layout-tab-bar--readonly fn__flex-1\">\n            <li class=\"item item--readonly\">\n                <span data-type=\"new\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"新建文档\"><svg><use xlink:href=\"#iconAdd\"></use></svg></span>\n                <span class=\"fn__flex-1\"></span>\n                <span data-type=\"more\" data-menu=\"true\" class=\"block__icon block__icon--show ariaLabel\" aria-label=\"页签切换\"><svg><use xlink:href=\"#iconDown\"></use></svg></span>\n            </li>\n        </ul>\n    </div>",
+      "id": "a32a6a75-39b4-4478-90f0-e37490738478",
+      "tabs": []
+    }
+  ],
+  "mode": "Frost",
+  "status": "fn__flex status",
+  "theme": "light"
+}

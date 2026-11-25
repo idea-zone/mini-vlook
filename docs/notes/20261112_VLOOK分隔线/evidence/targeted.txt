@@ -1,0 +1,9 @@
+✔ MV-BUG-0054: VLOOK separators keep palette geometry, 8px margins and adaptive ink without host height (5830.0855ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6706.2269

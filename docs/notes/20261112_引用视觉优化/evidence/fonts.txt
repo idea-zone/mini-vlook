@@ -1,0 +1,9 @@
+✔ MV-BUG-0055/C69: fonts, sizes and weights preserve line boxes; SVGs decode and palette unload restores owned variables (1706.1395ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2401.6595

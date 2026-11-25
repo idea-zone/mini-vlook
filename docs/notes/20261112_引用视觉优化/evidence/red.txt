@@ -1,0 +1,46 @@
+✔ MV-BUG-0055: reference defaults and boolean normalization preserve old version-one preferences (563.2187ms)
+✖ MV-BUG-0055/0036: reference controls preview, cancel, reset, save, reload and clean up; entry remains keyboard accessible (844.4129ms)
+✖ MV-BUG-0055: 264 theme/reference combinations wrap without line-height changes or altering native references and exclusions (802.9701ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2940.0795
+
+✖ failing tests:
+
+test at tools\tests\content-settings.test.mjs:46:1
+✖ MV-BUG-0055/0036: reference controls preview, cancel, reset, save, reload and clean up; entry remains keyboard accessible (844.4129ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'center'
+  - 'flex-start'
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/content-settings.test.mjs:50:9)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'center',
+    expected: 'flex-start',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools\tests\content-settings.test.mjs:75:1
+✖ MV-BUG-0055: 264 theme/reference combinations wrap without line-height changes or altering native references and exclusions (802.9701ms)
+  AssertionError [ERR_ASSERTION]: theme SVG icon
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/content-settings.test.mjs:90:496)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

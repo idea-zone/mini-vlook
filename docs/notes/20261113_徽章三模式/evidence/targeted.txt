@@ -1,0 +1,16 @@
+✔ MV-BUG-0056/C72: badge color preferences default to item, validate enums and preserve version one (511.296ms)
+✔ MV-BUG-0056/C72: dot reveals on hover, caret and selection; IME stays open and note DOM never changes (1160.0916ms)
+✔ MV-BUG-0056/C72: badge display preview, cancel, default, failure retry, saving lock and reload (1548.0257ms)
+✔ MV-BUG-0056/C72: badge dots preserve palette color and native shape in 11 palettes, modes and densities (10478.8286ms)
+✔ MV-BUG-0056/C72: item hover and caret expand only their own badge, including trailing text and selection (1276.1241ms)
+✔ MV-BUG-0056/C72: three modes have distinct same-paragraph hover behavior and old cursor preference survives (712.0782ms)
+C72 thousand-badge performance (includes two animation frames): {"visits":31,"samples":30,"median":46.29999999701977,"max":53.8999999910593}
+✔ MV-BUG-0056/C72: thousand-badge selection uses local candidates with no mousemove or geometry loop (1894.0663ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18342.676

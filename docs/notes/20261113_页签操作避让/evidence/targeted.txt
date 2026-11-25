@@ -1,0 +1,9 @@
+✔ MV-BUG-0020/C71: split tab actions have their own fixed lane and never overlap overflowing document tabs (1483.1812ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2228.0684

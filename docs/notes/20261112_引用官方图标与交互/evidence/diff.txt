@@ -1,0 +1,4 @@
+git diff --check exit=0
+Document links/whitespace: PASS
+Appearance restoration: PASS
+Upstream license copy: PASS

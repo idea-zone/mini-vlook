@@ -1,0 +1,88 @@
+{
+  "initial": {
+    "mode": "Frost",
+    "status": "fn__flex status",
+    "tabs": [
+      {
+        "active": true,
+        "text": "native-notes\n"
+      },
+      {
+        "active": false,
+        "text": "📰排版元素\n"
+      },
+      {
+        "active": false,
+        "text": "native-projects\n"
+      },
+      {
+        "active": false,
+        "text": "shared-bound\n"
+      },
+      {
+        "active": false,
+        "text": "🎉请从这里开始\n"
+      },
+      {
+        "active": true,
+        "text": "\n    \n    表格\n"
+      },
+      {
+        "active": false,
+        "text": "内容块类型\n"
+      },
+      {
+        "active": true,
+        "text": "native-notes\n"
+      },
+      {
+        "active": true,
+        "text": "\n    \n    表格\n"
+      }
+    ],
+    "theme": "light"
+  },
+  "restored": {
+    "mode": "Frost",
+    "status": "fn__flex status",
+    "tabs": [
+      {
+        "active": true,
+        "text": "native-notes\n"
+      },
+      {
+        "active": false,
+        "text": "📰排版元素\n"
+      },
+      {
+        "active": false,
+        "text": "native-projects\n"
+      },
+      {
+        "active": false,
+        "text": "shared-bound\n"
+      },
+      {
+        "active": false,
+        "text": "🎉请从这里开始\n"
+      },
+      {
+        "active": true,
+        "text": "\n    \n    表格\n"
+      },
+      {
+        "active": false,
+        "text": "内容块类型\n"
+      },
+      {
+        "active": true,
+        "text": "native-notes\n"
+      },
+      {
+        "active": true,
+        "text": "\n    \n    表格\n"
+      }
+    ],
+    "theme": "light"
+  }
+}

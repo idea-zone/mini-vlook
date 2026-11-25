@@ -1,0 +1,9 @@
+✔ MV-BUG-0048/C73: all eight badge shapes share one parser and barriers cannot be crossed (1752.1653ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3042.2284

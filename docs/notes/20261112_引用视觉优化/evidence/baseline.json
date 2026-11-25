@@ -1,0 +1,82 @@
+{
+  "mode": "bug320",
+  "prefs": [
+    [
+      "data-mv-content-font",
+      "theme"
+    ],
+    [
+      "data-mv-content-spacing",
+      "standard"
+    ],
+    [
+      "data-mv-content-radius",
+      "theme"
+    ],
+    [
+      "data-mv-content-paper",
+      "theme"
+    ],
+    [
+      "data-mv-content-alert",
+      "theme"
+    ],
+    [
+      "data-mv-content-table",
+      "theme"
+    ],
+    [
+      "data-mv-content-block-ref-style",
+      "button"
+    ],
+    [
+      "data-mv-content-block-ref-brackets",
+      "true"
+    ]
+  ],
+  "refs": [
+    {
+      "id": "20200812220555-lj3enxa",
+      "rect": {
+        "bottom": 136.078125,
+        "height": 23,
+        "left": 340,
+        "right": 418.90625,
+        "top": 113.078125,
+        "width": 78.90625,
+        "x": 340,
+        "y": 113.078125
+      },
+      "text": "块引用"
+    },
+    {
+      "id": "20230415111858-vgohvf3",
+      "rect": {
+        "bottom": 1620.421875,
+        "height": 23,
+        "left": 311,
+        "right": 373.90625,
+        "top": 1597.421875,
+        "width": 62.90625,
+        "x": 311,
+        "y": 1597.421875
+      },
+      "text": "思源"
+    }
+  ],
+  "scroll": 540,
+  "status": "fn__flex status",
+  "tabs": [
+    {
+      "active": "item",
+      "id": "2fbb6961-ea90-459d-bf24-5f29a2ea306c",
+      "text": "native-notes\n"
+    },
+    {
+      "active": "item item--focus",
+      "id": "bea718a9-2f40-4353-98a1-85df42c30bc9",
+      "text": "📰排版元素\n"
+    }
+  ],
+  "theme": "light"
+}

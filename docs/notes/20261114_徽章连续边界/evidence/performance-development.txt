@@ -1,0 +1,11 @@
+✔ MV-BUG-0056/C72: dot reveals on hover, caret and selection; IME stays open and note DOM never changes (2021.0611ms)
+C73 structural performance (two animation frames included): {"initialMs":405.90000000596046,"initialScans":1000,"localMs":32.599999994039536,"localScopes":["500"],"localScans":1,"attributes":["contenteditable","data-probe-scope"]}
+✔ MV-BUG-0048/C73: thousand-badge structural parsing is incremental and never writes to note nodes (1262.2107ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4304.4195

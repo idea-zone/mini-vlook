@@ -1,0 +1,12 @@
+✔ MV-BUG-0056/C72: badge color preferences default to cursor, validate enums and preserve version one (538.1348ms)
+✔ MV-BUG-0056/C72: dot reveals on hover, caret and selection; IME stays open and note DOM never changes (1065.7577ms)
+✔ MV-BUG-0056/C72: badge display preview, cancel, default, failure retry, saving lock and reload (1239.7557ms)
+✔ MV-BUG-0056/C72: badge dots preserve palette color and native shape in 11 palettes, modes and densities (4177.0363ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7792.0432

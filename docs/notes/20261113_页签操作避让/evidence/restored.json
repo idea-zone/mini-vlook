@@ -1,0 +1,66 @@
+{
+  "body": "fn__flex-column body--windows body--win32-browser",
+  "groups": [
+    {
+      "tabs": []
+    },
+    {
+      "tabs": []
+    },
+    {
+      "tabs": [
+        {
+          "active": "item",
+          "text": "native-notes\n"
+        },
+        {
+          "active": "item item--focus",
+          "text": "📰排版元素\n"
+        },
+        {
+          "active": "item",
+          "text": "native-projects\n"
+        },
+        {
+          "active": "item",
+          "text": "shared-bound\n"
+        },
+        {
+          "active": "item",
+          "text": "🎉请从这里开始\n"
+        }
+      ]
+    },
+    {
+      "tabs": [
+        {
+          "active": "item",
+          "text": "内容块类型\n"
+        },
+        {
+          "active": "item item--focus",
+          "text": "native-notes\n"
+        }
+      ]
+    },
+    {
+      "tabs": []
+    },
+    {
+      "tabs": []
+    },
+    {
+      "tabs": []
+    },
+    {
+      "tabs": []
+    }
+  ],
+  "mode": "Frost",
+  "status": "fn__flex status",
+  "theme": "light",
+  "viewport": [
+    1280,
+    720
+  ]
+}

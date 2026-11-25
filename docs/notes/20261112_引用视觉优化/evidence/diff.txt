@@ -1,0 +1,3 @@
+git diff --check exit=0
+Document links/whitespace: PASS
+Appearance and document-tab restoration: PASS (UUIDs regenerated on reload)

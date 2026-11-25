@@ -1,0 +1,17 @@
+✔ MV-BUG-0048: all inline predicates reject non-elements (1479.437ms)
+✔ MV-BUG-0048: menu selection scanning tolerates comments on either side (413.4111ms)
+✔ MV-BUG-0048: valid badges and zero-width sibling traversal still work; ordinary text remains a boundary (446.9214ms)
+✔ MV-BUG-0056/C72: manual color text waits for leaving the badge then uses the menu mapping and persists once (435.033ms)
+✔ MV-BUG-0056/C72: unchanged codes do not write; invalid codes reset while emphasis, isolated codes and database boundaries survive (603.3712ms)
+✔ MV-BUG-0056/C72: composition defers commit; failed saves retry only after re-entry; unload drops pending work (528.3053ms)
+✔ MV-BUG-0056/C72: edits made during a pending save remain dirty and commit the newest code on the next leave (476.847ms)
+✔ MV-BUG-0056/C72: invalid or empty manual codes restore CSS defaults on leave while preserving unrelated formatting (469.3548ms)
+✔ MV-BUG-0056/C72: deleting the entire code node restores only its surviving badge after leaving (377.2424ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5956.3075

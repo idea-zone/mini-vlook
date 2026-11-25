@@ -1,0 +1,61 @@
+{
+  "mode": "thinking",
+  "prefs": [
+    [
+      "data-mv-content-font",
+      "theme"
+    ],
+    [
+      "data-mv-content-spacing",
+      "standard"
+    ],
+    [
+      "data-mv-content-radius",
+      "theme"
+    ],
+    [
+      "data-mv-content-paper",
+      "theme"
+    ],
+    [
+      "data-mv-content-alert",
+      "theme"
+    ],
+    [
+      "data-mv-content-table",
+      "theme"
+    ],
+    [
+      "data-mv-content-block-ref-style",
+      "reference"
+    ],
+    [
+      "data-mv-content-block-ref-brackets",
+      "false"
+    ]
+  ],
+  "scroll": 540,
+  "status": "fn__flex status",
+  "tabs": [
+    {
+      "active": "item",
+      "id": "da40904c-a00a-413a-a4ac-f1a9509cb9da",
+      "text": "native-notes\n"
+    },
+    {
+      "active": "item",
+      "id": "dd93f6c1-2944-4a39-a358-fa352a285452",
+      "text": "🎉请从这里开始\n"
+    },
+    {
+      "active": "item item--focus",
+      "id": "16113490-8db4-481e-8c7c-4ab4f0eef4fc",
+      "text": "📰排版元素\n"
+    }
+  ],
+  "theme": "light",
+  "viewport": [
+    1280,
+    720
+  ]
+}

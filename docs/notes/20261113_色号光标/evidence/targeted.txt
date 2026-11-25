@@ -1,0 +1,9 @@
+✔ MV-BUG-0056/C72: color-code caret contrasts with its chip in every palette and mode without changing the editor caret (20455.4646ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21257.4547

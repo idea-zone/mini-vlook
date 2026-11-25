@@ -1,0 +1,11 @@
+{
+  "mode": "bug320",
+  "scroll": [
+    1530,
+    0,
+    0
+  ],
+  "status": "fn__flex status",
+  "theme": "light",
+  "topbar": "<html data-startup-state=\"ready\" data-startup-stage=\"interface\" data-frontend=\"browser-desktop\" lang=\"zh-CN\" data-backend=\"windows\" data-theme-mode=\"light\" data-light-theme=\"mini-vlook\" data-dark-theme=\"mini-vlook\" style=\"--b3-body-background-hl: 30, 90%, 52%; --b3-dock-right-width: var(--b3-ui-dock-width, 42px); --m-ui-tab-idle-fg: rgb(38.699999999999996,126,117.6); --m-ui-tab-current-fg: rgb(38.15,119,111.7); --m-ui-tab-hover-fg: rgb(123.14999999999999,96.4,162.29999999999998); --m-ui-document-tab-current-fg: rgb(255, 255, 255); --m-ui-document-tab-hover-fg: rgb(255, 255, 255); --m-ui-action-fg: rgb(38.699999999999996,126,117.6); --m-ui-action-hover-fg: rgb(118.3,92.8,155.6); --m-ui-action-active-fg: rgb(37.6,112,105.8); --m-ui-on-theme1: #ffffff; --m-ui-theme1-rgb: 128, 100, 169; --m-ui"
+}

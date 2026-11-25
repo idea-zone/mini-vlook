@@ -1,0 +1,9 @@
+✔ MV-BUG-0055/C70: official iconRef geometry and perceptible tag hover, press and focus preserve native spans (5612.3381ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6399.3701

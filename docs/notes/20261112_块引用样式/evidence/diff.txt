@@ -1,0 +1,3 @@
+git diff --check exit=0
+Changed-file whitespace and document links: PASS
+UI restoration comparison: PASS

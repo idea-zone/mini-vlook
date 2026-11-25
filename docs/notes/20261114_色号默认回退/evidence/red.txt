@@ -1,0 +1,50 @@
+✖ MV-BUG-0056/C72: invalid or empty manual codes restore CSS defaults on leave while preserving unrelated formatting (1549.6822ms)
+✖ MV-BUG-0056/C72: deleting the entire code node restores only its surviving badge after leaving (539.8965ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3130.1162
+
+✖ failing tests:
+
+test at tools\tests\vlook-selection.test.mjs:133:1
+✖ MV-BUG-0056/C72: invalid or empty manual codes restore CSS defaults on leave while preserving unrelated formatting (1549.6822ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'font-weight: 700; color: rgb(255, 255, 255); background-color: var(--m-ac-rd);'
+  - 'font-weight: 700;'
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/vlook-selection.test.mjs:144:52)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'font-weight: 700; color: rgb(255, 255, 255); background-color: var(--m-ac-rd);',
+    expected: 'font-weight: 700;',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tools\tests\vlook-selection.test.mjs:147:1
+✖ MV-BUG-0056/C72: deleting the entire code node restores only its surviving badge after leaving (539.8965ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'color: rgb(255, 255, 255); background-color: var(--m-ac-rd);'
+  - ''
+  
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/vlook-selection.test.mjs:157:53)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'color: rgb(255, 255, 255); background-color: var(--m-ac-rd);',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

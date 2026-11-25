@@ -1,0 +1,56 @@
+{
+  "mode": "bug320",
+  "prefs": [
+    [
+      "data-mv-content-font",
+      "theme"
+    ],
+    [
+      "data-mv-content-spacing",
+      "standard"
+    ],
+    [
+      "data-mv-content-radius",
+      "theme"
+    ],
+    [
+      "data-mv-content-paper",
+      "theme"
+    ],
+    [
+      "data-mv-content-alert",
+      "theme"
+    ],
+    [
+      "data-mv-content-table",
+      "theme"
+    ],
+    [
+      "data-mv-content-block-ref-style",
+      "button"
+    ],
+    [
+      "data-mv-content-block-ref-brackets",
+      "true"
+    ]
+  ],
+  "scroll": 540,
+  "status": "fn__flex status",
+  "tabs": [
+    {
+      "active": "item",
+      "id": "e06511b0-103c-4b0e-a028-f57c6a0e19f8",
+      "text": "native-notes\n"
+    },
+    {
+      "active": "item item--focus",
+      "id": "cb7dcfd8-392a-4632-b7d0-3c5f315da3df",
+      "text": "📰排版元素\n"
+    }
+  ],
+  "theme": "light",
+  "viewport": [
+    1280,
+    720
+  ]
+}

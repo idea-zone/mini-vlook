@@ -1,0 +1,28 @@
+✔ MV-BUG-0056/C72: badge color preferences default to cursor, validate enums and preserve version one (583.7681ms)
+✖ MV-BUG-0056/C72: dot reveals on hover, caret and selection; IME stays open and note DOM never changes (1003.5077ms)
+✔ MV-BUG-0056/C72: badge display preview, cancel, default, failure retry, saving lock and reload (1316.3185ms)
+✔ MV-BUG-0056/C72: badge dots preserve palette color and native shape in 11 palettes, modes and densities (4547.3622ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8211.3399
+
+✖ failing tests:
+
+test at tools\tests\content-settings.test.mjs:67:1
+✖ MV-BUG-0056/C72: dot reveals on hover, caret and selection; IME stays open and note DOM never changes (1003.5077ms)
+  AssertionError [ERR_ASSERTION]: keyboard caret remains editable
+      at TestContext.<anonymous> (file:///D:/Code/Bug320/SiyuanPlugins/siyuan-av-migrator/tests/siyuan_workspace/data/themes/mini-vlook/tools/tests/content-settings.test.mjs:79:2)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

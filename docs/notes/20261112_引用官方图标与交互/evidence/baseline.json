@@ -1,0 +1,58 @@
+{
+  "mode": "Frost",
+  "prefs": [
+    [
+      "data-mv-content-font",
+      "theme"
+    ],
+    [
+      "data-mv-content-spacing",
+      "standard"
+    ],
+    [
+      "data-mv-content-radius",
+      "theme"
+    ],
+    [
+      "data-mv-content-paper",
+      "theme"
+    ],
+    [
+      "data-mv-content-alert",
+      "theme"
+    ],
+    [
+      "data-mv-content-table",
+      "theme"
+    ],
+    [
+      "data-mv-content-block-ref-style",
+      "button"
+    ],
+    [
+      "data-mv-content-block-ref-brackets",
+      "false"
+    ]
+  ],
+  "scroll": 540,
+  "status": "fn__flex status",
+  "tabs": [
+    {
+      "active": "item",
+      "text": "native-notes\n"
+    },
+    {
+      "active": "item item--focus",
+      "text": "📰排版元素\n"
+    },
+    {
+      "active": "item",
+      "text": "🎉请从这里开始\n"
+    },
+    {
+      "active": "item",
+      "text": "内容块类型\n"
+    }
+  ],
+  "theme": "light"
+}

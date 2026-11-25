@@ -1,0 +1,16 @@
+✔ MV-BUG-0055: reference defaults and boolean normalization preserve old version-one preferences (514.8699ms)
+✔ MV-BUG-0055/0036: reference controls preview, cancel, reset, save, reload and clean up; entry remains keyboard accessible (1739.766ms)
+✔ MV-BUG-0055: 264 theme/reference combinations wrap without line-height changes or altering native references and exclusions (52154.6512ms)
+✔ C46: normalization rejects invalid values and unsupported versions without retaining unknown keys (0.9773ms)
+✔ C46: live preview, cancel, reset, Escape, close and scrim restore committed content only (1196.2996ms)
+✔ C46: failed writes retain draft, retry saves one subtree, reload restores and unload releases owned state (1316.6709ms)
+✔ C46: pending save prevents duplicate submits/dismissal and unload cancels late DOM work (889.8787ms)
+✔ C45/47: 11 palettes × 2 modes constrain long content, preserve editing, explicit colors/fonts and host geometry (2069.7305ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60674.5628

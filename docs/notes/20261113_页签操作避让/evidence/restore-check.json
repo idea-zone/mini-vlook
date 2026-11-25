@@ -1,0 +1,13 @@
+{
+  "body": true,
+  "mode": true,
+  "theme": true,
+  "status": true,
+  "tabsTextAndActive": true,
+  "restoredViewport": [
+    1280,
+    720
+  ],
+  "initialViewportSource": "CU screenshot 1280x720; baseline JSON has no viewport field",
+  "documentScroll": "not recorded"
+}

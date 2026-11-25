@@ -1,0 +1,17 @@
+✔ MV-BUG-0048/C73: text barriers preserve italic and independent badges; edits rebuild only legal groups without note markers (2074.8007ms)
+✔ MV-BUG-0048/C73: eight shapes retain palette roles across 11 palettes, modes and densities (4154.1231ms)
+C73 structural performance (two animation frames included): {"initialMs":773.8000000119209,"initialScans":1000,"localMs":32.400000005960464,"localScopes":["500"],"localScans":1,"attributes":["contenteditable","data-probe-scope"]}
+✔ MV-BUG-0048/C73: thousand-badge structural parsing is incremental and never writes to note nodes (1393.1747ms)
+✔ MV-BUG-0048/C73: scope-rule fallback preserves boundaries without requiring a newer browser (619.5518ms)
+✔ MV-BUG-0048: all inline predicates reject non-elements (1411.9785ms)
+✔ MV-BUG-0048: menu selection scanning tolerates comments on either side (573.1896ms)
+✔ MV-BUG-0048: valid badges and zero-width sibling traversal still work; ordinary text remains a boundary (425.9511ms)
+✔ MV-BUG-0048/C73: all eight badge shapes share one parser and barriers cannot be crossed (433.441ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9069.7875
