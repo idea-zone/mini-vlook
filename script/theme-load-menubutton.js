@@ -4,6 +4,7 @@ import { setBlockAttrs } from "./api.js";
 import { InlineSpan, SiyuanSpan, VlookSpan } from "./domex.js";
 import { mv } from "./mv-util.js";
 import { VLookPluginEnter, VlookItemBase, CloaseCommonMenu } from "./theme-vlook-plugin.js";
+import { findVlookColorGroup } from "./badge-groups.js";
 import {BqColorPluginEnter,ColloutPluginEnter} from "./theme-vlook-bqcolor-plugin.js"
 //#region *********************** 辅助函数   ***********************
 
@@ -32,11 +33,18 @@ function getBlockSelected(e) {
 
 function ClickMonitor() {
   const addEvent = window.theme?.addEventListener?.bind(window.theme) || ((target, ...args) => target.addEventListener(...args));
+  addEvent(window, "contextmenu", ShowLinkButtonColors, true);
   addEvent(window, "mouseup", MenuShow);
   addEvent(window, "click", WzLabelClick);
   addEvent(window, "keyup", WzKeyUp);
 }
 
+function ShowLinkButtonColors(event) {
+  if (event.button !== 2 || findVlookColorGroup(event.target)?.kind !== 'link-button') return;
+  // SiYuan consumes a link's context menu before the general mouseup dispatcher.
+  // Queue the shared options while letting the host populate its own menu.
+  VLookPluginEnter.MenuShow(event);
+}
 
 async function WzKeyUp(e) {
   await BqColorPluginEnter.WzKeyUpCallout(e);

@@ -1,6 +1,54 @@
-import {badgeContainsSelection, isInlineColorKind, parseVlookColorGroups} from './badge-groups.js';
+import {badgeContainsSelection, isInlineColorKind, parseVlookColorGroups, usesInlineColorTail} from './badge-groups.js';
 import {resolveVlookColor, VLookPluginEnter} from './theme-vlook-plugin.js';
 import {addParagraphRules, paragraphContext, paragraphDemoRules, paragraphFormat} from './paragraph-style.js';
+import {createLinkButtonIcons, createPreviewFootnoteLinks, isButtonOnlyParagraph, linkButtonColorStyle, linkButtonExclusions, previewButtonGroups, previewButtonLink} from './link-button.js';
+
+const defaultSingleTagAccent = 'var(--theme-wzline-only-nameColor)';
+
+function addSingleTagRules(add, selector, outline, accent = defaultSingleTagAccent) {
+  add(selector, `color:color-mix(in srgb,var(--m-d-fc) 80%,${defaultSingleTagAccent});font-weight:var(--v-f-w-bd);
+    background-color:color-mix(in srgb,var(--theme-wzline-only-nameBgColor) var(--mv-tag-single-fill-strength),var(--m-d-bc));`);
+  add(outline, `color:color-mix(in srgb,var(--m-d-fc) 80%,${accent})!important;
+    background-color:transparent!important;box-shadow:inset 0 0 0 1px ${accent};`);
+}
+
+function addMultiTagRules(add, {head, code, tail}, accent = 'var(--theme-wzline-nameBgColor)') {
+  const radius = 'var(--mv-tag-radius)';
+  const start = head ? '0' : radius;
+  const end = tail ? '0' : radius;
+  add(code, `--theme-wzline-valueColor:var(--m-d-fc);
+    --theme-wzline-valueBgColor:color-mix(in srgb,${accent} var(--mv-tag-value-tint),var(--m-d-bc));
+    color:var(--theme-wzline-valueColor);background-color:var(--theme-wzline-valueBgColor);
+    border:1px solid var(--mv-tag-frame,${accent});border-radius:${start} ${end} ${end} ${start};
+    padding:3px 5px;`);
+  add(`${code}:hover`, 'filter:brightness(1.2);');
+  for (const [member, side, offset, corners, shape] of [
+    [head, 'start', 'left', `${radius} 0 0 ${radius}`, '0 0,100% 0,0 100%'],
+    [tail, 'end', 'right', `0 ${radius} ${radius} 0`, '100% 0,100% 100%,0 100%'],
+  ]) {
+    if (!member) continue;
+    add(code, `border-inline-${side}-color:transparent;padding-inline-${side}:calc(5px + var(--mv-tag-seam));`);
+    add(member, `font:var(--v-f-w-text) .875em/1 var(--b3-font-family-code);display:inline-block;position:relative;
+      color:var(--theme-wzline-nameColor);background-color:var(--theme-wzline-nameBgColor);
+      border:1px solid transparent;border-radius:${corners};padding:3px 5px;margin:0;text-align:inherit;`);
+    add(`${member}:hover`, 'filter:brightness(1.2);');
+    add(`${member}::after`, `content:var(--mv-tag-seam-content);position:absolute;z-index:1;pointer-events:none;
+      inset-block:-1px;${offset}:100%;width:var(--mv-tag-seam);
+      background:inherit;clip-path:polygon(${shape});`);
+  }
+}
+
+function tagDemoRules() {
+  const rules = [];
+  const add = (selector, body) => rules.push(`${selector}{${body}}`);
+  const demo = '.mv-tag-settings__sample';
+  addSingleTagRules(add, `${demo}[data-mv-single-tag-demo] > span[data-type]`, `${demo}[data-mv-single-tag-demo="outline"] > span`);
+  addMultiTagRules(add, {
+    head: `${demo}[data-mv-multi-tag-demo] > .mv-tag-settings__head`,
+    code: `${demo}[data-mv-multi-tag-demo] > span[data-type]`,
+  });
+  return rules.join('');
+}
 
 function inlineColorStyle(kind, {key, emphasis, colors}) {
   const colorName = key.toLowerCase().replace(/!$/, '');
@@ -32,7 +80,7 @@ function inlineColorStyle(kind, {key, emphasis, colors}) {
 // templates. Reparse only changed fragments; never mark persisted note DOM.
 export function createBadgeColorVisibility() {
   const style=document.createElement('style');style.dataset.mvBadgeColorVisibility='';
-  style.textContent='.protyle-wysiwyg span[data-type~="em"][data-type~="sub"]:not(.av *) { caret-color:#202124; }'+paragraphDemoRules();
+  style.textContent='.protyle-wysiwyg span[data-type~="em"][data-type~="sub"]:not(.av *) { caret-color:#202124; }'+paragraphDemoRules()+tagDemoRules();
   document.head.append(style);
   const selectionStyle=document.createElement('style');selectionStyle.dataset.mvBadgeSelection='';document.head.append(selectionStyle);
   const baseCSS=style.textContent, states=new Map(),dirty=new Set();let sheet=style.sheet,rebuildPending=false;
@@ -42,6 +90,8 @@ export function createBadgeColorVisibility() {
   let frame, destroyed=false, composing=false, discoverNeeded=true, selectionNeeded=true;
   let openRows=new Set(),openCodes=new Set();
   const scopes='.protyle-wysiwyg [contenteditable]';
+  const iconRules = createLinkButtonIcons();
+  const previewFootnotes = createPreviewFootnoteLinks();
   function domPath(element) {
     const parts=[];let node=element;
     while(node && node!==document.documentElement){
@@ -57,18 +107,24 @@ export function createBadgeColorVisibility() {
     return domPath(element);
   }
   function discover() {
+    previewFootnotes.scan();
+    const previews = new Set();
+    for (const link of document.querySelectorAll(previewButtonLink)) {
+      if (link.closest('.protyle-wysiwyg,' + linkButtonExclusions)) continue;
+      previews.add((link.parentElement.matches('em,strong,b,i') ? link.parentElement : link).parentElement);
+    }
     for(const [scope,state] of states){
-      if(!scope.isConnected || !scope.matches(scopes) || scope.closest('.av')){
+      if(!scope.isConnected || (state.preview ? !previews.has(scope) : !scope.matches(scopes) || scope.closest('.av'))){
         rebuildPending=true;
         states.delete(scope);dirty.delete(scope);
       }
     }
-    for(const scope of document.querySelectorAll(scopes)){
+    for(const scope of [...document.querySelectorAll(scopes), ...previews]){
       if(scope.closest('.av'))continue;
       if(!states.has(scope)){
-        states.set(scope,{rule:null,groups:[],prefix:'',signature:'',paragraph:null});dirty.add(scope);rebuildPending=true;
+        states.set(scope,{rule:null,groups:[],prefix:'',signature:'',paragraph:null,preview:previews.has(scope)});dirty.add(scope);rebuildPending=true;
       }
-      const state=states.get(scope),prefix=selector(scope),paragraph=paragraphContext(scope);
+      const state=states.get(scope),prefix=selector(scope),paragraph=state.preview ? null : paragraphContext(scope);
       if (paragraph !== state.paragraph) { state.paragraph = paragraph; dirty.add(scope); }
       if(prefix!==state.prefix){
         if(state.prefix)rebuildPending=true;
@@ -85,23 +141,28 @@ export function createBadgeColorVisibility() {
         const node=selection.focusNode,element=node?.nodeType===1?node:node?.parentElement;
         const scope=element?.closest('[contenteditable]');if(states.has(scope))openRows.add(scope);
       }else{
-        for(const scope of states.keys())if(range.intersectsNode(scope))openRows.add(scope);
+        for(const [scope,state] of states)if(!state.preview && range.intersectsNode(scope))openRows.add(scope);
       }
       for(const scope of openRows){
         for(const group of states.get(scope).groups)if(badgeContainsSelection(group,selection))openCodes.add(group.code);
       }
     }
-    const selectors=[];
+    const selectors=[], editLabels=[];
     for(const scope of openRows){
       const state=states.get(scope);
+      const child = node => state.prefix + ' > :nth-child(' + ([...scope.children].indexOf(node)+1) + ')';
+      for (const group of state.groups) {
+        if (group.kind === 'link-button' && openCodes.has(group.code)) editLabels.push(child(group.code));
+      }
       for(const group of state.groups)if(group.color){
-        const color=`${state.prefix} > :nth-child(${[...scope.children].indexOf(group.color)+1})`;
+        const color=child(group.color);
         selectors.push(`html[data-mv-content-badge-color-visibility="cursor"] ${color}`);
         if(openCodes.has(group.code))selectors.push(`html[data-mv-content-badge-color-visibility="item"] ${color}`);
       }
     }
     const expand=['display','box-sizing','font-size','line-height','width','height','min-width','padding','margin-inline','vertical-align','border','border-radius','overflow'].map(p=>`${p}:revert-layer!important;`).join('');
-    const css=selectors.length?`@layer mv-badge-collapse-c73 {${selectors.join(',')}{${expand}} ${selectors.flatMap(s=>[s+'::before',s+'::after']).join(',')}{display:revert-layer!important;}}`:'';
+    const css=(selectors.length?`@layer mv-badge-collapse-c73 {${selectors.join(',')}{${expand}} ${selectors.flatMap(s=>[s+'::before',s+'::after']).join(',')}{display:revert-layer!important;}}`:'') +
+      (editLabels.length ? editLabels.join(',')+'{--mv-link-icon-font:initial!important;--mv-link-icon-caption:none!important;--mv-link-icon-generated:none!important;}' : '');
     if(selectionStyle.textContent!==css)selectionStyle.textContent=css;
   }
   const dot='display:inline-block!important;box-sizing:border-box;font-size:0!important;line-height:0!important;width:6px!important;height:6px!important;min-width:0!important;padding:0!important;margin-inline:3px;vertical-align:middle;border:0;border-radius:50%;overflow:hidden;';
@@ -111,8 +172,13 @@ export function createBadgeColorVisibility() {
     const at=node=>`${prefix} > span[data-type]:nth-child(${positions.get(node)})`;
     const rules=[];
     const add=(sel,body)=>rules.push(`${sel}{${body}}`);
+    const deemphasize = ':not(:where([align],[align] *,[style*="text-align"],[style*="text-align"] *,[custom-align],[custom-align] *))';
+    if (isButtonOnlyParagraph(scope, state.groups, resolveVlookColor)) {
+      add(prefix + ':where(html:not([data-mv-content-link-button-auto-center="false"]) *)' + deemphasize, 'text-align:center;');
+    }
     const block = scope.closest('[data-node-id]');
-    const appliedValues = block && state.groups.some(group => isInlineColorKind(group.kind))
+    const appliedValues = block && state.groups.some(({kind, code, color}) =>
+      usesInlineColorTail(kind) || (kind === 'badge' && color && code.style.backgroundColor))
       ? VLookPluginEnter.manualColors?.appliedValues(block) : null;
     const appliedColor = ({code,color}) => resolveVlookColor((appliedValues?.has(code) ? appliedValues.get(code) : color?.textContent) ?? '');
     const paragraph = paragraphFormat(scope,state.paragraph,state.groups,appliedColor);
@@ -123,13 +189,31 @@ export function createBadgeColorVisibility() {
     }
     for(const group of state.groups){
       const {kind,head,code,tail,color,members}=group;
-      if(kind === 'badge' && (head || tail)){
-        add(at(code),`color:var(--theme-wzline-valueColor);background:var(--theme-wzline-valueBgColor);border-radius:${head?'0':'5px'} ${tail?'0':'5px'} ${tail?'0':'5px'} ${head?'0':'5px'};`);
-        add(`${at(code)}:hover`,'filter:brightness(1.5);');
+      if (kind === 'link-button') {
+        const child = node => prefix + ' > :nth-child(' + positions.get(node) + ')';
+        const link = !state.preview || group.link === code ? child(code) : child(code) + ' > a';
+        const label = !state.preview || group.label === group.link ? link : link + ' > :is(kbd,span[data-type~="kbd"])';
+        const icon = iconRules(group.label ?? code, () => {
+          if (!destroyed && states.get(scope) === state) { dirty.add(scope); schedule(); }
+        }, group.source);
+        if (icon) add(label, icon);
+        const selected = appliedColor(group);
+        if (selected) add(link, linkButtonColorStyle(selected));
+        const chip = color && resolveVlookColor(color.textContent);
+        if (state.preview) {
+          if (chip && !group.delimiters) add(child(color), 'display:none;');
+          continue;
+        }
+        if (!chip || group.delimiters) continue;
+        add(at(color), `background-color:${chip.colors.nameBgColor};color:${chip.colors.nameColor};`);
       }
-      for(const member of kind === 'badge' ? [head,tail].filter(Boolean) : []){
-        add(at(member),`font:var(--v-f-w-text) .875em/1.5 var(--b3-font-family-code);color:var(--theme-wzline-nameColor);background:var(--theme-wzline-nameBgColor);padding:4px 5px;line-height:1;margin:0;display:inline-block;text-align:inherit;border-radius:${member===head?'5px 0 0 5px':'0 5px 5px 0'};`);
-        add(`${at(member)}:hover`,'filter:brightness(1.2);');
+      if (kind === 'badge') {
+        const accent = code.style.backgroundColor ? appliedColor(group)?.colors.nameBgColor : undefined;
+        if (head || tail) {
+          addMultiTagRules(add, {head: head && at(head), code: at(code), tail: tail && at(tail)}, accent);
+        } else {
+          addSingleTagRules(add, at(code), `${at(code)}:where(html[data-mv-content-single-tag-style="outline"] *)`, accent);
+        }
       }
       if (isInlineColorKind(kind)) {
         const applied = appliedColor(group);
@@ -164,7 +248,7 @@ export function createBadgeColorVisibility() {
     frame=undefined;if(destroyed)return;
     if(discoverNeeded){discoverNeeded=false;discover();}
     if(dirty.size)selectionNeeded=true;
-    for(const scope of dirty){const state=states.get(scope);if(state){state.groups=parseVlookColorGroups(scope);render(scope);}}
+    for(const scope of dirty){const state=states.get(scope);if(state){state.groups=state.preview ? previewButtonGroups(scope, previewFootnotes) : parseVlookColorGroups(scope);render(scope);}}
     dirty.clear();
     if(selectionNeeded && !composing){selectionNeeded=false;selectionState();}
     if(rebuildPending){
@@ -197,7 +281,7 @@ export function createBadgeColorVisibility() {
   }
   const onStart=()=>{selectionState();composing=true;};
   const onEnd=()=>{composing=false;onSelection();};
-  const relevant=node=>node?.nodeType===1 && (node.matches('.protyle-wysiwyg') || node.querySelector('.protyle-wysiwyg'));
+  const relevant=node=>node?.nodeType===1 && (node.matches('.protyle-wysiwyg,.b3-typography') || node.querySelector('.protyle-wysiwyg,.b3-typography'));
   const observer=new MutationObserver(records=>{
     for(const record of records){
       const target=record.target.nodeType===1?record.target:record.target.parentElement;
@@ -210,11 +294,16 @@ export function createBadgeColorVisibility() {
       if(scope?.closest('.protyle-wysiwyg') && !scope.closest('.av')){
         if(states.has(scope))dirty.add(scope);else discoverNeeded=true;
         selectionNeeded=true;
+      }else if(target?.closest('.b3-typography') && !target.closest(linkButtonExclusions)){
+        let parent=target;
+        while (parent && !states.get(parent)?.preview && !parent.matches('.b3-typography')) parent=parent.parentElement;
+        if (states.get(parent)?.preview) dirty.add(parent);
+        if (record.type !== 'characterData' || !states.get(parent)?.preview) discoverNeeded=true;
       }else if(target?.closest('.protyle-wysiwyg') || [...record.addedNodes,...record.removedNodes].some(relevant))discoverNeeded=true;
     }
     if(dirty.size || discoverNeeded)schedule();
   });
-  observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-type','data-node-id','contenteditable','custom-f']});
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-type','data-node-id','contenteditable','custom-f','href','data-href']});
   for(const event of ['selectionchange','focusin','focusout','input'])document.addEventListener(event,onSelection);
   document.addEventListener('mv-vlook-color-commit',onColorCommit);
   document.addEventListener('compositionstart',onStart);document.addEventListener('compositionend',onEnd);
@@ -224,6 +313,6 @@ export function createBadgeColorVisibility() {
     for(const event of ['selectionchange','focusin','focusout','input'])document.removeEventListener(event,onSelection);
     document.removeEventListener('mv-vlook-color-commit',onColorCommit);
     document.removeEventListener('compositionstart',onStart);document.removeEventListener('compositionend',onEnd);
-    states.clear();dirty.clear();style.remove();selectionStyle.remove();
+    previewFootnotes.destroy();states.clear();dirty.clear();style.remove();selectionStyle.remove();
   }};
 }

@@ -104,8 +104,8 @@ class CodeLabelParse {
         this.emptysValues = ptypeItem.emptysValues;   // 为空字段的默认值
 
         
-        this.select1 = `.protyle-wysiwyg *[data-node-id] ${this.tagName}`  // 要选择的
-        this.select2 = `.protyle-wysiwyg *[data-node-id][custom-f~=${this.customf}] ${this.tagName}` // 排除的
+        this.select1 = `.protyle-wysiwyg *[data-node-id] ${this.tagSelector}`  // 要选择的
+        this.select2 = `.protyle-wysiwyg *[data-node-id][custom-f~=${this.customf}] ${this.tagSelector}` // 排除的
 
         if (mv.Empty(this.ptypeItem.select1) === false){
             this.select1 = this.ptypeItem.select1
@@ -142,6 +142,10 @@ class CodeLabelParse {
      * 重新初始化变量值
      * @param {object} ptypeItem 
      */
+    get tagSelector() {
+        return this.tagDataType ? `${this.tagName}[data-type~="${this.tagDataType}"]` : this.tagName;
+    }
+
     reinitFormat(ptypeItem) {
 
         this.ptypeItem = mv.deepCopy(ptypeItem);
@@ -166,8 +170,8 @@ class CodeLabelParse {
         this.customAttr = ptypeItem.customAttr;       // 自定义属性
         this.inlineStyle = ptypeItem.inlineStyle;     // 内敛样式
         
-        this.select1 = `.protyle-wysiwyg *[data-node-id] ${this.tagName}[data-type="${this.tagDataType}"]`  // 要选择的
-        this.select2 = `.protyle-wysiwyg *[data-node-id][custom-f~=${this.customf}] ${this.tagName}[data-type="${this.tagDataType}"]` // 排除的
+        this.select1 = `.protyle-wysiwyg *[data-node-id] ${this.tagSelector}`  // 要选择的
+        this.select2 = `.protyle-wysiwyg *[data-node-id][custom-f~=${this.customf}] ${this.tagSelector}` // 排除的
 
         if (mv.Empty(this.ptypeItem.select1) === false){
             this.select1 = this.ptypeItem.select1

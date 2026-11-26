@@ -26,9 +26,27 @@ const inlineTypes = new Map([
 ]);
 const inlineKinds = new Set(inlineTypes.values());
 export const isInlineColorKind = kind => inlineKinds.has(kind);
+export const usesInlineColorTail = kind => isInlineColorKind(kind) || kind === 'link-button';
 export const isBadgeColor = node => types(node) === 'em sub';
 const openUnderscore = /^[\u200b-\u200d\u2060\ufeff]*_[\u200b-\u200d\u2060\ufeff]*$/;
 const closeUnderscore = /^[\u200b-\u200d\u2060\ufeff]*_(?!_)/;
+
+export function readInlineColorTail(nodes, index, preview = false) {
+  const next = nodes[index + 1];
+  if (isBadgeColor(next) || (preview && next?.matches?.('em:has(> sub:only-child)')
+    && next.textContent === next.firstElementChild.textContent)) return {color: next};
+
+  // Lute can preserve the two Markdown delimiters as literal text.
+  const sub = nodes[index + 2], close = nodes[index + 3];
+  if (next?.nodeType === 3 && openUnderscore.test(next.data) && (types(sub) === 'sub' || (preview && sub?.tagName === 'SUB'))
+    && close?.nodeType === 3 && closeUnderscore.test(close.data)) return {color: sub, delimiters: [next, close]};
+  return {color: null};
+}
+
+const buttonTypes = new Set(['a kbd', 'a em kbd', 'a kbd strong', 'a em kbd strong']);
+function inlineColorKind(node, type = types(node)) {
+  return buttonTypes.has(type) && node.getAttribute('data-href')?.trim() ? 'link-button' : inlineTypes.get(type);
+}
 
 export function normalizeInlineColorTail({color, delimiters}) {
   if (!delimiters) return;
@@ -45,7 +63,7 @@ function componentKind(node, type = types(node)) {
 
 export function vlookColorKind(node) {
   const type = types(node);
-  return componentKind(node, type) ?? inlineTypes.get(type) ?? null;
+  return componentKind(node, type) ?? inlineColorKind(node, type) ?? null;
 }
 
 export function isVlookColorHead(kind, node) {
@@ -87,23 +105,14 @@ export function parseVlookColorGroups(parent) {
     if (component) groups.push(component);
     const code = nodes[i];
     if (claimed.has(code)) continue;
-    const kind = inlineTypes.get(types(code));
+    const kind = inlineColorKind(code);
     if (!kind) continue;
-    const next = nodes[i + 1];
-    let color = !claimed.has(next) && isBadgeColor(next) ? next : null;
+    if (kind === 'link-button' && parent.closest?.('[data-type="NodeAttributeView"],[data-type="NodeHTMLBlock"],.html-block')) continue;
+    let color = null;
     let delimiters;
-    if (color) {
-      i++;
-    } else {
-      // SiYuan can tokenize an adjacent _~Rd~_ as literal underscores and a
-      // plain subscript. Only the exact paired syntax belongs to the format.
-      const sub = nodes[i + 2], close = nodes[i + 3];
-      if (next?.nodeType === 3 && openUnderscore.test(next.data)
-        && types(sub) === 'sub' && close?.nodeType === 3 && closeUnderscore.test(close.data)) {
-        color = sub;
-        delimiters = [next, close];
-        i += 3;
-      }
+    if (!claimed.has(nodes[i + 1])) {
+      ({color, delimiters} = readInlineColorTail(nodes, i));
+      if (color) i += delimiters ? 3 : 1;
     }
     groups.push({kind, head: null, code, tail: null, color, delimiters, members: color ? [code, color] : [code]});
   }

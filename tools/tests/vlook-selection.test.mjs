@@ -44,6 +44,25 @@ test('MV-BUG-0048: all inline predicates reject non-elements', async () => {
     return nodes.every(node => methods.every(method => item[method](node) === null));
   }), true);
 });
+
+test('MV-BUG-0052/C96: legacy badges preserve native image controls in Markdown cards',async()=>{
+ const result=await fixture(async()=>{
+  window.siyuan={config:{system:{workspaceDir:'D:/fixture'}}};
+  const {CodeLabelParse}=await import('/script/vlook13/codelabel-parse.js');
+  const {config}=await import('/script/vlook13/b320config.js');
+  document.body.innerHTML='<div class="protyle-wysiwyg"><div class="bq" data-node-id="20261126110000-abcdefg">'
+   + '<div class="p" data-node-id="20261126110001-abcdefg"><div contenteditable="true"><span id="card-image" class="img" data-type="img">'
+   + '<span class="protyle-image-container"><img src="/pic/icon.svg#icon2x"></span>'
+   + '<span class="protyle-icons"><svg><use href="#iconImage"></use><use href="#iconMore"></use></svg></span>'
+   + '</span></div></div><div class="p" data-node-id="20261126110002-abcdefg"><div contenteditable="true">'
+   + '<span id="legacy-code" data-type="em code">#旧徽章#</span></div></div></div></div>';
+  const image=document.querySelector('#card-image');
+  const before=image.outerHTML;
+  new CodeLabelParse(config.theme.codelabel.ptype.find(item=>item.typeid==='wz'),document).render();
+  return [image.outerHTML===before,document.querySelector('#legacy-code').classList.contains('custom-codelabel-wz')];
+ });
+ assert.deepEqual(result,[true,true]);
+});
 test('MV-BUG-0048: menu selection scanning tolerates comments on either side', async () => {
   assert.deepEqual(await fixture(() => {
     document.body.innerHTML = '<p><!--before--><span data-type="em">name</span><!--after--></p>';
@@ -532,6 +551,58 @@ test('MV-BUG-0056/C83: native underscore syntax saves as an italic subscript wit
    groups:enter.ResolveColorGroups(editor.parentElement).map(group=>[group.kind,group.color?.id]), writes:writes.length};
  });
  assert.deepEqual(result,{before:['sub',0],type:'em sub',value:'\u2060Bu',following:'\u200b / ',excluded:'sub',groups:[['inline-strong','new-sub'],['inline-u',undefined],['inline-sub',undefined]],writes:1});
+});
+
+test('MV-BUG-0056/C95: button color uses the shared menu, manual commit and deletion', async () => {
+ const result=await manualFixture(async()=>{
+  const {VLookPluginEnter: enter}=plugin;
+  const editor=document.getElementById('value').parentElement;
+  const url='siyuan://blocks/20261126080000-abcdefg';
+  editor.innerHTML='<span id="button" data-type="em kbd a" data-title="导航" data-href="'+url+'">去往目标</span>'
+   + '<span id="ordinary-sub" data-type="sub">注</span> · <span id="plain-link" data-type="a" data-href="https://example.com">普通链接</span>';
+  document.body.insertAdjacentHTML('beforeend','<div id="commonMenu"><div class="b3-menu__items"></div></div>');
+  theme.elements=new Set();
+  const get=id=>document.getElementById(id);
+  const menu=document.querySelector('#commonMenu .b3-menu__items');
+  const {ClickMonitor}=await import('/script/theme-load-menubutton.js');
+  ClickMonitor();
+  editor.addEventListener('contextmenu',event=>event.stopPropagation());
+  const open=async id=>{
+   menu.replaceChildren();
+   get(id).dispatchEvent(new MouseEvent('contextmenu',{button:2,bubbles:true}));
+   await pause();
+   return menu.querySelector('button[custom-attr-value="Rd!"]');
+  };
+  const ordinary=await open('plain-link');
+  const choose=await open('button');
+  if(!choose)throw Error('Missing button link color menu');
+  await choose.onclick({currentTarget:choose});
+  const color=get('button').nextElementSibling;
+  color.id='new-color';
+  await editColor('bU','new-color');
+  const during=enter.manualColors.appliedValues(editor.parentElement).get(get('button'));
+  await leaveColor();
+  const changed=color.textContent;
+  await editColor('invalid','new-color');
+  await leaveColor();
+  const invalid=[color.textContent,enter.manualColors.appliedValues(editor.parentElement).get(get('button'))??null];
+  await editColor('bU','new-color');
+  await leaveColor();
+  focusColor('new-color');
+  editor.dispatchEvent(new InputEvent('beforeinput',{bubbles:true,inputType:'deleteContentBackward'}));
+  color.remove();
+  getSelection().collapse(get('button').firstChild,1);
+  editor.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'deleteContentBackward'}));
+  await pause();
+  const beforeDelete=enter.manualColors.appliedValues(editor.parentElement).get(get('button'));
+  await leaveColor();
+  const saved=new DOMParser().parseFromString(writes.at(-1).html,'text/html');
+  return {ordinary:!!ordinary,during,changed,invalid,beforeDelete,
+   writes:writes.map(write=>write.id),href:saved.getElementById('button').dataset.href,title:saved.getElementById('button').dataset.title,
+   type:saved.getElementById('button').dataset.type,sub:saved.getElementById('ordinary-sub').textContent,tail:!!saved.getElementById('new-color')};
+ });
+ assert.deepEqual(result,{ordinary:false,during:'Rd!',changed:'bU',invalid:['invalid',null],beforeDelete:'Bu',writes:Array(5).fill('20261113101010-abcdefg'),
+  href:'siyuan://blocks/20261126080000-abcdefg',title:'导航',type:'em kbd a',sub:'注',tail:false});
 });
 
 test('MV-BUG-0056/C84: adjacent native scripts own separate tails and preserve phonetics and ordinary subscripts', async () => {

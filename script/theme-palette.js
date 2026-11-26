@@ -29,7 +29,7 @@ export function createPalette(options) {
     '--m-ui-on-toolbar-hover', '--m-ui-tab-idle-fg', '--m-ui-tab-current-fg', '--m-ui-tab-hover-fg',
     '--m-ui-action-fg', '--m-ui-action-hover-fg', '--m-ui-action-active-fg',
     '--m-ui-document-tab-current-fg', '--m-ui-document-tab-hover-fg', '--mv-ref-link-icon', '--mv-ref-link-icon-hover', ...controlVariables, ...managementVariables, ...documentTabVariables,
-    ...underlineColors.map(([name]) => name)];
+    '--mv-order-emphasis-bg', '--mv-link-button-theme-ink', ...underlineColors.map(([name]) => name)];
   const originalText = dynamicVars.map(name => [name, root.style.getPropertyValue(name), root.style.getPropertyPriority(name)]);
   const listen = (target, type, fn, opts) => {
     target.addEventListener(type, fn, opts);
@@ -47,6 +47,10 @@ export function createPalette(options) {
       return under&&rgb?.length===4 ? channels.map((n,i)=>n*rgb[3]+under[i]*(1-rgb[3])) : channels;
     };
     const accents = [color('--m-theme1-background'),color('--m-theme2-background')];
+    if (accents[1]?.length === 3) {
+      const numberFill = accessibleColor([255,255,255], accents[1], [0,0,0]);
+      root.style.setProperty('--mv-order-emphasis-bg', `rgb(${numberFill.join(', ')})`);
+    }
     // Background icons leave both pseudo-elements available for compatibility
     // brackets and never add editable nodes or fetch an external resource.
     // Official SiYuan litheness iconRef; geometry copied verbatim (not the app logo).
@@ -64,6 +68,8 @@ export function createPalette(options) {
       : active?.toolbarForeground === 'graphite' ? [48,42,29] : undefined;
     const toolbarInk = toolbarForeground ? `rgb(${toolbarForeground.join(', ')})` : undefined;
     const background=color('--m-d-bc'), sidebar=color('--m-left-panel-bg-color'), toolbar=color('--m-menu-item-bg-color-1');
+    const buttonFill = color('--v-btn-bg', background);
+    if (buttonFill?.length === 3) root.style.setProperty('--mv-link-button-theme-ink', contrastText(buttonFill));
     const underlineInk = underlineColors.map(([name, accent]) => [name, contrastText(color(accent, background))]);
     for (const [name, ink] of underlineInk) root.style.setProperty(name, ink);
     const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)

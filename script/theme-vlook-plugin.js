@@ -4,7 +4,7 @@ import { InlineSpan, SiyuanSpan, VlookSpan } from "./domex.js";
 import { isKey } from "./hotkey.js";
 import { mv } from "./mv-util.js";
 import { createBadgeColorCommit } from './badge-color-commit.js';
-import { findVlookColorGroup, isBadgeColor, isInlineColorKind, isVlookColorHead, normalizeInlineColorTail, parseVlookColorGroups, vlookColorKind } from './badge-groups.js';
+import { findVlookColorGroup, isBadgeColor, usesInlineColorTail, isVlookColorHead, normalizeInlineColorTail, parseVlookColorGroups, vlookColorKind } from './badge-groups.js';
 import { codePhoneticSource, colorBlockHTML } from './vlook13/phonetic-source.js';
 
 function AddWzLabel(e) {
@@ -764,10 +764,11 @@ function AddInlineColorItems() {
   const formats = [
     ['strong', '粗体'], ['em', '斜体'], ['mark', '高亮'],
     ['u', '下划线'], ['sup', '上标'], ['sub', '下标'],
+    ['link-button', '按钮链接'],
   ];
   for (const [kind, name] of formats) {
     const item = new VlookItemBase();
-    item.colorGroupKind = `inline-${kind}`;
+    item.colorGroupKind = kind === 'link-button' ? kind : `inline-${kind}`;
     item.showName = name;
     item.tooltip.isShow = false;
     item.comMenu.isShowColor1 = true;
@@ -900,7 +901,7 @@ class VlookItemBase {
    */
   getBlockSelected(e) {
     let anchorNode = getSelectionDom(e);
-    if (isInlineColorKind(this.colorGroupKind)) {
+    if (usesInlineColorTail(this.colorGroupKind)) {
       if (e.button !== 2 || !isInlineColorEditable(anchorNode)) return null;
       const group = findVlookColorGroup(anchorNode);
       if (group?.color === anchorNode && !resolveVlookColor(anchorNode.textContent)) return null;
@@ -912,7 +913,7 @@ class VlookItemBase {
       spanMd1Md2List.length > 0
     ) {
       return {
-        id: mv.GetSiyuanBlockId(anchorNode),
+        id: colorOwnerId(anchorNode, this.colorGroupKind),
         type: `${this.mdtype1} ${this.mdtype2}`,
         subtype: `${this.subtype}`,
         dom: spanMd1Md2List,
@@ -1405,7 +1406,7 @@ class VLookPluginEnter {
     AddInlineColorItems();
     VLookPluginEnter.manualColors = createBadgeColorCommit({
       resolveGroups: block => VLookPluginEnter.ResolveColorGroups(block),
-      normalizeValue: (value, {kind}) => isInlineColorKind(kind) ? resolveVlookColor(value ?? '')?.key ?? null : value,
+      normalizeValue: (value, {kind}) => usesInlineColorTail(kind) ? resolveVlookColor(value ?? '')?.key ?? null : value,
       apply: (color, record) => {
         const selected = resolveVlookColor(color?.isConnected ? color.textContent : '');
         if (!selected) return VLookPluginEnter.ResetColor(record);
@@ -1450,7 +1451,7 @@ class VLookPluginEnter {
         }
       }
     }
-    const block = mv.GetSiyuanBlock(spans[0]?.dom);
+    const block = colorOwnerBlock(spans[0]?.dom, item.colorGroupKind);
     if (block) return mv.UpdateBlockByDom_API(id, colorBlockHTML(block));
   }
 
@@ -1577,7 +1578,7 @@ class VLookPluginEnter {
     let commonMenu = document.querySelector("#commonMenu .b3-menu__items");
     if (!commonMenu) return;
     //let readonly = commonMenu.querySelector('[data-id="updateAndCreatedAt"]');
-    const readonly = isInlineColorKind(item.colorGroupKind)
+    const readonly = usesInlineColorTail(item.colorGroupKind)
       ? !isInlineColorEditable(dom[0]?.dom)
       : document.querySelector('[data-readonly="true"]');
     let selectview = commonMenu.querySelector('[id="wzselect"]');
@@ -2246,14 +2247,14 @@ class VLookPluginEnter {
 
       if (item.colorGroupKind) {
         const core = spanList.find(span => item.isMdType1AndType2(span.dom))?.dom;
-        if (!core?.isConnected || core.closest('.av, [data-readonly="true"]') || mv.GetSiyuanBlockId(core) !== id) return;
-        if (isInlineColorKind(item.colorGroupKind) && !isInlineColorEditable(core)) return;
+        if (!core?.isConnected || core.closest('.av, [data-readonly="true"]') || colorOwnerId(core, item.colorGroupKind) !== id) return;
+        if (usesInlineColorTail(item.colorGroupKind) && !isInlineColorEditable(core)) return;
         spanList = item.getVlookSelectedSpanList(core);
         if (!spanList) return;
       }
 
       let emSub = spanList.find((span) => item.isEmSub(span.dom));
-      if (isInlineColorKind(item.colorGroupKind)) {
+      if (usesInlineColorTail(item.colorGroupKind)) {
         const group = findVlookColorGroup(spanList[0].dom);
         if (group?.color) {
           if (resolveVlookColor(group.color.textContent)) {
@@ -2336,11 +2337,20 @@ class VLookPluginEnter {
 
     func(item, spanList);
 
-    let block = mv.GetSiyuanBlock(spanList[0].dom);
+    const block = colorOwnerBlock(spanList[0].dom, item.colorGroupKind);
     if (block) return mv.UpdateBlockByDom_API(id, colorBlockHTML(block));
   }
 
   //#endregion ************ 颜色选择
+}
+
+// Link-color writes belong to the paragraph that contains the link.
+function colorOwnerBlock(node, kind) {
+  return kind === 'link-button' ? node?.closest('[data-node-id]') : mv.GetSiyuanBlock(node);
+}
+
+function colorOwnerId(node, kind) {
+  return kind === 'link-button' ? colorOwnerBlock(node, kind)?.dataset.nodeId : mv.GetSiyuanBlockId(node);
 }
 
 function isInlineColorEditable(node) {

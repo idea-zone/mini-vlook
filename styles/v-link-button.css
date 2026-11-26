@@ -1,0 +1,220 @@
+/* Content links adapt the VLOOK button treatments to SiYuan text marks.
+ * Reference: https://github.com/MadMaxChow/VLOOK/blob/master/src/less/base.less */
+:root {
+ --mv-link-button-theme-ink: white;
+ --mv-link-button-radius: var(--vlook-content-small-radius);
+ --mv-link-button-color: initial;
+ --mv-link-button-color-ink: initial;
+ --mv-link-button-foreground: initial;
+ --mv-link-button-secondary-fill: initial;
+ --mv-link-button-secondary-ink: initial;
+}
+html[data-mv-content-link-button-radius="rounded"] { --mv-link-button-radius: 6px; }
+html[data-mv-content-link-button-radius="capsule"] { --mv-link-button-radius: 999px; }
+
+:is(.protyle-wysiwyg,.b3-typography) :is(
+ span[data-type~="a"][data-type~="kbd"][data-href]:not([data-href=""]),
+ a[href]:not([href=""]):is([data-type~="kbd"],:has(> :is(kbd,span[data-type~="kbd"]))),
+ .mv-link-button-settings__sample span[data-type~="kbd"]
+):where(:not(.av *,[data-type="NodeAttributeView"] *,[data-type="NodeHTMLBlock"] *,.html-block *)) {
+ --mv-link-ink: var(--mv-link-button-color-ink, var(--mv-link-button-theme-ink));
+ --mv-link-contrast-surface: rgb(from var(--mv-link-ink) calc(255 - r) calc(255 - g) calc(255 - b));
+ --mv-link-hue: var(--mv-link-button-color, var(--v-btn-bg));
+ --mv-link-fill: var(--mv-link-hue);
+ --mv-link-face: color-mix(in srgb, var(--mv-link-fill), var(--mv-link-contrast-surface) var(--mv-link-interaction, 0%));
+ --mv-link-bright-edge: color-mix(in srgb, var(--mv-link-hue) 64%, white);
+ --mv-link-dark-edge: color-mix(in srgb, var(--mv-link-hue) 58%, black);
+ --mv-link-top: var(--mv-link-frame, var(--mv-link-hue));
+ --mv-link-bottom: var(--mv-link-frame, var(--mv-link-hue));
+ font: inherit;
+ font-size: var(--mv-link-icon-font, inherit) !important;
+ font-style: normal;
+ font-weight: var(--v-f-w-bd);
+ line-height: 1.35;
+ display: inline-flex;
+ align-items: center;
+ vertical-align: baseline;
+ box-sizing: border-box;
+ min-inline-size: 26px;
+ min-block-size: 26px;
+ max-inline-size: 100%;
+ padding: 2px 8px;
+ margin: 2px 0;
+ overflow-wrap: anywhere;
+ white-space: pre-wrap;
+ color: var(--mv-link-button-foreground, var(--mv-link-ink)) !important;
+ background: var(--mv-link-face) !important;
+ background-image: var(--mv-link-gradient, none) !important;
+ border: 2px solid;
+ border-color: var(--mv-link-top) var(--mv-link-bottom) var(--mv-link-bottom) var(--mv-link-top);
+ border-radius: var(--mv-link-button-radius);
+ box-shadow: var(--mv-link-shadow, none);
+ text-decoration: none !important;
+ text-shadow: none;
+ cursor: pointer;
+
+ &:where([data-type~="em"],em > *,i > *):not(:where([data-type~="strong"],strong > *,b > *)) {
+  --mv-link-ink: var(--mv-link-button-secondary-ink, var(--m-d-fc));
+  --mv-link-fill: var(--mv-link-button-secondary-fill, color-mix(in srgb, var(--m-d-bc) 94%, var(--mv-link-hue)));
+  --mv-link-frame: var(--mv-link-hue);
+ }
+ &:where([data-type~="strong"],strong > *,b > *) {
+  --mv-link-frame: var(--m-theme1-background);
+  --mv-link-top: var(--m-theme1-background);
+  --mv-link-bottom: var(--m-theme2-background);
+ }
+ &:where(html[data-mv-content-link-button-style="gradient"] *) {
+  --mv-link-gradient: linear-gradient(180deg, color-mix(in srgb, var(--mv-link-face) 80%, var(--mv-link-contrast-surface)), var(--mv-link-face));
+ }
+ &:where(html[data-mv-content-link-button-style="raised"] *) {
+  --mv-link-shadow: 0 2px 0 var(--mv-link-dark-edge);
+ }
+ &:where(html[data-mv-content-link-button-style="beveled"] *) {
+  --mv-link-shadow: inset 2px 2px var(--mv-link-bright-edge), inset -2px -2px var(--mv-link-dark-edge);
+ }
+ &:where(html[data-mv-content-link-button-style="beveled-up"] *) {
+  --mv-link-shadow: inset 0 2px var(--mv-link-bright-edge), inset 0 -2px var(--mv-link-dark-edge);
+ }
+ &:hover { --mv-link-interaction: 12%; }
+ &:active { --mv-link-interaction: 25%; }
+ &:where(html[data-mv-content-link-button-style="raised"] *):active {
+  --mv-link-shadow: none;
+  transform: translateY(1px);
+ }
+ &:focus-visible { outline: 2px solid var(--m-d-fc); outline-offset: 2px; }
+
+ & > :is(kbd,span[data-type~="kbd"]) {
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-size: var(--mv-link-icon-font, inherit) !important;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+ }
+
+ &::before, & > :is(kbd,span[data-type~="kbd"])::before {
+  content: var(--mv-link-icon-generated, none);
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex: 0 0 1rem;
+  margin-inline: 2px;
+  order: var(--mv-link-icon-order, -1);
+  background: var(--mv-link-icon-image, none) center / contain no-repeat;
+ }
+ &::after, & > :is(kbd,span[data-type~="kbd"])::after {
+  content: var(--mv-link-icon-caption, none);
+  font-size: var(--b3-font-size-editor, 1rem);
+ }
+}
+
+.mv-link-button-settings__sample > p {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 6px;
+ margin: 8px 0 0;
+}
+html:not([data-mv-content-link-button-auto-center="false"]) .mv-link-button-settings__sample > p {
+ justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+ :is(.protyle-wysiwyg,.b3-typography) :is(span[data-type~="a"][data-type~="kbd"],a:has(> kbd),a[data-type~="kbd"]) {
+  transition: none;
+  transform: none;
+ }
+}
+
+.b3-typography blockquote[custom-f~="card"]:where(:not(.av *,[data-type="NodeHTMLBlock"] *)) {
+ display: flex;
+ vertical-align: top;
+ flex-direction: column;
+ box-sizing: border-box;
+ inline-size: min(var(--card-width), 100%);
+ margin: 4px 8px 8px 0;
+ padding: 12px;
+ background: var(--vlook-content-surface);
+ border: 1px solid var(--vlook-content-border);
+ border-radius: var(--vlook-content-radius);
+ overflow-wrap: anywhere;
+}
+.protyle-preview > .b3-typography:has(> blockquote[custom-f~="card.list"]) { display: block; }
+.b3-typography :is(blockquote[custom-f~="card.list"],blockquote[custom-f~="card.list"] ~ blockquote[custom-f~="card"]) {
+ display: inline-flex;
+}
+.b3-typography blockquote[custom-f~="card"] > :is(h1,h2,h3,h4,h5,h6,p) {
+ margin: 0;
+}
+.b3-typography blockquote[custom-f~="card"] > :is(h1,h2,h3,h4,h5,h6,p) + * {
+ margin-block-start: 8px;
+}
+.b3-typography blockquote[custom-f~="card"] img {
+ max-inline-size: 100%;
+ block-size: auto;
+}
+
+/* Markdown link cards also use the existing quote divider convention. */
+.b3-typography:has(> [data-mv-vlook-link-card-columns]:not([data-mv-vlook-link-card-columns="1"])) {
+ display: block;
+}
+:is(.bq,blockquote)[data-mv-vlook-link-card] {
+ --mv-vlook-card-gap: min(8px, max(0px, 100% - 15rem));
+ --mv-vlook-card-width: min(calc(100% - var(--mv-vlook-card-gap)), var(--card-width));
+ box-sizing: border-box;
+ flex-direction: column;
+ vertical-align: top;
+ padding: .75rem;
+ overflow-wrap: anywhere;
+ background: var(--vlook-content-surface);
+ color: var(--m-d-fc);
+ border: 1px solid var(--vlook-content-border);
+ border-radius: var(--vlook-content-radius);
+ box-shadow: none;
+}
+:is(.bq,blockquote)[data-mv-vlook-link-card-columns]:not([data-mv-vlook-link-card-columns="1"]) {
+ --mv-vlook-card-width: min(calc(100% - var(--mv-vlook-card-gap)), max(15rem, calc(100% / var(--mv-vlook-card-columns) - var(--mv-vlook-card-gap) - 4px)));
+}
+[data-mv-vlook-link-card-columns="2"] { --mv-vlook-card-columns: 2; }
+[data-mv-vlook-link-card-columns="3"] { --mv-vlook-card-columns: 3; }
+[data-mv-vlook-link-card-columns="4"] { --mv-vlook-card-columns: 4; }
+[data-mv-vlook-link-card-columns="5"] { --mv-vlook-card-columns: 5; }
+
+/* The legacy split-quote rules use important physical widths and margins. */
+@layer mv-vlook-link-card-layout {
+ :is(.protyle-wysiwyg,.b3-typography) :is(.bq,blockquote)[data-mv-vlook-link-card] {
+  display: inline-flex !important;
+  width: var(--mv-vlook-card-width) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 4px var(--mv-vlook-card-gap) 8px 0 !important;
+ }
+ :is(.bq,blockquote)[data-mv-vlook-link-card]::before { content: none !important; }
+}
+:is(.bq,blockquote)[data-mv-vlook-link-card] > :is(.p,p) {
+ min-inline-size: 0;
+ margin: 0;
+}
+:is(.bq,blockquote)[data-mv-vlook-link-card] > :is(.p,p) + :is(.p,p) {
+ margin-block-start: .35rem;
+}
+:is(.bq,blockquote)[data-mv-vlook-link-card] img:is(
+ [src$="#icon" i],[src*="#icon#" i],[data-src$="#icon" i],[data-src*="#icon#" i],
+ [src$="#icon2x" i],[src*="#icon2x#" i],[data-src$="#icon2x" i],[data-src*="#icon2x#" i]
+) {
+ inline-size: var(--mv-vlook-card-icon-size, 1em) !important;
+ block-size: var(--mv-vlook-card-icon-size, 1em) !important;
+ object-fit: contain;
+ vertical-align: middle;
+}
+:is(.bq,blockquote)[data-mv-vlook-link-card] img:is(
+ [src$="#icon2x" i],[src*="#icon2x#" i],[data-src$="#icon2x" i],[data-src*="#icon2x#" i]
+) { --mv-vlook-card-icon-size: 2em; }
+html[data-theme-mode="dark"] :is(.bq,blockquote)[data-mv-vlook-link-card] img:is([src*="darksrc=invert" i],[data-src*="darksrc=invert" i]) {
+ filter: invert(1);
+}
+:is(.bq,blockquote)[data-mv-vlook-link-card="emphasis"] {
+ border-block-start: 3px solid var(--m-theme2-background);
+ background: color-mix(in srgb, var(--m-theme2-background) 9%, var(--vlook-content-surface));
+}
