@@ -2,11 +2,52 @@ import { getItem, setItems } from './config.js';
 import { ThemeDialog } from './ThemeDialog.js';
 import { createSlashMenu } from './slash-menu.js';
 import { createBadgeColorVisibility } from './badge-color-visibility.js';
+import { createOrderedListStyle } from './ordered-list-style.js';
+import { createVlookLinkCardLayout } from './link-card-layout.js';
 import { paragraphDecorations, paragraphFormats } from './paragraph-style-config.js';
 import { paragraphDecorationAttribute, paragraphModeAttribute, paragraphOverrides } from './paragraph-style.js';
 
 import { contentStyleKey, contentStyleOptions, defaultContentStyle, normalizeContentStyle, contentFontStacks } from './content-style-config.js';
 export { contentStyleKey, contentStyleOptions, defaultContentStyle, normalizeContentStyle } from './content-style-config.js';
+
+const alertSample = '<div class="callout" data-subtype="IMPORTANT"><div class="callout-info"><span class="mv-alert-settings__icon" aria-hidden="true"></span><span class="callout-title">重要</span></div><div class="callout-content">先核对关键内容，再继续操作。</div></div>';
+const quoteSample = '<blockquote aria-label="引述块示例"><p><strong>小标题</strong></p><p>正文内容</p></blockquote>';
+const keycapSample = '<p aria-hidden="true"><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd></p>';
+const counterSample = '<p aria-hidden="true"><span data-type="em count">+[3]</span><span data-type="em code count">待处理</span></p>';
+const linkButtonSample = `<p aria-hidden="true">
+  <span data-type="a kbd">标准按钮</span> <span data-type="em a kbd">◇ 次要按钮</span> <span data-type="strong a kbd">超级按钮</span>
+</p>`;
+const tabsSample = `<div class="tabs" aria-hidden="true"><div class="tabs-header"><div class="tabs-list">
+  <span class="tabs-tab" aria-selected="true">当前页签</span>
+  <span class="tabs-tab" aria-selected="false" data-mv-tab-demo-hover>鼠标悬停时</span>
+  <span class="tabs-tab" aria-selected="false">其他页签</span>
+</div></div></div>`;
+const tableSample = `<table aria-label="表格样式示例">
+    <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+    <tbody>${[1,2,3].map(row=>`<tr><td>${row}</td><td>${row}</td><td>${row}</td><td>${row}</td></tr>`).join('')}</tbody>
+  </table>`;
+
+function exampleChoices(key, sample, description = '') {
+  const {label, values} = contentStyleOptions[key];
+  const choices = Object.entries(values).map(([value, title]) => `
+    <label class="mv-content-settings__example-choice">
+      <input type="radio" name="${key}" value="${value}">
+      <span>${title}</span>${sample(value)}
+    </label>`).join('');
+  return `<fieldset class="mv-content-settings__compat"><legend>${label}</legend>
+    ${description ? `<p class="mv-content-settings__example-description">${description}</p>` : ''}
+    <div class="mv-content-settings__example-choices">${choices}</div></fieldset>`;
+}
+
+function tagFields() {
+  return exampleChoices('singleTagStyle', value => `
+    <span aria-hidden="true" class="mv-tag-settings__sample" data-mv-single-tag-demo="${value}"><span data-type="em code">标签</span></span>`)
+    + exampleChoices('multiTagStyle', value => `
+    <span aria-hidden="true" class="mv-tag-settings__sample" data-mv-multi-tag-demo="${value}"><span class="mv-tag-settings__head">标题</span><span data-type="em code">标签内容</span></span>`);
+}
+
+const orderedListSample = value => `<span aria-hidden="true" data-mv-order-demo="${value}">
+  <span data-mv-order-number="1">有序列表项</span><span data-mv-order-number="2">有序列表项</span></span>`;
 
 function paragraphFields() {
   const sections = Object.entries(paragraphFormats).map(([kind, {label, sample, fields}]) => {
@@ -36,12 +77,47 @@ function paragraphFields() {
         </details>
         ${parameters}</div></fieldset>`;
   }).join('');
-  return `<fieldset class="mv-content-settings__compat"><legend>段落样式</legend>${sections}</fieldset>`;
+  return sections;
+}
+
+function enableDialogDrag(container) {
+  const header = container.querySelector('.b3-dialog__header');
+  let drag;
+  const move = (left, top) => {
+    const {width, height} = container.getBoundingClientRect();
+    container.dataset.mvMoved = '';
+    container.style.left = `${Math.max(12, Math.min(left, window.innerWidth - width - 12))}px`;
+    container.style.top = `${Math.max(12, Math.min(top, window.innerHeight - height - 12))}px`;
+  };
+  const clampPosition = () => {
+    if (container.hasAttribute('data-mv-moved')) {
+      move(parseFloat(container.style.left), parseFloat(container.style.top));
+    }
+  };
+  header.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const {left, top} = container.getBoundingClientRect();
+    drag = {id: event.pointerId, x: event.clientX - left, y: event.clientY - top};
+    header.setPointerCapture(event.pointerId);
+    header.dataset.dragging = '';
+    event.preventDefault();
+  });
+  header.addEventListener('pointermove', event => {
+    if (drag?.id === event.pointerId) move(event.clientX - drag.x, event.clientY - drag.y);
+  });
+  header.addEventListener('lostpointercapture', () => {
+    drag = undefined;
+    delete header.dataset.dragging;
+  });
+  window.addEventListener('resize', clampPosition);
+  return () => window.removeEventListener('resize', clampPosition);
 }
 
 export function createContentStyle({owner = window.theme, persist = setItems} = {}) {
   owner.destroyContentStyle?.();
   const badgeColors = createBadgeColorVisibility();
+  const linkCards = createVlookLinkCardLayout();
+  const orderedLists = createOrderedListStyle();
   const slashMenu = createSlashMenu();
   const root = document.documentElement;
   const attribute = key => contentStyleOptions[key].attribute || `data-mv-content-${key}`;
@@ -71,6 +147,7 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
     const paragraphCSS = overrides ? `:root{${overrides}}` : '';
     if (paragraphStyle.textContent !== paragraphCSS) paragraphStyle.textContent = paragraphCSS;
     slashMenu.configure(value);
+    orderedLists.configure(value.orderedListStyle);
     restoreFonts();
     const stacks = contentFontStacks[value.font];
     if (stacks) variables.forEach((name,i) => root.style.setProperty(name,stacks[i]));
@@ -78,13 +155,47 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
   function open(returnFocus = document.activeElement) {
     if (destroyed || dialog) return;
     let draft = normalizeContentStyle(committed);
-    const field = ([key,option]) => `<label class="mv-content-settings__row"><span>${option.label}</span>${option.type === 'boolean'
+    const field = key => {
+      const option = contentStyleOptions[key];
+      return `<label class="mv-content-settings__row"><span>${option.label}</span>${option.type === 'boolean'
       ? `<input type="checkbox" role="switch" class="b3-switch" name="${key}" aria-label="${option.label}">`
       : `<select class="b3-select" name="${key}" aria-label="${option.label}">${Object.entries(option.values).map(([value,label])=>`<option value="${value}">${label}</option>`).join('')}</select>`}</label>`;
-    const fields = Object.entries(contentStyleOptions).filter(([,option])=>!option.group && option.type!=='boolean').map(field).join('') + paragraphFields()
-      + `<fieldset class="mv-content-settings__compat"><legend>斜杠菜单</legend>${Object.entries(contentStyleOptions).filter(([,option])=>option.group==='slash').map(field).join('')}<p>窗口较窄时自动减少实际列数，变宽后恢复。</p></fieldset>`
-      + `<fieldset class="mv-content-settings__compat"><legend>兼容性选项</legend>${Object.entries(contentStyleOptions).filter(([,option])=>!option.group && option.type==='boolean').map(field).join('')}</fieldset>`;
-    dialog = new ThemeDialog({title:'内容样式设置',width:'560px',containerClassName:'mv-content-settings',content:`<form><p>更改会即时预览，保存后应用于所有文档。字体使用本机资源，缺少时使用系统字体。</p>${fields}<p role="status" class="mv-content-settings__status" aria-live="polite"></p><div class="mv-content-settings__actions"><button type="button" class="b3-button b3-button--outline" data-action="reset">恢复默认</button><span class="fn__flex-1"></span><button type="button" class="b3-button b3-button--outline" data-action="cancel">取消</button><button type="submit" class="b3-button">保存</button></div></form>`,destroyCallback:()=>{
+    };
+    const groupFields = group => Object.keys(contentStyleOptions).filter(key => contentStyleOptions[key].group === group).map(field).join('');
+    const sampleFields = (group, title, sample, sampleClass) =>
+      `<fieldset class="mv-content-settings__compat"><legend>${title}</legend>
+      ${groupFields(group)}
+      <div class="${sampleClass} b3-typography">${sample}</div></fieldset>`;
+    const pages = [
+      ['basic', '基础设置', `<fieldset class="mv-content-settings__compat"><legend>正文外观</legend>
+        ${['font','spacing','radius','paper'].map(field).join('')}
+        <p class="mv-content-settings__hint">字体使用本机资源，缺少时使用系统字体。</p></fieldset>`
+        + `<fieldset class="mv-content-settings__compat"><legend>斜杠菜单</legend>${groupFields('slash')}<p>窗口较窄时自动减少实际列数，变宽后恢复。</p></fieldset>`],
+      ['blocks', '块级样式', sampleFields('table','表格设置',tableSample,'mv-table-settings__sample')
+        + exampleChoices('orderedListStyle', orderedListSample, '应用于有序列表的第一级。')
+        + sampleFields('alerts','GitHub Style Alert',alertSample,'mv-alert-settings__sample')
+        + sampleFields('quotes','引述块',quoteSample,'mv-quote-settings__sample')
+        + sampleFields('tabs','页签组',tabsSample,'mv-tabs-settings__sample')],
+      ['inline', '行内组件', field('badgeColorVisibility') + tagFields()
+        + sampleFields('keyboard','键帽',keycapSample,'mv-keycap-settings__sample')
+        + sampleFields('counter','计数任务',counterSample,'mv-counter-settings__sample')
+        + sampleFields('link-buttons','按钮链接',linkButtonSample,'mv-link-button-settings__sample')
+        + `<fieldset class="mv-content-settings__compat"><legend>块引用</legend>${field('blockRefStyle')}${field('blockRefBrackets')}</fieldset>`],
+      ['paragraphs', '段落样式', paragraphFields()],
+    ];
+    const tabList = pages.map(([id, label]) =>
+      `<button type="button" role="tab" id="mv-content-tab-${id}" aria-controls="mv-content-panel-${id}">${label}</button>`).join('');
+    const panels = pages.map(([id, , content]) =>
+      `<section role="tabpanel" class="mv-content-settings__panel" id="mv-content-panel-${id}" aria-labelledby="mv-content-tab-${id}" hidden>${content}</section>`).join('');
+    let stopMoving;
+    dialog = new ThemeDialog({title:'内容样式设置',width:'560px',height:'640px',containerClassName:'mv-content-settings',content:`<form novalidate>
+      <div role="tablist" class="mv-content-settings__tabs" aria-label="内容样式分类">${tabList}</div>
+      ${panels}
+      <div class="mv-content-settings__footer">
+        <p role="status" class="mv-content-settings__status" aria-live="polite">更改即时预览，保存后应用于所有文档。</p>
+        <div class="mv-content-settings__actions"><button type="button" class="b3-button b3-button--outline" data-action="reset">恢复默认</button><span class="fn__flex-1"></span><button type="button" class="b3-button b3-button--outline" data-action="cancel">取消</button><button type="submit" class="b3-button">保存</button></div>
+      </div></form>`,destroyCallback:()=>{
+      stopMoving?.();
       dialog = undefined;
       apply(committed);
       if (!destroyed && returnFocus?.isConnected) returnFocus.focus();
@@ -92,8 +203,31 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
     const current = dialog;
     const container = current.element.querySelector('.mv-content-settings');
     container.setAttribute('role','dialog'); container.setAttribute('aria-modal','true'); container.setAttribute('aria-label','内容样式设置');
+    container.tabIndex = -1;
+    stopMoving = enableDialogDrag(container);
     const form = current.element.querySelector('form');
     const status = form.querySelector('[role="status"]');
+    const save = form.querySelector('[type="submit"]');
+    const tabs = [...form.querySelectorAll('[role="tab"]')];
+    const tabPanels = [...form.querySelectorAll('[role="tabpanel"]')];
+    const activateTab = index => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        tabPanels[i].hidden = i !== index;
+      });
+      tabs[index].focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(index));
+      tab.addEventListener('keydown', event => {
+        const next = {ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1};
+        if (!Object.hasOwn(next, event.key)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        activateTab(next[event.key]);
+      });
+    });
     const paragraphSections = [...form.querySelectorAll('[data-paragraph-format]')];
     const syncDisabled = () => {
       for (const section of paragraphSections) {
@@ -151,8 +285,16 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
     form.querySelector('[data-action="cancel"]').onclick = () => current.destroy();
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (busy || destroyed) return;
+      const invalid = form.querySelector('input:invalid');
+      if (invalid) {
+        const panel = invalid.closest('[role="tabpanel"]');
+        if (panel.hidden) activateTab(tabPanels.indexOf(panel));
+        invalid.reportValidity();
+        return;
+      }
       busy = true; current.disableClose = true;
-      for (const field of form.querySelectorAll('select,input,button')) field.disabled = true;
+      syncDisabled();
+      container.focus();
       status.textContent = '正在保存…';
       const previous = owner.config[contentStyleKey];
       const hadKey = Object.hasOwn(owner.config,contentStyleKey);
@@ -166,23 +308,26 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
       } finally {
         busy = false; current.disableClose = false;
         syncDisabled();
+        if (document.activeElement === container) save.focus();
       }
     });
     current.element.addEventListener('keydown', e => {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); current.destroy(); }
       if (e.key === 'Tab') {
-        const controls = [...form.querySelectorAll('select,input,button')].filter(e=>!e.disabled);
+        if (busy) { e.preventDefault(); return; }
+        const controls = [...form.querySelectorAll('select,input,button,summary')].filter(control =>
+          !control.disabled && control.tabIndex >= 0 && control.getClientRects().length);
         const first=controls[0], last=controls.at(-1);
         if (e.shiftKey && document.activeElement===first) {e.preventDefault();last?.focus();}
         else if (!e.shiftKey && document.activeElement===last) {e.preventDefault();first?.focus();}
       }
     });
-    refresh(); form.querySelector('select').focus();
+    refresh(); activateTab(0);
   }
   function destroy() {
     if (destroyed) return;
     destroyed = true; dialog?.destroy();
-    badgeColors.destroy(); slashMenu.destroy(); paragraphStyle.remove();
+    badgeColors.destroy(); linkCards.destroy(); orderedLists.destroy(); slashMenu.destroy(); paragraphStyle.remove();
     for (const [name,value] of originals) { if(value===null)root.removeAttribute(name);else root.setAttribute(name,value); }
     restoreFonts(); owner.eventTarget?.removeEventListener('destroy',destroy);
     if(owner.destroyContentStyle===destroy)delete owner.destroyContentStyle;

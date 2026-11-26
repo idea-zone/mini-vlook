@@ -5,8 +5,8 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {normalizeContentStyle,defaultContentStyle} from '../../script/content-style-config.js';
-import {colorContrast} from '../../script/control-colors.js';
+import {normalizeContentStyle,defaultContentStyle,contentStyleOptions} from '../../script/content-style-config.js';
+import {blendColor,colorContrast} from '../../script/control-colors.js';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=fileURLToPath(new URL('../../',import.meta.url));
 let server,browser,origin;
@@ -34,7 +34,214 @@ async function fixture(config={}){
  await page.goto(origin+'/tools/fixtures/content.html');await page.waitForFunction(()=>window.ready);
  return {page,writes};
 }
-async function open(page){await page.locator('#minivlookToolbar').click();await page.getByRole('menuitem',{name:'内容样式设置',exact:true}).click();}
+const settingsTab = (page, name) => page.getByRole('tab', {name, exact:true});
+async function open(page, tab){
+ await page.locator('#minivlookToolbar').click();
+ await page.getByRole('menuitem',{name:'内容样式设置',exact:true}).click();
+ if(tab) await settingsTab(page,tab).click();
+}
+
+test('C98: four settings tabs share one draft and support keyboard navigation', async () => {
+ const {page,writes} = await fixture();
+ try {
+  await open(page);
+  const dialog = page.getByRole('dialog', {name:'内容样式设置'});
+  const tabs = dialog.getByRole('tab');
+  const basic = settingsTab(page,'基础设置');
+  const panel = name => dialog.getByRole('tabpanel',{name,exact:true});
+  const font = page.getByLabel('字体组合',{exact:true});
+  const table = page.getByLabel('表格',{exact:true});
+  const save = dialog.getByRole('button',{name:'保存',exact:true});
+  assert.deepEqual(await tabs.allTextContents(),['基础设置','块级样式','行内组件','段落样式']);
+  assert.equal(await dialog.getByRole('tabpanel').count(),1);
+  const fields = await dialog.locator('[role="tabpanel"] [name]').evaluateAll(controls =>
+   [...new Set(controls.map(control => control.name).filter(name => !name.startsWith('paragraph-')))].sort());
+  assert.deepEqual(fields,Object.keys(contentStyleOptions).sort());
+  assert(await basic.evaluate(tab => tab === document.activeElement));
+  assert(await panel('基础设置').getByLabel('显示列数').isVisible());
+  assert.equal(await table.isVisible(),false);
+  await font.selectOption('book');
+  await basic.press('ArrowRight');
+  assert.equal(await settingsTab(page,'块级样式').getAttribute('aria-selected'),'true');
+  await page.keyboard.press('Tab');
+  assert(await table.evaluate(control => control === document.activeElement));
+  await table.selectOption('modern');
+  await settingsTab(page,'块级样式').press('End');
+  assert(await panel('段落样式').getByLabel('段落加粗样式').isVisible());
+  await page.keyboard.press('ArrowRight');
+  assert(await panel('基础设置').isVisible());
+  assert.equal(await font.inputValue(),'book');
+  await basic.press('Shift+Tab');
+  assert(await save.evaluate(button => button === document.activeElement));
+  await page.keyboard.press('Tab');
+  assert(await basic.evaluate(tab => tab === document.activeElement));
+  await dialog.getByRole('button',{name:'恢复默认'}).click();
+  assert.equal(await font.inputValue(),'theme');
+  await basic.press('ArrowRight');
+  assert.equal(await table.inputValue(),'theme');
+  await table.selectOption('modern');
+  await settingsTab(page,'块级样式').press('Home');
+  await font.selectOption('book');
+  await save.click();
+  await dialog.waitFor({state:'detached'});
+  assert.equal(writes.length,1);
+  assert.equal(writes[0].mvOptionContentStyle.font,'book');
+  assert.equal(writes[0].mvOptionContentStyle.table,'modern');
+  assert.deepEqual(Object.keys(writes[0].mvOptionContentStyle).sort(),Object.keys(defaultContentStyle).sort());
+ } finally { await page.close(); }
+});
+
+test('C98: section headers distinguish and identify settings groups in light, dark and narrow views', async () => {
+ const {page} = await fixture({mvButtonBug320:'1'});
+ try {
+  await open(page);
+  const groups = {
+   '块级样式':['表格设置','有序列表编号样式','GitHub Style Alert','引述块','页签组'],
+   '基础设置':['正文外观','斜杠菜单'],
+   '行内组件':['单级标签样式','多级标签样式','键帽','计数任务','按钮链接','块引用'],
+   '段落样式':['段落加粗','段落斜体','段落高亮','段落下划线'],
+  };
+  for (const {mode,width} of [{mode:'light',width:1000},{mode:'dark',width:320}]) {
+   await page.setViewportSize({width,height:480});
+   await page.locator('html').evaluate((element,value)=>element.dataset.themeMode=value,mode);
+   for (const [tab,names] of Object.entries(groups)) {
+    await settingsTab(page,tab).click();
+    const panel = page.getByRole('tabpanel',{name:tab,exact:true});
+    for (const name of names) {
+     const group = panel.getByRole('group',{name,exact:true});
+     const header = await group.locator('legend').evaluate(element => {
+      const css = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      const fieldset = element.parentElement.getBoundingClientRect();
+      return {ink:css.color,bg:css.backgroundColor,weight:Number(css.fontWeight),accent:parseFloat(css.borderInlineStartWidth),width:rect.width,groupWidth:fieldset.width};
+     });
+     assert(header.weight >= 600 && header.accent >= 3, name);
+     assert(Math.abs(header.width-header.groupWidth) <= 1, name);
+     assert(colorContrast(channels(header.ink),channels(header.bg)) >= 4.5, `${mode} ${name}`);
+    }
+   }
+  }
+ } finally { await page.close(); }
+});
+
+test('C98: save reveals invalid input on a hidden tab and retains the rest of the draft', async () => {
+ const {page,writes} = await fixture();
+ try {
+  await open(page,'段落样式');
+  await page.locator('[name="paragraph-em-mode"]').selectOption('custom');
+  const color = page.locator('[name="paragraph-em-color"]');
+  await color.fill('#123');
+  await settingsTab(page,'基础设置').click();
+  const font = page.getByLabel('字体组合',{exact:true});
+  await font.selectOption('book');
+  const save = page.getByRole('button',{name:'保存',exact:true});
+  await save.click();
+  assert.equal(writes.length,0);
+  assert.equal(await settingsTab(page,'段落样式').getAttribute('aria-selected'),'true');
+  assert(await color.evaluate(input => input === document.activeElement));
+  await color.fill('#123456');
+  await settingsTab(page,'基础设置').click();
+  assert.equal(await font.inputValue(),'book');
+  await save.click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.equal(writes[0].mvOptionContentStyle.paragraphStyles.em.color,'#123456');
+ } finally { await page.close(); }
+});
+
+test('C98: settings use tones of the active dialog surface across all palettes and modes', async () => {
+ const {page} = await fixture();
+ try {
+  await open(page);
+  const dialog = page.getByRole('dialog',{name:'内容样式设置'});
+  const paletteIds = await page.evaluate(()=>options.map(({id})=>id));
+  for (const mode of ['light','dark']) {
+   const sectionColors = new Set();
+   for (const id of paletteIds) {
+    await page.evaluate(async ({id,mode}) => {
+     document.documentElement.dataset.themeMode = mode;
+     await controller.select(options.find(option => option.id === id),false);
+    },{id,mode});
+    const colors = await dialog.evaluate(element => {
+     const readColor = (node, property) => getComputedStyle(node)[property];
+     const probe = document.createElement('span');
+     element.append(probe);
+     const token = name => {
+      probe.style.color = `var(${name})`;
+      return readColor(probe,'color');
+     };
+     const legend = element.querySelector('#mv-content-panel-basic legend');
+     const selected = element.querySelector('[role="tab"][aria-selected="true"]');
+     const values = {
+      panel:readColor(element,'backgroundColor'),
+      surface:token('--b3-theme-surface'),
+      primary:token('--m-theme1-background'),
+      group:readColor(legend,'backgroundColor'),
+      groupInk:readColor(legend,'color'),
+      indicator:readColor(legend,'borderInlineStartColor'),
+      tab:readColor(selected,'backgroundColor'),
+      tabInk:readColor(selected,'color'),
+      tabRule:readColor(selected.parentElement,'borderBottomColor'),
+      footerRule:readColor(element.querySelector('.mv-content-settings__footer'),'borderTopColor'),
+     };
+     probe.remove();
+     return values;
+    });
+    assert.deepEqual(channels(colors.panel),channels(colors.surface),`${id}/${mode} uses the host surface`);
+    assertTint(colors.group,colors.primary,colors.surface,0.08);
+    assertTint(colors.tab,colors.primary,colors.surface,0.14);
+    assert.equal(colors.tabRule,colors.footerRule);
+    assert(colorContrast(channels(colors.groupInk),channels(colors.group)) >= 4.5,`${id}/${mode} section text`);
+    assert(colorContrast(channels(colors.tabInk),channels(colors.tab)) >= 4.5,`${id}/${mode} active tab text`);
+    assert(colorContrast(channels(colors.indicator),channels(colors.tab)) >= 3,`${id}/${mode} selection indicator`);
+    sectionColors.add(colors.group);
+   }
+   assert(sectionColors.size > 1,`${mode} palettes tint the dialog differently`);
+  }
+ } finally { await page.close(); }
+});
+
+test('C98: only the title drags, viewport bounds stay reachable, and panel scrolling keeps actions visible', async () => {
+ const {page,writes} = await fixture();
+ try {
+  await open(page,'块级样式');
+  const dialog = page.getByRole('dialog');
+  const header = dialog.locator('.b3-dialog__header');
+  const save = dialog.getByRole('button',{name:'保存',exact:true});
+  const panel = dialog.getByRole('tabpanel',{name:'块级样式'});
+  const original = await dialog.boundingBox();
+  const actions = await save.boundingBox();
+  await panel.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  assert((await panel.evaluate(element => element.scrollTop)) > 0);
+  assert.deepEqual(await save.boundingBox(),actions);
+  assert.deepEqual(await dialog.boundingBox(),original);
+  const {x,y} = await header.boundingBox();
+  await page.mouse.move(x+60,y+20);
+  await page.mouse.down({button:'right'});
+  await page.mouse.move(x+140,y+50,{steps:3});
+  await page.mouse.up({button:'right'});
+  assert.deepEqual(await dialog.boundingBox(),original);
+  await page.mouse.move(x+60,y+20);
+  await page.mouse.down();
+  await page.mouse.move(x+140,y+50,{steps:3});
+  assert.deepEqual(await dialog.boundingBox(),{...original,x:original.x+80,y:original.y+30});
+  await page.mouse.move(999,799,{steps:4});
+  await page.mouse.up();
+  const bounded = await dialog.boundingBox();
+  assert.equal(bounded.x+bounded.width,988);
+  assert.equal(bounded.y+bounded.height,788);
+  await page.mouse.move(20,20);
+  assert.deepEqual(await dialog.boundingBox(),bounded);
+  await page.setViewportSize({width:320,height:480});
+  const resized = await dialog.boundingBox();
+  assert.deepEqual(resized,{x:12,y:12,width:296,height:456});
+  assert((await save.boundingBox()).y < 468);
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(writes.length,0);
+  await page.setViewportSize({width:1000,height:800});
+  await open(page);
+  assert.deepEqual(await page.getByRole('dialog').boundingBox(),original);
+ } finally { await page.close(); }
+});
 
 test('C86: only complete native paragraphs use theme layout, with VLOOK tails and quote boundaries',async()=>{
  const {page}=await fixture();
@@ -105,7 +312,7 @@ test('C86: all paragraph parameters preview, follow palettes, save, cancel, retr
    editor.innerHTML=html;
    return html;
   });
-  await open(page);
+  await open(page,'段落样式');
   const mode=kind=>page.locator(`[name="paragraph-${kind}-mode"]`);
   const setting=(kind,key)=>page.locator(`[name="paragraph-${kind}-${key}"]`);
   const chooser=kind=>page.locator(`[data-paragraph-format="${kind}"] details`);
@@ -173,7 +380,7 @@ test('C86: all paragraph parameters preview, follow palettes, save, cancel, retr
   });
   assert.equal(dark.background,darkGradient);
   await page.setViewportSize({width:355,height:720});
-  await open(page);
+  await open(page,'段落样式');
   for(const [kind,value] of [['strong','q03'],['em','c01'],['mark','l01'],['u','f02']]){
    await mode(kind).selectOption('custom');await chooser(kind).locator('summary').click();
    await decoration(kind,value).check();
@@ -200,7 +407,7 @@ test('C86: all paragraph parameters preview, follow palettes, save, cancel, retr
    assert.deepEqual([before.mask,after.mask],maskPairs.get(value));
   }
   assert.match((await paint('u','doc')).background,/linear-gradient/);
-  await open(page);await page.getByRole('button',{name:'恢复默认',exact:true}).click();assert.equal(await mode('mark').inputValue(),'theme');
+  await open(page,'段落样式');await page.getByRole('button',{name:'恢复默认',exact:true}).click();assert.equal(await mode('mark').inputValue(),'theme');
   await page.keyboard.press('Escape');assert.equal((await paint('mark','doc','::before')).opacity,'0.52');
   await page.evaluate(()=>content.destroy());assert.equal(await page.locator('html').getAttribute('data-mv-paragraph-mark'),null);
   assert.equal(await page.locator('html').getAttribute('data-mv-paragraph-strong-decoration'),null);
@@ -499,6 +706,407 @@ test('MV-BUG-0056/C83: edits keep the committed color until leaving, then save o
  }finally{await page.close();}
 });
 
+test('C95: link-button preferences preview, save, reload, reset and destroy', async () => {
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,linkButtonStyle:'invalid',radius:'square'}});
+ try{
+  const attr=()=>page.evaluate(()=>[
+   document.documentElement.dataset.mvContentLinkButtonStyle,document.documentElement.dataset.mvContentLinkButtonRadius,
+  ]);
+  assert.deepEqual(await attr(),['flat','theme']);
+  await open(page,'行内组件');
+  const texture=page.getByLabel('链接样式质感');
+  const corners=page.getByLabel('链接按钮圆角');
+  assert.deepEqual(await texture.locator('option').allTextContents(),['扁平','渐变','轻浮雕','立体','立体_UP']);
+  assert.deepEqual(await corners.locator('option').allTextContents(),['主题默认','圆角矩形','胶囊／体育场形状']);
+  const standard=page.locator('.mv-link-button-settings__sample [data-type="a kbd"]');
+  assert.equal(await standard.evaluate(e=>getComputedStyle(e).borderRadius),'0px');
+  await texture.selectOption('gradient');
+  await corners.selectOption('capsule');
+  assert.deepEqual(await attr(),['gradient','capsule']);
+  assert.equal(await standard.evaluate(e=>getComputedStyle(e).borderRadius),'999px');
+  assert.equal(writes.length,0);
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.deepEqual(await attr(),['flat','theme']);
+  await open(page,'行内组件');
+  await texture.selectOption('beveled-up');await corners.selectOption('rounded');
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog',{name:'内容样式设置'}).waitFor({state:'hidden'});
+  assert.equal(writes.length,1);
+  const saved=writes[0].mvOptionContentStyle;
+  assert.deepEqual([saved.version,saved.linkButtonStyle,saved.linkButtonRadius,saved.radius],[1,'beveled-up','rounded','square']);
+  await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),writes[0]);
+  await page.reload();await page.waitForFunction(()=>window.ready);
+  assert.deepEqual(await attr(),['beveled-up','rounded']);
+  await open(page,'行内组件');
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.deepEqual(await attr(),['flat','theme']);
+  await page.evaluate(()=>content.destroy());
+  assert.deepEqual(await attr(),[undefined,undefined]);
+ }finally{await page.close();}
+});
+
+test('C95: native buttons and rendered preview keep link, image and card boundaries', async () => {
+ const {page}=await fixture();
+ try{
+  await page.route('**/assets/mv-test-icon.svg',route=>route.fulfill({
+   contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16" fill="blue"/></svg>',
+  }));
+  await page.route('**/assets/mv-test-icon.png',route=>route.fulfill({
+   contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jOTsAAAAASUVORK5CYII=','base64'),
+  }));
+  const original=await page.evaluate(()=>{
+   const editor=document.querySelector('.protyle-wysiwyg');
+   // SiYuan 3.8.12 Lute Md2BlockDOM and ProtylePreviewStr shapes.
+   editor.insertAdjacentHTML('afterbegin',
+     '<div id="c95-native" class="p" data-type="NodeParagraph" data-node-id="20261126080000-abcdefg"><div contenteditable="true" spellcheck="false">\u200b'
+    + '<span id="c95-standard" data-type="a kbd" data-href="https://example.com">\u2060打开</span>\u200b '
+    + '<span id="c95-secondary" data-type="em a kbd" data-href="https://example.com">\u2060✨ 次要</span>\u200b '
+    + '<span id="c95-super" data-type="strong a kbd" data-href="siyuan://blocks/20261126080000-abcdefg">\u2060超级</span>\u200b'
+    + '</div></div>'
+    + '<div class="p" data-type="NodeParagraph" data-node-id="20261126080001-abcdefg" style="text-align:right"><div id="c95-author-align" contenteditable="true"><span data-type="a kbd" data-href="https://example.com">右对齐</span></div></div>'
+    + '<div class="p" data-type="NodeParagraph" data-node-id="20261126080002-abcdefg"><div id="c95-mixed" contenteditable="true">'
+    + '<span class="img" contenteditable="false" data-type="img"><img id="c95-outside-image" src="/assets/mv-test-icon.svg"></span>\u200b'
+    + '<span id="c95-icon" data-type="a kbd" data-href="https://example.com">\u2060打开 ![图标](assets/mv-test-icon.svg)</span> '
+    + '<span id="c95-icon-only" data-type="a kbd" data-href="https://example.com">![导航图标](assets/mv-test-icon.png)</span> '
+    + '<span id="c95-failed" data-type="a kbd" data-href="https://example.com">![加载回退](assets/not-found.svg)</span> '
+    + '<span id="c95-plain-link" data-type="a" data-href="https://example.com">普通链接</span> '
+    + '<span id="c95-keycap" data-type="kbd">Ctrl</span><span id="c95-sub" data-type="sub">Rd</span></div></div>'
+    + '<div class="av"><div contenteditable="true"><span id="c95-av" data-type="a kbd" data-href="https://example.com">数据库</span></div></div>');
+   const preview=document.createElement('section');
+   preview.className='b3-typography';
+   preview.id='c95-preview';
+   preview.style.maxWidth='235px';
+   preview.innerHTML='<blockquote custom-f="card card.list"><h6>图标和摘要</h6><p>摘要可换行。</p>'
+    + '<p><em><a id="c95-rendered" href="#c95-target"><span data-type="kbd">![图标](assets/mv-test-icon.svg) 打开</span></a></em></p></blockquote>'
+    + '<blockquote custom-f="card"><h6>第二张</h6><p><a id="c95-rendered-saved" href="#c95-target" data-type="strong a kbd">跳到目标</a><span data-type="em sub">Rd!</span></p></blockquote>'
+    + '<p id="c95-target">目标</p>';
+   editor.after(preview);
+   return document.getElementById('c95-mixed').innerHTML;
+  });
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c95-icon-only'),'::before').backgroundImage.includes('mv-test-icon.png'));
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c95-rendered span'),'::before').backgroundImage.includes('mv-test-icon.svg'));
+  const types=await page.evaluate(()=>{
+   const style=(id,pseudo)=>getComputedStyle(document.querySelector(id),pseudo);
+   const box=element=>element.getBoundingClientRect();
+   const cards=[...document.querySelectorAll('#c95-preview blockquote')];
+   return {
+    align:['#c95-native > div','#c95-author-align','#c95-mixed'].map(id=>style(id).textAlign),
+    standard:style('#c95-standard').backgroundColor,secondary:style('#c95-secondary').backgroundColor,
+    super:[style('#c95-super').borderTopColor,style('#c95-super').borderBottomColor],
+    alt:style('#c95-icon-only','::before').content,failed:style('#c95-failed','::after').content,
+    unaffected:['#c95-plain-link','#c95-keycap','#c95-sub','#c95-av'].map(id=>style(id).display),
+    image:[style('#c95-outside-image').display,style('#c95-icon','::after').content],
+    preview:[style('#c95-rendered').display,style('#c95-rendered-saved').display,style('#c95-rendered-saved + span').display],
+    cards:cards.every(card=>box(card).width<=235)&&box(cards[1]).top>box(cards[0]).top,
+   };
+  });
+  assert.deepEqual(types.align,['center','right','start']);
+  assert.notEqual(types.standard,types.secondary);
+  assert.notEqual(...types.super);
+  assert.match(types.alt,/导航图标/);
+  assert.equal(types.failed,'"加载回退"');
+  assert(types.unaffected.every(display=>display!=='inline-flex'));
+  assert.notEqual(types.image[0],'none');
+  assert.equal(types.image[1],'"打开"');
+  assert.deepEqual(types.preview,['inline-flex','inline-flex','none']);
+  assert(types.cards);
+  await page.locator('#c95-rendered').focus();
+  assert.equal(await page.locator('#c95-rendered').evaluate(e=>getComputedStyle(e).outlineWidth),'2px');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(()=>location.hash==='#c95-target');
+  await page.evaluate(()=>{
+   const label=document.getElementById('c95-icon');
+   label.parentElement.focus();getSelection().collapse(label.firstChild,2);
+  });
+  await page.waitForFunction(()=>parseFloat(getComputedStyle(document.querySelector('#c95-icon')).fontSize)>0);
+  assert.equal(await page.locator('#c95-mixed').innerHTML(),original);
+  await page.locator('#outside').focus();
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c95-icon')).fontSize==='0px');
+ }finally{await page.close();}
+});
+
+test('C95: the actual export-preview footnote structure preserves a linked icon, color and navigation',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.addStyleTag({content:'.protyle-preview > .b3-typography {display:flex;flex-direction:column}'});
+  const asset='/assets/export-preview-fixture-long-icon-name.svg';
+  await page.route('**'+asset,route=>route.fulfill({
+   contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><circle cx="8" cy="8" r="6"/></svg>',
+  }));
+  const original=await page.evaluate(asset=>{
+   const protyle=document.querySelector('.protyle');
+   const editor=protyle.querySelector('.protyle-wysiwyg');
+   editor.before(Object.assign(document.createElement('div'),{className:'protyle-wysiwyg'}));
+   const href='siyuan://blocks/20261126080200-abcdefg';
+   editor.insertAdjacentHTML('afterbegin',
+    '<div data-node-id="20261126080100-abcdefg" data-type="NodeParagraph"><div contenteditable="true">'
+    + '<span data-type="a kbd" data-href="'+href+'">![测试图标]('+asset+') 打开</span> '
+    + '<span data-type="em a kbd" data-href="'+href+'">次要按钮</span></div></div>'
+    + '<div data-node-id="20261126080101-abcdefg" data-type="NodeParagraph"><div contenteditable="true"><span data-type="kbd">Ctrl</span></div></div>');
+   protyle.insertAdjacentHTML('beforeend',
+    '<div class="protyle-preview"><div class="b3-typography" id="c95-footnotes">'
+    + '<p id="20261126080100-abcdefg"><span id="c95-abbreviated" data-type="kbd">![测试图标](/assets/export-preview....</span>'
+    + '<sup class="footnotes-ref"><a href="#footnotes-def-1">1</a></sup> '
+    + '<a id="c95-empty" data-type="em a kbd" href="">次要按钮</a><sup class="footnotes-ref"><a href="#footnotes-def-1">1</a></sup>'
+    + '<span id="c95-preview-color" data-type="em sub">Rd!</span></p>'
+    + '<p id="20261126080101-abcdefg"><span id="c95-unrelated" data-type="kbd">Ctrl</span><sup class="footnotes-ref"><a href="#footnotes-def-1">1</a></sup></p>'
+    + '<blockquote custom-f="card card.list"><p>一</p></blockquote><blockquote custom-f="card"><p>二</p></blockquote>'
+    + '<h1><span id="footnotes-def-1"></span>目标</h1></div></div>');
+   return editor.firstElementChild.innerHTML;
+  },asset);
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c95-abbreviated'),'::before').backgroundImage.includes('export-preview-fixture'));
+  const state=await page.evaluate(()=>{
+   const q=id=>document.getElementById(id);
+   const cardList=[...q('c95-footnotes').querySelectorAll('blockquote')];
+   return {iconLink:q('c95-abbreviated').parentElement.getAttribute('href'),otherLink:q('c95-empty').getAttribute('href'),
+    caption:getComputedStyle(q('c95-abbreviated'),'::after').content,regular:q('c95-unrelated').parentElement.tagName,
+    color:getComputedStyle(q('c95-empty')).getPropertyValue('--mv-link-button-color').trim()===
+     getComputedStyle(document.documentElement).getPropertyValue('--m-ac-rd').trim(),
+    tail:getComputedStyle(q('c95-preview-color')).display,sideBySide:cardList[1].getBoundingClientRect().left>cardList[0].getBoundingClientRect().left};
+  });
+  assert.deepEqual(state,{iconLink:'#footnotes-def-1',otherLink:'#footnotes-def-1',caption:'"打开"',regular:'P',
+   color:true,tail:'none',sideBySide:true});
+  await page.setViewportSize({width:375,height:800});
+  const cards=await page.locator('#c95-footnotes blockquote').evaluateAll(elements=>elements.map(e=>e.getBoundingClientRect().toJSON()));
+  assert(cards[1].top>=cards[0].bottom);
+  await page.locator('#c95-empty').click();
+  await page.waitForFunction(()=>location.hash==='#footnotes-def-1');
+  assert.equal(await page.locator('.protyle-wysiwyg > [data-node-id="20261126080100-abcdefg"]').innerHTML(),original);
+  await page.evaluate(()=>content.destroy());
+  assert.equal(await page.locator('#c95-empty').getAttribute('href'),'');
+  assert.equal(await page.locator('#c95-abbreviated').evaluate(node=>node.parentElement.tagName),'P');
+ }finally{await page.close();}
+});
+
+test('C95: all palette, mode, texture and radius combinations paint readable link buttons',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.locator('.protyle-wysiwyg').evaluate(editor=>{
+   editor.insertAdjacentHTML('afterbegin','<div data-node-id="20261126080000-abcdefg" data-type="NodeParagraph"><div contenteditable="true">'
+    + '<span id="c95-matrix-default" data-type="a kbd" data-href="https://example.com">标准按钮</span> '
+    + '<span id="c95-matrix-normal" data-type="a kbd" data-href="https://example.com">红色常规</span><span data-type="em sub">Rd</span> '
+    + '<span id="c95-matrix-emphasis" data-type="em a kbd" data-href="https://example.com">黄色强调</span><span data-type="em sub">Ye!</span> '
+    + '<span id="c95-matrix-theme" data-type="strong a kbd" data-href="https://example.com">主题色号</span><span data-type="em sub">T1!</span></div></div>');
+  });
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c95-matrix-theme')).getPropertyValue('--mv-link-button-color'));
+  await open(page,'行内组件');
+  const palettes=await page.evaluate(()=>options.map(option=>option.id));
+  let combinations=0;
+  const fills=new Set();
+  for(const palette of palettes){
+   await page.evaluate(id=>controller.select(options.find(o=>o.id===id),false),palette);
+   for(const mode of ['light','dark']){
+    const results=await page.evaluate(async mode=>{
+     const root=document.documentElement;
+     root.dataset.themeMode=mode;
+     await new Promise(requestAnimationFrame);
+     const paint=e=>{
+      const s=getComputedStyle(e);
+      return {ink:s.color,bg:s.backgroundColor,image:s.backgroundImage,shadow:s.boxShadow,radius:s.borderRadius,border:s.borderColor};
+     };
+     const buttons=[...document.querySelectorAll('[id^="c95-matrix-"],.mv-link-button-settings__sample span')];
+     return ['flat','gradient','raised','beveled','beveled-up'].flatMap(texture=>['theme','rounded','capsule'].map(radius=>{
+      root.dataset.mvContentLinkButtonStyle=texture;
+      root.dataset.mvContentLinkButtonRadius=radius;
+      return {texture,radius,expected:getComputedStyle(root).getPropertyValue('--vlook-content-small-radius').trim(),paint:buttons.map(paint)};
+     }));
+    },mode);
+    const effects=new Set();
+    for(const {texture,radius,expected,paint} of results){
+     combinations++;
+     assert.deepEqual(paint[0],paint[4],palette+'/'+mode+' sample matches body');
+     fills.add(paint[0].bg);
+     const label=palette+'/'+mode+'/'+texture+'/'+radius;
+     assert.equal(paint[0].radius,{theme:expected==='0'?'0px':expected,rounded:'6px',capsule:'999px'}[radius],label);
+     assert.equal(paint[0].image!=='none',texture==='gradient',label);
+     assert.equal(paint[0].shadow!=='none',['raised','beveled','beveled-up'].includes(texture),label);
+     assert.deepEqual(paint[1],{...paint[0],ink:paint[1].ink},label+' only changes the ink');
+     for(const swatch of paint.filter((_,i)=>i!==1)){
+      const stops=swatch.image.match(/color\(srgb [^)]+\)|rgb\([^)]+\)/g)??[];
+      for(const surface of [swatch.bg,...stops]){
+       assert(colorContrast(channels(swatch.ink),channels(surface))>=4.5,label+' '+JSON.stringify(swatch));
+      }
+     }
+     effects.add(paint[0].image+paint[0].shadow);
+    }
+    assert.equal(effects.size,5);
+   }
+  }
+  assert.equal(combinations,330);
+  assert(fills.size>10);
+ }finally{await page.close();}
+});
+
+test('C97: a regular button code paints the selected foreground on every variant and interaction surface',async()=>{
+ const {page}=await fixture({mvOptionContentStyle:{version:1,linkButtonStyle:'gradient'}});
+ try{
+  await page.evaluate(()=>{
+   const editor=document.querySelector('.protyle-wysiwyg');
+   const preview=document.createElement('div');
+   preview.className='b3-typography';
+   preview.id='c97-preview';
+   editor.after(preview);
+   const ref=document.createElement('span');
+   ref.id='c97-color';
+   ref.style.color='var(--m-ac-rd)';
+   document.body.append(ref);
+   for(const type of ['a kbd','em a kbd','strong a kbd']){
+    const name=type.replaceAll(' ','-');
+    const row=(tag,link)=>['plain','regular','emphasis'].map(kind=>
+     '<'+tag+' id="c97-'+tag+'-'+kind+'-'+name+'" '+link+'="#example" data-type="'+type+'">按钮</'+tag+'>'
+      +(kind==='plain'?'':'<span data-type="em sub">'+(kind==='regular'?'Rd':'Rd!')+'</span> ')
+    ).join(' ');
+    editor.insertAdjacentHTML('afterbegin','<div data-type="NodeParagraph" data-node-id="c97-'+name+'"><div contenteditable="true">'+row('span','data-href')+'</div></div>');
+    preview.insertAdjacentHTML('beforeend','<p>'+row('a','href')+'</p>');
+   }
+  });
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c97-a-regular-a-kbd')).color===getComputedStyle(document.querySelector('#c97-color')).color);
+  const selected=await page.locator('#c97-color').evaluate(e=>getComputedStyle(e).color);
+  const read=locator=>locator.evaluate(e=>{
+   const s=getComputedStyle(e);
+   return {ink:s.color,background:s.background,border:s.borderColor,shadow:s.boxShadow};
+  });
+  for(const tag of ['span','a']){
+   for(const type of ['a-kbd','em-a-kbd','strong-a-kbd']){
+    const plain=page.locator('#c97-'+tag+'-plain-'+type);
+    const regular=page.locator('#c97-'+tag+'-regular-'+type);
+    const emphasis=page.locator('#c97-'+tag+'-emphasis-'+type);
+    assert.deepEqual(await read(regular),{...await read(plain),ink:selected});
+    assert.notEqual((await read(emphasis)).background,(await read(plain)).background);
+    await plain.hover();
+    const hover=await read(plain);
+    await regular.hover();
+    assert.deepEqual(await read(regular),{...hover,ink:selected});
+   }
+  }
+ }finally{await page.close();}
+});
+
+test('C96: the default-on centering switch previews, cancels, persists, resets and honors manual alignment', async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,linkButtonAutoCenter:'false'}});
+ try{
+  const mount=()=>page.evaluate(()=>{
+   const editor=document.querySelector('.protyle-wysiwyg');
+   const link='<span data-type="a kbd" data-href="#target">按钮</span><span data-type="em sub">Rd</span>';
+   const p=(id,content,style='')=>'<div data-type="NodeParagraph" data-node-id="c96-'+id+'" class="p" '+style
+    +'><div contenteditable="true" id="c96-'+id+'">'+content+'</div></div>';
+   editor.insertAdjacentHTML('afterbegin',p('only',link)+p('mixed',link+' 正文')+p('manual',link,'style="text-align:right"'));
+   editor.after(Object.assign(document.createElement('div'),{className:'b3-typography',
+    innerHTML:'<p id="c96-preview"><a data-type="a kbd" href="#target">预览按钮</a></p>'}));
+  });
+  const values=()=>page.evaluate(()=>['only','mixed','manual','preview'].map(id=>getComputedStyle(document.getElementById('c96-'+id)).textAlign));
+  const centered=['center','start','right','center'];
+  const original=['start','start','right','start'];
+  await mount();
+  await page.waitForFunction(()=>getComputedStyle(document.getElementById('c96-only')).textAlign==='center');
+  assert.deepEqual(await values(),centered);
+  await open(page,'行内组件');
+  const toggle=page.getByRole('switch',{name:'只含按钮的段落自动居中'});
+  await toggle.uncheck();
+  assert.deepEqual(await values(),original);
+  assert.equal(writes.length,0);
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.deepEqual(await values(),centered);
+  await open(page,'行内组件');
+  await toggle.uncheck();
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog',{name:'内容样式设置'}).waitFor({state:'hidden'});
+  assert.equal(writes.length,1);
+  assert.equal(writes[0].mvOptionContentStyle.linkButtonAutoCenter,false);
+  await page.evaluate(snapshot=>localStorage.setItem('content-test-config',JSON.stringify(snapshot)),writes[0]);
+  await page.reload();await page.waitForFunction(()=>window.ready);await mount();
+  assert.deepEqual(await values(),original);
+  await open(page,'行内组件');
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.deepEqual(await values(),centered);
+  await page.evaluate(()=>content.destroy());
+  assert.deepEqual(await values(),original);
+ }finally{await page.close();}
+});
+
+test('C96: the three official Markdown card structures render without block attributes', async()=>{
+ const {page}=await fixture();
+ try{
+  await page.route('**/pic/*.svg*',route=>route.fulfill({
+   contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="14"/></svg>',
+  }));
+  await page.addStyleTag({content:'.protyle{max-width:840px} .protyle-preview > .b3-typography {display:flex;flex-direction:column}'});
+  await page.evaluate(()=>{
+   const editor=document.querySelector('.protyle-wysiwyg');
+   const root=document.createElement('div');
+   root.className='protyle-preview';
+   root.innerHTML='<div class="b3-typography" id="c96-cards-preview"></div>';
+   editor.after(root);
+   const preview=root.firstElementChild;
+   // SiYuan’s Lute shapes for the upstream icon2x paragraph, bold title,
+   // linked-image paragraph, raw kbd image and underlined summary.
+   const image='<img src="pic/head.svg?fill=text&amp;darksrc=invert#icon2x" data-src="pic/head.svg?fill=text&amp;darksrc=invert#icon2x" alt="标志">';
+   const wrapper=markup=>'<span data-type="img" class="img" contenteditable="false"><span> </span><span>'+markup+'</span><span> </span></span>';
+   const para=(native,line)=>native?'<div class="p" data-type="NodeParagraph"><div contenteditable="true">'+line+'</div></div>':'<p>'+line+'</p>';
+   const card=(native,id,style='simple',attr='')=>{
+    const p=line=>para(native,line), open=native?'<div class="bq"':'<blockquote';
+    const close=native?'</div>':'</blockquote>';
+    const link=(label,type)=>{
+     const fragment=[type==='em a kbd'?'#目标位置':'#target','data-type="'+type+'"'];
+     return native?'<span data-href="'+fragment[0]+'" '+fragment[1]+'>'+label+'</span>'
+      :'<a href="'+fragment[0]+'" '+fragment[1]+'>'+label+'</a>';
+    };
+    const summary=style==='simple'?'':p(style==='emphasis'?'<span data-type="u">下划线摘要</span>':'摘要内容');
+    const action=style==='simple'?wrapper('<img src="pic/more.svg?fill=text#icon">')+link('文字链接','a')
+     :link('跳转 ![](pic/more.svg?fill=text)',style==='emphasis'?'strong a kbd':'em a kbd');
+    return open+' id="'+id+'" '+attr+'>'+p(wrapper(image))+p('<span data-type="strong">标题</span>')+summary+p(action)+close;
+   };
+   for(const [kind,container] of [['native',editor],['preview',preview]]){
+    const native=kind==='native', prefix='c96-'+kind+'-';
+    const hr=native?'<div class="hr" data-type="NodeThematicBreak"><div></div></div>':'<hr>';
+    container.innerHTML=hr+hr+card(native,prefix+'first')+card(native,prefix+'second')+card(native,prefix+'third')
+     +hr+card(native,prefix+'summary','summary')+card(native,prefix+'summary2','summary')
+     +hr+card(native,prefix+'emphasis','emphasis')
+     +card(native,prefix+'attribute','simple','custom-f="card"')
+     +card(native,prefix+'ordinary').replaceAll('#icon2x','#figure')
+     +(native?'<div id="target">目标</div>':'<h2 id="rendered-target-id" style="margin-block-start:350px">目标位置</h2>');
+   }
+  });
+  await page.waitForFunction(()=>document.querySelectorAll('[data-mv-vlook-link-card]').length===12);
+  const measurements=()=>page.evaluate(()=>['native','preview'].map(kind=>{
+   const keys=['first','second','third','summary','summary2','emphasis','attribute','ordinary'];
+   return keys.map(key=>{
+    const e=document.getElementById('c96-'+kind+'-'+key);
+    return {kind:e.getAttribute('data-mv-vlook-link-card'),cols:e.getAttribute('data-mv-vlook-link-card-columns'),
+     custom:e.getAttribute('custom-f'),x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,width:e.getBoundingClientRect().width,
+     available:e.parentElement.clientWidth,icon:parseFloat(getComputedStyle(e.querySelector('img')).width)};
+   });
+  }));
+  for (const group of await measurements()){
+   assert.deepEqual(group.map(e=>e.kind),['simple','simple','simple','summary','summary','emphasis',null,null]);
+   assert.deepEqual(group.map(e=>e.cols),['3','3','3','2','2','2',null,null]);
+   assert(group[0].x<group[1].x&&group[1].x<group[2].x);
+   assert.equal(group[0].y,group[2].y);
+   assert.equal(group[3].y,group[4].y);
+   assert.equal(group[0].icon,32);
+   assert.equal(group[6].custom,'card');
+   assert(group.slice(0,6).every(e=>e.custom===null));
+  }
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c96-preview-summary a'),'::before').backgroundImage.includes('/pic/more.svg'));
+  await page.setViewportSize({width:355,height:800});
+  for(const group of await measurements()){
+   assert(group[0].y<group[1].y&&group[1].y<group[2].y);
+   assert(group.slice(0,6).every(e=>e.width<=e.available));
+  }
+  const previewLink=page.locator('#c96-preview-summary a');
+  await previewLink.click();
+  const heading=await page.locator('#rendered-target-id').evaluate(e=>e.getBoundingClientRect().top);
+  assert(heading>=0&&heading<800);
+  assert.equal(new URL(page.url()).hash,'');
+  await page.evaluate(()=>document.querySelector('#c96-native-first img').setAttribute('data-src','pic/head.svg'));
+  await page.waitForFunction(()=>!document.getElementById('c96-native-first').hasAttribute('data-mv-vlook-link-card'));
+  assert.equal(await page.locator('#c96-native-second').getAttribute('data-mv-vlook-link-card-columns'),'1');
+  await page.evaluate(()=>content.destroy());
+  assert.equal(await page.locator('[data-mv-vlook-link-card]').count(),0);
+  assert.equal(await page.locator('#c96-native-attribute').getAttribute('custom-f'),'card');
+ }finally{await page.close();}
+});
+
 const channels = value => {
  const n=value.match(/[\d.]+/g).map(Number);
  return value.startsWith('color(srgb ')?n.slice(0,3).map(v=>v*255):n.slice(0,3);
@@ -567,11 +1175,11 @@ test('MV-BUG-0056/C72: dot reveals on hover, caret and selection; IME stays open
 test('MV-BUG-0056/C72: badge display preview, cancel, default, failure retry, saving lock and reload',async()=>{
  const {page,writes}=await fixture({mvOptionOther:'keep',mvOptionContentStyle:{version:1,font:'book'}});
  try{
- await badgeFixture(page);await open(page);
+ await badgeFixture(page);await open(page,'行内组件');
  const field=page.getByLabel('VLOOK 色号显示',{exact:true});assert.equal(await field.inputValue(),'item');
  await field.selectOption('always');assert((await badgeSize(page)).width>6);
  await page.getByRole('button',{name:'取消',exact:true}).click();assert.equal((await badgeSize(page)).width,6);
- await open(page);await field.selectOption('always');await page.getByRole('button',{name:'恢复默认',exact:true}).click();assert.equal(await field.inputValue(),'item');
+ await open(page,'行内组件');await field.selectOption('always');await page.getByRole('button',{name:'恢复默认',exact:true}).click();assert.equal(await field.inputValue(),'item');
  await field.selectOption('always');
  await page.route('**/api/file/putFile',r=>r.fulfill({status:500,body:'failed'}));
  await page.getByRole('button',{name:'保存',exact:true}).click();await page.getByRole('status').filter({hasText:'保存失败'}).waitFor();
@@ -794,7 +1402,7 @@ test('MV-BUG-0056/C72: three modes have distinct same-paragraph hover behavior a
  await multiBadges(page);assert.equal(await page.locator('html').getAttribute('data-mv-content-badge-color-visibility'),'cursor');
  await page.locator('#name-a').hover();assert((await widths(page)).every(w=>w>6));
  await page.mouse.move(990,790);assert.deepEqual(await widths(page),[6,6]);
- await open(page);await page.getByLabel('VLOOK 色号显示',{exact:true}).selectOption('item');await page.getByRole('button',{name:'取消',exact:true}).click();
+ await open(page,'行内组件');await page.getByLabel('VLOOK 色号显示',{exact:true}).selectOption('item');await page.getByRole('button',{name:'取消',exact:true}).click();
  assert.equal(await page.locator('html').getAttribute('data-mv-content-badge-color-visibility'),'cursor');
  }finally{await page.close();}
 });
@@ -920,7 +1528,7 @@ test('MV-BUG-0048/C73: eight shapes retain palette roles across 11 palettes, mod
   await page.locator('html').evaluate((e,v)=>{e.dataset.themeMode=v.mode;e.dataset.uiDensity=v.density;},{mode,density});
   for(const id of await page.evaluate(()=>options.map(o=>o.id))){
    await page.evaluate(id=>controller.select(options.find(o=>o.id===id),false),id);
-   const values=await page.evaluate(()=>{const probe=document.createElement('i');probe.style.backgroundColor='var(--theme-wzline-valueBgColor)';document.body.append(probe);const expectedBg=getComputedStyle(probe).backgroundColor;probe.remove();return Array.from({length:8},(_,i)=>{
+   const values=await page.evaluate(()=>{const probe=document.createElement('i');probe.style.backgroundColor='color-mix(in srgb,var(--theme-wzline-nameBgColor) 0%,var(--m-d-bc))';document.body.append(probe);const expectedBg=getComputedStyle(probe).backgroundColor;probe.remove();return Array.from({length:8},(_,i)=>{
     const scope=document.getElementById('shape-'+i),core=scope.querySelector('[data-type="em code"]'),color=scope.querySelector('[data-type="em sub"]');
     return {expectedBg,core:getComputedStyle(core).borderRadius,left:getComputedStyle(core).borderTopLeftRadius,right:getComputedStyle(core).borderTopRightRadius,bg:getComputedStyle(core).backgroundColor,plain:getComputedStyle(scope.querySelector('.plain-italic')).backgroundColor,independent:getComputedStyle(scope.querySelector('.independent')).borderRadius,color:color?.getBoundingClientRect().width};
    });});
@@ -976,9 +1584,11 @@ test('MV-BUG-0055/0036: reference controls preview, cancel, reset, save, reload 
  const {page,writes}=await fixture({mvOptionOther:'keep',mvOptionContentStyle:{version:1,font:'book'}});
  try{
  await page.locator('#minivlookToolbar').click();const entry=page.getByRole('menuitem',{name:'内容样式设置',exact:true});
- assert.equal(await entry.evaluate(e=>getComputedStyle(e).justifyContent),'flex-start');assert.equal(await entry.evaluate(e=>e.getBoundingClientRect().height),30);assert.equal(await entry.locator('svg').count(),1);assert.equal(await entry.evaluate(e=>getComputedStyle(e).borderTopStyle),'solid');
+ const startSpacing = await entry.evaluate(e=>e.querySelector('svg').getBoundingClientRect().left-e.getBoundingClientRect().left);
+ assert(startSpacing>=0 && startSpacing<=12);assert.equal(await entry.evaluate(e=>e.getBoundingClientRect().height),30);assert.equal(await entry.locator('svg').count(),1);assert.equal(await entry.evaluate(e=>getComputedStyle(e).borderTopStyle),'solid');
  assert.equal(await entry.locator('svg').evaluate(e=>getComputedStyle(e).width),'16px');
  await page.keyboard.press('End');assert(await entry.evaluate(e=>e===document.activeElement));await page.keyboard.press('Enter');
+ await settingsTab(page,'行内组件').click();
  assert.equal(await page.getByLabel('块引用样式',{exact:true}).inputValue(),'reference');
  const toggle=page.getByRole('switch',{name:'块引用显示 [[ 和 ]]',exact:true});assert(!(await toggle.isChecked()));
  await page.getByLabel('块引用样式',{exact:true}).selectOption('button');await toggle.check();
@@ -986,7 +1596,7 @@ test('MV-BUG-0055/0036: reference controls preview, cancel, reset, save, reload 
  await toggle.focus();await page.keyboard.press('Tab');assert(await page.getByRole('button',{name:'恢复默认',exact:true}).evaluate(e=>e===document.activeElement));
  await page.getByRole('button',{name:'取消',exact:true}).click();assert.equal(writes.length,0);assert.equal(await page.locator('html').getAttribute('data-mv-content-block-ref-brackets'),'false');
  assert(await page.locator('#minivlookToolbar').evaluate(e=>e===document.activeElement));
- await open(page);await page.getByLabel('块引用样式',{exact:true}).selectOption('link');await toggle.check();
+ await open(page,'行内组件');await page.getByLabel('块引用样式',{exact:true}).selectOption('link');await toggle.check();
  await page.getByRole('button',{name:'恢复默认',exact:true}).click();assert.equal(await page.getByLabel('块引用样式',{exact:true}).inputValue(),'reference');assert(!(await toggle.isChecked()));
  await page.getByLabel('块引用样式',{exact:true}).selectOption('link');await toggle.check();
  await page.route('**/api/file/putFile',r=>r.fulfill({status:500,body:'failed'}));
@@ -1014,7 +1624,7 @@ test('MV-BUG-0055: 264 theme/reference combinations wrap without line-height cha
   await page.evaluate(async({mode,option,density})=>{document.documentElement.dataset.themeMode=mode;document.documentElement.dataset.uiDensity=density;await controller.select(option,false)},{mode,option,density});
   const excluded=await page.locator('#pdfRef,#virtualRef,#avRef,#badgeRef').evaluateAll(es=>es.map(e=>{const s=getComputedStyle(e);return [s.cssText,s.border,s.padding,s.background,s.color,getComputedStyle(e,'::before').content,getComputedStyle(e,'::after').content]}));
   for(const style of ['link','reference','button'])for(const brackets of [false,true]){
-   await open(page);await page.getByLabel('块引用样式',{exact:true}).selectOption(style);await page.getByRole('switch',{name:'块引用显示 [[ 和 ]]',exact:true}).setChecked(brackets);
+   await open(page,'行内组件');await page.getByLabel('块引用样式',{exact:true}).selectOption(style);await page.getByRole('switch',{name:'块引用显示 [[ 和 ]]',exact:true}).setChecked(brackets);
    const result=await page.evaluate(()=>['staticRef','dynamicRef','longRef','cellRef'].map(id=>{const e=document.getElementById(id),s=getComputedStyle(e),before=getComputedStyle(e,'::before'),after=getComputedStyle(e,'::after');const probe=document.createElement('i');probe.style.color='var('+(document.documentElement.dataset.mvContentBlockRefStyle==='link'?'--a-c':'--m-d-fc')+')';e.parentElement.append(probe);const expected=getComputedStyle(probe).color;probe.style.color='var(--a-c)';const ink=getComputedStyle(probe).color;probe.style.color='var(--m-d-bc)';const paper=getComputedStyle(probe).color;probe.remove();return {id,expected,ink,paper,line:s.lineHeight,border:s.borderTopWidth,bg:s.backgroundColor,image:s.backgroundImage,before:before.content,after:after.content,pseudoBg:before.backgroundColor,text:e.textContent,rects:e.getClientRects().length,width:Math.max(...Array.from(e.getClientRects()).map(r=>r.width)),parent:document.querySelector('.ref-fixture').clientWidth,color:s.color,underline:s.textDecorationLine,thickness:s.textDecorationThickness,offset:s.textUnderlineOffset,repeat:s.backgroundRepeat,clone:s.boxDecorationBreak,position:before.position,top:before.top}}));
    for(const r of result){if(style==='button')assertTint(r.bg,r.ink,r.paper,mode==='dark'?.1:.06);assert.equal(r.color,r.expected,'palette reference foreground');assert.equal(r.line,'26px');assert.equal(r.border,style==='button'?'1px':'0px');assert.equal(r.before,brackets?'"[["':'none');assert.equal(r.after,brackets?'"]]"':'none');assert.equal(r.pseudoBg,'rgba(0, 0, 0, 0)');assert(r.width<=r.parent+12,'wrapped inline fits');assert.equal(r.image.startsWith('repeating-linear-gradient'),style==='reference');if(style==='link'){assert.equal(r.bg,'rgba(0, 0, 0, 0)');assert(r.image.includes('data:image/svg+xml'),'theme SVG icon');assert.equal(r.underline,'underline');assert.equal(r.thickness,'1px');assert.equal(r.repeat,'no-repeat');assert.equal(r.clone,'slice');}if(brackets){assert.equal(r.position,'relative');assert(Math.abs(parseFloat(r.top)+.96)<.02,'brackets raised without moving reference');}}
    assert(result.find(r=>r.id==='longRef').rects>1,'long reference wraps');
@@ -1114,15 +1724,232 @@ test('C46: live preview, cancel, reset, Escape, close and scrim restore committe
   else await page.locator('.b3-dialog__scrim').click({position:{x:5,y:5}});
   assert.equal(await page.locator('[role="dialog"]').count(),0);assert.equal(await page.locator('html').getAttribute('data-mv-content-radius'),'theme');
  }
- await open(page);await page.getByLabel('提示块',{exact:true}).selectOption('soft');await page.getByRole('button',{name:'恢复默认',exact:true}).click();
- assert.equal(await page.getByLabel('提示块',{exact:true}).inputValue(),'theme');await page.keyboard.press('Escape');assert.equal(writes.length,0);
+ await open(page,'块级样式');await page.getByLabel('提示块',{exact:true}).selectOption('flat-up');await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+ assert.equal(await page.getByLabel('提示块',{exact:true}).inputValue(),'emphasis');await page.keyboard.press('Escape');assert.equal(writes.length,0);
  }finally{await page.close();}
 });
+test('C87/C91: quote style, quote width and alert preview and persist independently',async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,quote:'flat-up',alert:'soft'}});
+ try{
+  const quote=page.getByLabel('引述块样式',{exact:true}), alert=page.getByLabel('提示块',{exact:true});
+  const width=page.getByLabel('引述块宽度',{exact:true});
+  const root=page.locator('html');
+  assert.equal(normalizeContentStyle({alert:'split'}).alert,'emphasis');
+  assert.equal(normalizeContentStyle({alert:'unknown'}).alert,'emphasis');
+  assert.equal(normalizeContentStyle({alert:'theme'}).alert,'emphasis');
+  for(const legacy of ['flat','theme',['flat'],null])assert.equal(normalizeContentStyle({quote:legacy}).quote,'standard');
+  assert.equal(normalizeContentStyle({quote:'emphasis'}).quote,'simple');
+  assert.equal(normalizeContentStyle({quoteWidth:['fit']}).quoteWidth,'document');
+  await open(page,'块级样式');
+  assert.deepEqual(await quote.locator('option').allTextContents(),['线框','标准','渐变','简约']);
+  assert.deepEqual(await alert.locator('option').allTextContents(),['简约','扁平','扁平_up','强调']);
+  assert.deepEqual(await width.locator('option').allTextContents(),['与文档宽度保持一致','适应内容宽度并居中']);
+  assert.equal(await quote.inputValue(),'gradient');
+  assert.equal(await width.inputValue(),'document');
+  assert.equal(await alert.inputValue(),'flat-up');
+  assert.equal(writes.length,0);
+  await quote.selectOption('simple');
+  await width.selectOption('fit');
+  assert.equal(await root.getAttribute('data-mv-content-quote'),'simple');
+  assert.equal(await root.getAttribute('data-mv-content-quote-width'),'fit');
+  assert.equal(await root.getAttribute('data-mv-content-alert'),'flat-up');
+  assert.equal(await page.locator('.mv-quote-settings__sample blockquote').evaluate(e=>getComputedStyle(e).borderInlineStartWidth),'4px');
+  await alert.selectOption('emphasis');
+  assert.equal(await page.locator('.mv-alert-settings__sample .callout-info').evaluate(e=>getComputedStyle(e).backgroundColor),
+   await page.locator('.protyle-wysiwyg .callout[data-subtype="IMPORTANT"] > .callout-info').evaluate(e=>getComputedStyle(e).backgroundColor));
+  await page.waitForFunction(()=>{
+   const title=document.querySelector('.mv-alert-settings__sample .callout-title');
+   return getComputedStyle(title).color===getComputedStyle(title.parentElement).color && getComputedStyle(title).opacity==='1';
+  });
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(await root.getAttribute('data-mv-content-quote'),'gradient');
+  assert.equal(await root.getAttribute('data-mv-content-quote-width'),'document');
+  assert.equal(await root.getAttribute('data-mv-content-alert'),'flat-up');
+  assert.equal(writes.length,0);
+  await page.unroute('**/api/file/putFile');
+  await page.route('**/api/file/putFile',async route=>{
+   const snapshot=JSON.parse(route.request().postDataBuffer().toString().match(/\{[\s\S]*\}/)[0]);
+   writes.push(snapshot);
+   await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),snapshot);
+   await route.fulfill({json:{code:0}});
+  });
+  await open(page,'块级样式');
+  await quote.selectOption('outline');
+  await width.selectOption('fit');
+  await alert.selectOption('emphasis');
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.deepEqual(writes.map(({mvOptionContentStyle:style})=>[style.version,style.quote,style.quoteWidth,style.alert]),
+   [[1,'outline','fit','emphasis']]);
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  await open(page,'块级样式');
+  assert.equal(await quote.inputValue(),'outline');
+  assert.equal(await width.inputValue(),'fit');
+  assert.equal(await alert.inputValue(),'emphasis');
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.equal(await quote.inputValue(),'standard');
+  assert.equal(await width.inputValue(),'document');
+  assert.equal(await alert.inputValue(),'emphasis');
+  await page.keyboard.press('Escape');
+  assert.equal(await root.getAttribute('data-mv-content-quote'),'outline');
+  assert.equal(await root.getAttribute('data-mv-content-quote-width'),'fit');
+  await page.evaluate(()=>content.destroy());
+  assert.equal(await root.getAttribute('data-mv-content-quote'),null);
+  assert.equal(await root.getAttribute('data-mv-content-quote-width'),null);
+  assert.equal(await root.getAttribute('data-mv-content-alert'),null);
+ }finally{await page.close();}
+});
+
+test('C87: all four styles render on legacy alerts and native callouts in both modes',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.evaluate(()=>{
+   document.querySelector('.protyle-wysiwyg').insertAdjacentHTML('afterbegin',`
+    <div id="legacy" class="bq" custom-bqstyle="IMPORTANT"><div class="p"><div contenteditable="true">Important</div></div><div class="p"><div contenteditable="true">Legacy body</div></div></div>
+    <div id="styled" class="callout" data-subtype="NOTE" style="background:rgb(255,0,0)"><div class="callout-info">Explicit style</div></div>
+    <div id="preview" class="b3-typography"><blockquote>Preview quote</blockquote></div>`);
+  });
+  for(const mode of ['light','dark']){
+   await page.locator('html').evaluate((html,value)=>html.dataset.themeMode=value,mode);
+   const results=await page.evaluate(()=>{
+    const root=document.documentElement;
+    const style=(selector,pseudo=null)=>getComputedStyle(document.querySelector(selector),pseudo);
+    const native='.protyle-wysiwyg .callout[data-subtype="IMPORTANT"]';
+    const scoped=['#legacy',native];
+    return ['simple','flat','flat-up','emphasis'].map(preset=>{
+     root.dataset.mvContentAlert=preset;
+     return {blocks:scoped.map(selector=>{
+      const css=style(selector);
+      return [css.borderInlineStartWidth,css.borderBlockStartWidth,css.backgroundColor,css.backgroundImage];
+     }), titles:[style('#legacy > .p').backgroundColor,style(native+' > .callout-info').backgroundColor],
+     icon:style('#legacy [contenteditable]','::before').maskImage,
+     custom:[style('[custom-bqcolor]').backgroundColor,style('#styled').backgroundColor,
+      style('#styled > .callout-info').backgroundColor,style('#preview blockquote').backgroundColor],
+     noteRail:style('.protyle-wysiwyg .callout[data-subtype="NOTE"]:not(#styled)').borderInlineStartColor,
+     importantRail:style(native).borderInlineStartColor};
+    });
+   });
+   for(const [index,[side,top]] of [[0,['4px','1px']],[1,['1px','1px']],[2,['1px','2px']]]){
+    assert(results[index].blocks.every(([actualSide,actualTop])=>actualSide===side && actualTop===top),JSON.stringify(results[index].blocks));
+    assert.deepEqual(results[index].titles,['rgba(0, 0, 0, 0)','rgba(0, 0, 0, 0)']);
+   }
+   assert.notEqual(results[0].blocks[1][2],results[1].blocks[1][2]);
+   assert.notEqual(results[1].blocks[1][2],results[2].blocks[1][2]);
+   assert.notEqual(results[0].noteRail,results[0].importantRail);
+   assert.deepEqual(results[3].blocks.map(block=>block[0]),['1px','1px']);
+   assert(results[3].titles.every(color=>color!=='rgba(0, 0, 0, 0)'));
+   assert(results[3].icon.startsWith('url('));
+   assert(results.every(result=>JSON.stringify(result.custom)===JSON.stringify(results[0].custom)));
+   const body=page.locator('#legacy > .p:nth-child(2) > div');
+   await page.locator('#legacy').evaluate(e=>e.setAttribute('fold','1'));
+   assert.equal(await body.evaluate(e=>getComputedStyle(e).display),'none');
+   await page.locator('#legacy').evaluate(e=>e.removeAttribute('fold'));
+   assert.notEqual(await body.evaluate(e=>getComputedStyle(e).display),'none');
+  }
+ }finally{await page.close();}
+});
+test('C91: quote bodies and samples share four theme-aware shapes, with simple list quotes',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.evaluate(()=>{
+   document.querySelector('.protyle-wysiwyg').insertAdjacentHTML('afterbegin',`
+    <div class="bq" id="c91-quote" data-node-id="c91-quote" data-type="NodeBlockquote"><div class="p">普通引述</div></div>
+    <div class="list" data-type="NodeList" data-subtype="o"><div class="li" data-type="NodeListItem"><div class="bq" id="c91-list" data-node-id="c91-list" data-type="NodeBlockquote">列表引述</div></div></div>
+    <div class="bq" id="c91-local-color" custom-bqcolor="red" style="background-color:rgb(255, 240, 210);border:2px solid red">自定义颜色</div>
+    <div class="b3-typography"><blockquote id="c91-preview">预览引述</blockquote><ul><li><blockquote id="c91-preview-list">预览列表引述</blockquote></li></ul></div>`);
+  });
+  await open(page,'块级样式');
+  for(const mode of ['light','dark']){
+   await page.locator('html').evaluate((html,value)=>html.dataset.themeMode=value,mode);
+   const outlines=new Set(),fills=new Set();
+   for(const palette of await page.evaluate(()=>options.map(option=>option.id))){
+    await page.evaluate(id=>controller.select(options.find(option=>option.id===id),false),palette);
+    const result=await page.evaluate(()=>{
+     const root=document.documentElement;
+     const selectors=['#c91-quote','#c91-preview','.mv-quote-settings__sample blockquote','#c91-list','#c91-preview-list'];
+     const paint=selector=>{
+      const s=getComputedStyle(document.querySelector(selector));
+      return {ink:s.color,bg:s.backgroundColor,image:s.backgroundImage,start:s.borderInlineStartWidth,edge:s.borderTopColor,rail:s.borderInlineStartColor};
+     };
+     return Object.fromEntries(['outline','standard','gradient','simple'].map(style=>{
+      root.dataset.mvContentQuote=style;
+      return [style,{blocks:selectors.map(paint),local:paint('#c91-local-color')}];
+     }));
+    });
+    for(const {blocks:[editor,preview,sample,nested,nestedPreview],local} of Object.values(result)){
+     assert.deepEqual(preview,editor);
+     assert.deepEqual(sample,editor);
+     assert.deepEqual(nested,result.simple.blocks[0]);
+     assert.deepEqual(nestedPreview,nested);
+     assert.equal(local.bg,'rgb(255, 240, 210)');
+     assert.equal(local.edge,'rgb(255, 0, 0)');
+    }
+    const outline=result.outline.blocks[0],standard=result.standard.blocks[0];
+    const gradient=result.gradient.blocks[0],simple=result.simple.blocks[0];
+    assert.equal(outline.start,'1px');
+    assert.notEqual(outline.edge,'rgba(0, 0, 0, 0)');
+    assert.equal(standard.edge,'rgba(0, 0, 0, 0)');
+    assert.notEqual(standard.bg,outline.bg);
+    assert(gradient.image.startsWith('linear-gradient'));
+    assert.equal(simple.start,'4px');
+    assert.equal(simple.image,'none');
+    assert(colorContrast(channels(standard.ink),channels(standard.bg))>=4.5,`${palette}/${mode}: readable quote text`);
+    outlines.add(outline.edge);
+    fills.add(standard.bg);
+   }
+   assert(outlines.size>1 && fills.size>1,`${mode}: quote paint follows the selected palette`);
+  }
+ }finally{await page.close();}
+});
+
+test('C91: quote width fits and centers within the document or list while respecting explicit sizing',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.evaluate(()=>{
+   document.querySelector('.protyle-wysiwyg').insertAdjacentHTML('afterbegin',`
+    <div class="bq" id="c91-short"><div class="p">短引述</div></div>
+    <div class="bq" id="c91-long"><div class="p">${'LongQuoteWithoutSpaces'.repeat(10)}</div></div>
+    <div class="list" data-subtype="o"><div class="li"><div class="bq" id="c91-list-width">列表引述</div></div></div>
+    <div class="bq" id="c91-explicit-width" style="width:144px">手动宽度</div>
+    <div class="bq" id="c91-alert-width" custom-bqstyle="NOTE"><div class="p"><div contenteditable="true">NOTE</div></div></div>
+    <div class="hr"></div><div class="bq" id="c91-column-a">第一栏</div><div class="bq" id="c91-column-b">第二栏</div>`);
+  });
+  await page.setViewportSize({width:390,height:720});
+  await open(page,'块级样式');
+  const width=page.getByLabel('引述块宽度',{exact:true});
+  const metrics=()=>page.evaluate(()=>{
+   const ids=['c91-short','c91-long','c91-list-width','c91-explicit-width','c91-alert-width','c91-column-a','c91-column-b'];
+   const nodes=ids.map(id=>document.getElementById(id));
+   nodes.push(document.querySelector('.mv-quote-settings__sample blockquote'));
+   return nodes.map(el=>{
+    const rect=el.getBoundingClientRect(),parent=el.parentElement,style=getComputedStyle(parent);
+    const start=parent.getBoundingClientRect().left+parseFloat(style.borderLeftWidth)+parseFloat(style.paddingLeft);
+    const available=parent.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    return {width:rect.width,available,left:rect.left-start,right:start+available-rect.right,scroll:el.scrollWidth};
+   });
+  });
+  const full=await metrics();
+  for(const index of [0,1,2,7])assert(Math.abs(full[index].width-full[index].available)<2);
+  await width.selectOption('fit');
+  const fit=await metrics();
+  for(const index of [0,2,7]){
+   assert(fit[index].width<full[index].width);
+   assert(Math.abs(fit[index].left-fit[index].right)<2,'compact blocks are centered');
+  }
+  assert(fit[1].width<=fit[1].available+1);
+  assert(fit[1].scroll<=fit[1].width+1);
+  for(const index of [3,4,5,6])assert.deepEqual(fit[index],full[index],'manual, alert and column layouts keep their own sizing');
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(await page.locator('html').getAttribute('data-mv-content-quote-width'),'document');
+ }finally{await page.close();}
+});
+
 test('C46: failed writes retain draft, retry saves one subtree, reload restores and unload releases owned state',async()=>{
  const {page,writes}=await fixture({Savor:1,mvButtonBug320:'1',mvOptionOther:'keep'});
  try{
  await page.route('**/api/file/putFile',r=>r.fulfill({status:500,body:'failed'}));
- await open(page);await page.getByLabel('字体组合',{exact:true}).selectOption('book');await page.getByLabel('表格',{exact:true}).selectOption('striped');
+ await open(page);await page.getByLabel('字体组合',{exact:true}).selectOption('book');await settingsTab(page,'块级样式').click();await page.getByLabel('表格',{exact:true}).selectOption('modern');
  await page.getByRole('button',{name:'保存',exact:true}).click();await page.getByRole('status').filter({hasText:'保存失败'}).waitFor();
  assert.equal(await page.getByLabel('字体组合',{exact:true}).inputValue(),'book');assert.equal(await page.evaluate(()=>theme.config.mvOptionContentStyle),undefined);
  await page.unroute('**/api/file/putFile');
@@ -1146,6 +1973,863 @@ test('C46: pending save prevents duplicate submits/dismissal and unload cancels 
  await page.waitForFunction(()=>!document.querySelector('[role="dialog"]'));assert.equal(count,1);assert.equal(await page.locator('html').getAttribute('data-mv-content-radius'),null);
  }finally{await page.close();}
 });
+function headerContrast(ink,fill,surface){
+ const opacity=fill.startsWith('rgba(')?Number(fill.slice(fill.lastIndexOf(',')+1,-1)):1;
+ return colorContrast(channels(ink),blendColor(channels(fill),channels(surface),opacity));
+}
+
+test('C88: table options preview, cancel, save, reload, reset and read legacy preferences',async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,table:'striped',alert:'flat'}});
+ try{
+  const setting=page.getByLabel('表格',{exact:true});
+  const root=page.locator('html');
+  assert.equal(normalizeContentStyle({table:'lines'}).table,'simple');
+  assert.equal(normalizeContentStyle({table:['flat']}).table,'theme');
+  assert.equal(normalizeContentStyle({table:'unknown'}).table,'theme');
+  await open(page,'块级样式');
+  assert.deepEqual(await setting.locator('option').allTextContents(),['主题默认','书籍','简洁','现代','扁平','高比对','三线表']);
+  assert.equal(await setting.inputValue(),'modern');
+  assert.equal(writes.length,0);
+  const board=page.getByRole('table',{name:'表格样式示例'});
+  await setting.selectOption('theme');
+  const paint=cell=>[getComputedStyle(cell).color,getComputedStyle(cell).backgroundColor];
+  const samplePaint=await board.locator('th').first().evaluate(paint);
+  assert.deepEqual(samplePaint,await page.locator('.protyle-wysiwyg table th').first().evaluate(paint));
+  const sampleSurface=await board.evaluate(table=>getComputedStyle(table).backgroundColor);
+  assert(headerContrast(...samplePaint,sampleSurface)>=4.5,'default preview header contrast');
+  await setting.selectOption('three-line');
+  await page.addStyleTag({content:'.b3-typography table th:not([align]) { text-align: start; }'});
+  assert.equal(await board.locator('th').first().evaluate(e=>getComputedStyle(e).textAlign),'center');
+  const borders=table=>[getComputedStyle(table).borderTopWidth,getComputedStyle(table.tHead.rows[0].cells[0]).borderBottomWidth,getComputedStyle(table).borderBottomWidth];
+  assert.deepEqual(await board.evaluate(borders),['2px','1px','2px']);
+  assert.deepEqual(await page.locator('.protyle-wysiwyg table').evaluate(borders),await board.evaluate(borders));
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(await root.getAttribute('data-mv-content-table'),'modern');
+  assert.equal(writes.length,0);
+  await page.unroute('**/api/file/putFile');
+  await page.route('**/api/file/putFile',async route=>{
+   const snapshot=JSON.parse(route.request().postDataBuffer().toString().match(/\{[\s\S]*\}/)[0]);
+   writes.push(snapshot);
+   await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),snapshot);
+   await route.fulfill({json:{code:0}});
+  });
+  await open(page,'块级样式');
+  await setting.selectOption('three-line');
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.deepEqual(writes.map(({mvOptionContentStyle:style})=>[style.version,style.table,style.alert]),[[1,'three-line','flat']]);
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  await open(page,'块级样式');
+  assert.equal(await setting.inputValue(),'three-line');
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.equal(await setting.inputValue(),'theme');
+  await page.keyboard.press('Escape');
+  assert.equal(await root.getAttribute('data-mv-content-table'),'three-line');
+  await page.evaluate(()=>content.destroy());
+  assert.equal(await root.getAttribute('data-mv-content-table'),null);
+ }finally{await page.close();}
+});
+
+test('C89: tag choices are independent and follow preview, cancel, save, reload and reset',async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,table:'book',multiTagStyle:['capsule']}});
+ try{
+  const single=page.getByRole('group',{name:'单级标签样式'});
+  const multi=page.getByRole('group',{name:'多级标签样式'});
+  const selected=async group=>{const choice=group.locator('input:checked');return choice.inputValue();};
+  const values=()=>page.locator('html').evaluate(root=>[root.dataset.mvContentSingleTagStyle,root.dataset.mvContentMultiTagStyle]);
+  await open(page,'行内组件');
+  assert.deepEqual(await single.locator('input').evaluateAll(inputs=>inputs.map(input=>input.value)),['standard','outline']);
+  assert.deepEqual(await multi.locator('input').evaluateAll(inputs=>inputs.map(input=>input.value)),['standard','capsule','dynamic','dynamic-capsule']);
+  assert.deepEqual([await selected(single),await selected(multi)],['standard','standard']);
+  await single.getByRole('radio',{name:'线框'}).check();
+  assert.deepEqual(await values(),['outline','standard']);
+  await multi.getByRole('radio',{name:'活力+胶囊',exact:true}).check();
+  assert.deepEqual(await values(),['outline','dynamic-capsule']);
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.deepEqual(await values(),['standard','standard']);
+  assert.equal(writes.length,0);
+  await page.unroute('**/api/file/putFile');
+  await page.route('**/api/file/putFile',async route=>{
+   const snapshot=JSON.parse(route.request().postDataBuffer().toString().match(/\{[\s\S]*\}/)[0]);
+   writes.push(snapshot);
+   await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),snapshot);
+   await route.fulfill({json:{code:0}});
+  });
+  await open(page,'行内组件');
+  await single.getByRole('radio',{name:'线框'}).check();
+  await multi.getByRole('radio',{name:'胶囊',exact:true}).check();
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.equal(writes.length,1);
+  const {version,table,singleTagStyle,multiTagStyle}=writes[0].mvOptionContentStyle;
+  assert.deepEqual([version,table,singleTagStyle,multiTagStyle],[1,'book','outline','capsule']);
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  await open(page,'行内组件');
+  assert.deepEqual([await selected(single),await selected(multi)],['outline','capsule']);
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.deepEqual([await selected(single),await selected(multi)],['standard','standard']);
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await values(),['outline','capsule']);
+  await page.evaluate(()=>content.destroy());
+  assert.deepEqual(await values(),[undefined,undefined]);
+ }finally{await page.close();}
+});
+
+test('C89: all tag shapes share preview paint, preserve role boundaries and leave note markup intact',async()=>{
+ const {page}=await fixture();
+ try{
+  const original=await page.evaluate(()=>{
+   const row=(id,markup)=>`<div class="p" data-node-id="${id}"><div contenteditable="true" id="${id}">${markup}</div></div>`;
+   const span=(types,label,extra='')=>`<span data-type="${types}" ${extra}>${label}</span>`;
+   const single=span('code text em','单级');
+   const head=span('em','标题'),core=span('em code','内容'),tail=span('em','尾部');
+   const color=span('em sub','Rd!');
+   const colored=span('em code','强调','style="background-color:var(--m-ac-rd);color:white"');
+   const editor=document.querySelector('.protyle-wysiwyg');
+   editor.innerHTML=row('c89-single',single)+row('c89-pair',head+core)+row('c89-triple',head+core+tail)+row('c89-tail',core+tail)+
+    row('c89-colored',colored+color)+row('c89-separated',head+'文字'+core)+
+    row('c89-unrelated',span('tag','原生')+span('em code count','计数')+span('code','代码'))+
+    '<div class="av">'+row('c89-av',head+core)+'</div>';
+   return editor.innerHTML;
+  });
+  const generated=page.locator('style[data-mv-badge-color-visibility]');
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('#c89-pair [data-type="em code"]')).borderLeftStyle==='solid');
+  const rules=await generated.textContent();
+  await page.addStyleTag({content:'#c89-unrelated span { transition: none !important; }'});
+  await open(page,'行内组件');
+  const paint=element=>{
+   const s=getComputedStyle(element),after=getComputedStyle(element,'::after');
+   return {bg:s.backgroundColor,fg:s.color,shadow:s.boxShadow,frame:s.borderTopColor,seam:after.content,
+    angle:after.clipPath,radius:[s.borderTopLeftRadius,s.borderTopRightRadius]};
+  };
+  const root=page.locator('html');
+  for(const mode of ['light','dark']){
+   await root.evaluate((html,value)=>html.dataset.themeMode=value,mode);
+   for(const palette of await page.evaluate(()=>options.map(option=>option.id))){
+    await page.evaluate(id=>controller.select(options.find(option=>option.id===id),false),palette);
+    const surface=await page.locator('.mv-content-settings').evaluate(dialog=>getComputedStyle(dialog).backgroundColor);
+    const unrelated=page.locator('#c89-unrelated span,#c89-av span,#c89-separated span:first-child');
+    const before=await unrelated.evaluateAll(elements=>elements.map(element=>getComputedStyle(element).backgroundColor));
+    for(const style of ['standard','outline']){
+     await page.locator(`input[name="singleTagStyle"][value="${style}"]`).check();
+     const single=await page.locator('#c89-single span').evaluate(paint);
+     assert.deepEqual(single,await page.locator(`[data-mv-single-tag-demo="${style}"] > span`).evaluate(paint));
+     const colored=await page.locator('#c89-colored span').first().evaluate(paint);
+     const border=style==='outline';
+     assert.equal(single.bg==='rgba(0, 0, 0, 0)',border);
+     const contrast=headerContrast(single.fg,single.bg,surface);
+     assert(contrast>=4.5, `${mode}/${palette}/${style}: text contrast ${contrast.toFixed(2)}`);
+     assert.equal(colored.shadow==='none',!border);
+     assert.equal(colored.fg==='rgb(255, 255, 255)',!border);
+    }
+    for(const style of ['standard','capsule','dynamic','dynamic-capsule']){
+     await page.locator(`input[name="multiTagStyle"][value="${style}"]`).check();
+     const pair=page.locator('#c89-pair span');
+     const [head,core]=[await pair.nth(0).evaluate(paint),await pair.nth(1).evaluate(paint)];
+     const demo=page.locator(`[data-mv-multi-tag-demo="${style}"] > span`);
+     assert.deepEqual(await demo.nth(0).evaluate(paint),head);
+     assert.deepEqual(await demo.nth(1).evaluate(paint),core);
+     assert.equal(core.frame==='rgba(0, 0, 0, 0)',style.includes('capsule'));
+     assert.equal(head.seam==='""',style.startsWith('dynamic'));
+     assert.deepEqual(core.radius,['0px','5px']);
+     assert.deepEqual((await page.locator('#c89-triple span').nth(1).evaluate(paint)).radius,['0px','0px']);
+     const trailing=await page.locator('#c89-tail span').last().evaluate(paint);
+     assert.equal(trailing.seam,head.seam);
+     assert.notEqual(trailing.angle,head.angle);
+    }
+    assert.deepEqual(await unrelated.evaluateAll(elements=>elements.map(element=>getComputedStyle(element).backgroundColor)),before);
+   }
+  }
+  assert.equal(await generated.textContent(),rules);
+  assert.equal(await page.locator('.protyle-wysiwyg').evaluate(editor=>editor.innerHTML),original);
+  assert.equal(await page.locator('#c89-colored span').last().evaluate(color=>color.getBoundingClientRect().width),6);
+ }finally{await page.close();}
+});
+
+const listStyles=['outline-a','outline-b','outline-c','emphasis-a','emphasis-b','emphasis-c','standard'];
+
+test('C90: ordered-list styles preview, cancel, save, reload and reset',async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,orderedListStyle:['outline-a'],singleTagStyle:'outline'}});
+ try{
+  const root=page.locator('html');
+  const current=()=>root.getAttribute('data-mv-content-ordered-list-style');
+  assert.equal(normalizeContentStyle({version:1}).orderedListStyle,'standard');
+  for(const style of listStyles)assert.equal(normalizeContentStyle({orderedListStyle:style}).orderedListStyle,style);
+  await open(page,'块级样式');
+  const choices=page.getByRole('group',{name:'有序列表编号样式'});
+  assert.deepEqual(await choices.locator('input').evaluateAll(inputs=>inputs.map(input=>input.value)),listStyles);
+  assert.equal(await current(),'standard');
+  assert(await choices.getByRole('radio',{name:'标准',exact:true}).isChecked());
+  await choices.getByRole('radio',{name:'线框A'}).check();
+  assert.equal(await current(),'outline-a');
+  await page.keyboard.press('Escape');
+  assert.equal(await current(),'standard');
+  assert.equal(writes.length,0);
+
+  await page.unroute('**/api/file/putFile');
+  await page.route('**/api/file/putFile',async route=>{
+   const snapshot=JSON.parse(route.request().postDataBuffer().toString().match(/\{[\s\S]*\}/)[0]);
+   writes.push(snapshot);
+   await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),snapshot);
+   await route.fulfill({json:{code:0}});
+  });
+  await open(page,'块级样式');
+  await choices.getByRole('radio',{name:'强调B'}).check();
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.deepEqual(writes.map(({mvOptionContentStyle:s})=>[s.version,s.orderedListStyle,s.singleTagStyle]),[[1,'emphasis-b','outline']]);
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  assert.equal(await current(),'emphasis-b');
+  await open(page,'块级样式');
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert(await choices.getByRole('radio',{name:'标准',exact:true}).isChecked());
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(await current(),'emphasis-b');
+  await page.evaluate(()=>content.destroy());
+  assert.equal(await current(),null);
+ }finally{await page.close();}
+});
+
+test('C90: all marker shapes share sample paint and preserve nested lists, numbering and native actions',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.evaluate(()=>{
+   const list=(id,subtype,items)=>`<div class="list" data-type="NodeList" data-node-id="${id}" data-subtype="${subtype}">${items}</div>`;
+   const item=(id,subtype,number,descendants='')=>`<div class="li" data-type="NodeListItem" data-node-id="${id}" data-subtype="${subtype}" data-marker="${number}">
+      <div id="${id}" class="protyle-action protyle-action--${subtype==='o'?'order':'task'}" contenteditable="false" draggable="true">${number}</div>
+      <div class="p" data-node-id="${id}-p"><div contenteditable="true">列表项目</div></div>${descendants}</div>`;
+   const editor=document.querySelector('.protyle-wysiwyg');
+   editor.insertAdjacentHTML('afterbegin',list('c90-top','o',item('c90-first','o','9.',list('c90-inner','o',item('c90-nested','o','1.')))+item('c90-second','o','10.'))+
+    list('c90-task-list','t',item('c90-task','t','',list('c90-under-task','o',item('c90-task-nested','o','1.'))))+
+    '<div custom-f="card">'+list('c90-card-list','o',item('c90-card','o','1.'))+'</div>'+
+    '<div class="av">'+list('c90-av-list','o',item('c90-av','o','1.'))+'</div>'+
+    '<div class="hr"></div>'+list('c90-columns','o',item('c90-column','o','1.')));
+   editor.insertAdjacentHTML('afterend','<div class="b3-typography"><ol reversed start="12"><li id="c90-html">项目<ol><li id="c90-html-nested">嵌套</li></ol></li><li value="8">项目</li></ol></div>');
+   window.c90Action=document.getElementById('c90-first');
+   window.c90Clicks=0;
+   window.c90Action.addEventListener('click',()=>window.c90Clicks++);
+  });
+  await page.addStyleTag({content:'.protyle-wysiwyg .li {position:relative;padding-inline-start:34px}.protyle-wysiwyg .li>.protyle-action {position:absolute;inset-inline-start:0;top:0;width:34px;height:28px;display:grid;place-items:center}'});
+  const first=page.locator('#c90-first');
+  const preview=page.locator('#c90-html');
+  const marker=el=>{
+   const own=getComputedStyle(el), badge=getComputedStyle(el,'::before');
+   return {content:badge.content,color:badge.color,bg:badge.backgroundColor,border:badge.borderTopColor,radius:badge.borderRadius,
+    textColor:own.color,marker:getComputedStyle(el,'::marker').content};
+  };
+  const look=({color,bg,border,radius})=>({color,bg,border,radius});
+  const normal=await first.evaluate(marker);
+  const hitbox=await first.boundingBox();
+  await first.click();
+  await open(page,'块级样式');
+  for(const mode of ['light','dark']){
+   await page.locator('html').evaluate((root,value)=>root.dataset.themeMode=value,mode);
+   const outlineColors=new Set(),emphasisColors=new Set();
+   for(const palette of await page.evaluate(()=>options.map(option=>option.id))){
+    await page.evaluate(id=>controller.select(options.find(option=>option.id===id),false),palette);
+    const surface=await page.locator('.mv-content-settings').evaluate(dialog=>getComputedStyle(dialog).backgroundColor);
+    const theme=await page.evaluate(()=>{
+     const probe=document.createElement('span');
+     document.body.append(probe);
+     const colors=Object.fromEntries(Object.entries({
+      standard:'--ac-t2',outline:'--m-ui-action-fg',edge:'--m-control-content-edge',
+      accent:'--m-theme2-background',
+     }).map(([role,token])=>{
+      probe.style.color=`var(${token})`;
+      return [role,getComputedStyle(probe).color];
+     }));
+     probe.remove();
+     return colors;
+    });
+    const shapes=new Set();
+    for(const style of listStyles){
+     await page.locator(`input[name="orderedListStyle"][value="${style}"]`).check();
+     const rendered=await first.evaluate(marker);
+     const sample=await page.locator(`[data-mv-order-demo="${style}"] > span`).first().evaluate(marker);
+     if(style==='standard'){
+      assert.equal(rendered.content,normal.content);
+      assert.equal(sample.content,'"1."');
+      assert.equal(sample.color,theme.standard);
+      assert.equal(rendered.textColor,theme.standard);
+      assert.equal(await first.getAttribute('data-mv-order-number'),null);
+      assert.deepEqual(await preview.evaluate(el=>{
+       const marker=getComputedStyle(el,'::marker');
+       return [marker.content,marker.color];
+      }),['normal',theme.standard]);
+      continue;
+     }
+     assert.match(rendered.content,/^"9"/);
+     assert.match((await page.locator('#c90-second').evaluate(marker)).content,/^"10"/);
+     assert.deepEqual(look(rendered),look(sample));
+     assert.equal(rendered.bg==='rgba(0, 0, 0, 0)',style.startsWith('outline'));
+     if(style.startsWith('outline')){
+      assert.equal(rendered.color,theme.outline);
+      assert.equal(rendered.border,theme.edge);
+      outlineColors.add(rendered.border);
+     }else{
+      assert.equal(rendered.color,'rgb(255, 255, 255)',`${palette}/${mode}/${style}: white digits`);
+      const accent=channels(theme.accent);
+      const strength=Math.max(...channels(rendered.bg))/Math.max(...accent);
+      assertTint(rendered.bg,theme.accent,'rgb(0, 0, 0)',strength);
+      if(colorContrast([255,255,255],accent)>=4.55)assert.equal(rendered.bg,theme.accent);
+      emphasisColors.add(rendered.bg);
+     }
+     assert(headerContrast(rendered.color,rendered.bg,surface)>=4.5);
+     shapes.add(rendered.radius);
+     const html=await preview.evaluate(marker);
+     assert.deepEqual(look(rendered),look(html));
+     assert.match(html.content,/counter\(list-item\)/);
+     assert.equal(html.marker,'""');
+    }
+    assert.equal(shapes.size,3);
+   }
+   assert(outlineColors.size>1,`${mode}: palette switches update the outline`);
+   assert(emphasisColors.size>1,`${mode}: palette switches update the fill`);
+  }
+  // CSS shaping leaves the original target and hit area available.
+  await page.locator('input[name="orderedListStyle"][value="emphasis-c"]').check();
+  assert(await first.evaluate(el=>el===window.c90Action && el.draggable && el.textContent==='9.'));
+  assert.deepEqual(await first.boundingBox(),hitbox);
+  for(const id of ['c90-nested','c90-task-nested','c90-task','c90-av','c90-card','c90-column','c90-html-nested']){
+   assert.equal((await page.locator('#'+id).evaluate(marker)).content,'none',id);
+  }
+  await page.evaluate(()=>{
+   const query=document.querySelectorAll.bind(document);
+   window.c90Scans=0;
+   document.querySelectorAll=selector=>{
+    if(selector.includes('.protyle-action--order'))window.c90Scans++;
+    return query(selector);
+   };
+  });
+  await page.locator('input[name="orderedListStyle"][value="outline-a"]').check();
+  await first.evaluate(action=>action.firstChild.data='2048.');
+  await page.waitForFunction(()=>document.getElementById('c90-first').getAttribute('data-mv-order-number')==='2048');
+  assert.match((await first.evaluate(marker)).content,/^"2048"/);
+  await first.evaluate(action=>action.parentElement.setAttribute('data-subtype','u'));
+  await page.waitForFunction(()=>!document.getElementById('c90-first').hasAttribute('data-mv-order-number'));
+  await first.evaluate(action=>action.parentElement.setAttribute('data-subtype','o'));
+  await page.waitForFunction(()=>document.getElementById('c90-first').getAttribute('data-mv-order-number')==='2048');
+  await first.evaluate(action=>{
+   window.c90List=action.parentElement.parentElement;
+   action.parentElement.remove();
+  });
+  await page.waitForFunction(()=>!window.c90Action.hasAttribute('data-mv-order-number'));
+  await page.evaluate(()=>window.c90List.prepend(window.c90Action.parentElement));
+  await page.waitForFunction(()=>document.getElementById('c90-first').hasAttribute('data-mv-order-number'));
+  assert.equal(await page.evaluate(()=>window.c90Scans),0,'local updates and another decoration style do not rescan the document');
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  await first.click();
+  assert.equal(await page.evaluate(()=>window.c90Clicks),2);
+  assert.equal(await first.getAttribute('data-mv-order-number'),null);
+  assert.equal(await first.textContent(),'2048.');
+ }finally{await page.close();}
+});
+
+test('C90: list text follows the theme with contrast on the ordinary and table-list surfaces',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.evaluate(()=>{
+   const item=(id,content,nested='')=>`<div class="li" data-type="NodeListItem" data-node-id="${id}"><div class="p" data-node-id="${id}-p"><div contenteditable="true" id="${id}">${content}</div></div>${nested}</div>`;
+   const list=(id,kind,content,attr='')=>`<div class="list" data-type="NodeList" data-subtype="${kind}" data-node-id="${id}" ${attr}>${content}</div>`;
+   const editor=document.querySelector('.protyle-wysiwyg');
+   editor.insertAdjacentHTML('afterbegin',
+    list('ink-ordered','o',item('ink-first','一级列表 <span id="ink-explicit" style="color:rgb(209, 43, 95)">显式颜色</span>',
+     list('ink-nested','u',item('ink-child','嵌套列表'))))+
+    list('ink-task-list','t',item('ink-task','任务列表'))+
+    list('ink-table','o',item('ink-header','列表表头')+item('ink-row','列表正文'),'custom-f="bg"')+
+    '<div class="av">'+list('ink-db','o',item('ink-excluded','数据库'))+'</div>');
+   editor.insertAdjacentHTML('afterend','<div class="b3-typography"><ol><li id="ink-html">一级列表<ul><li><p id="ink-html-child">嵌套列表</p></li></ul></li></ol></div>');
+  });
+  await open(page,'块级样式');
+  const o=page.locator('html');
+  for(const mode of ['light','dark']){
+   const paints=new Set();
+   await o.evaluate((root,value)=>root.dataset.themeMode=value,mode);
+   for(const palette of await page.evaluate(()=>options.map(option=>option.id))){
+    await page.evaluate(id=>controller.select(options.find(option=>option.id===id),false),palette);
+    const paint=await page.evaluate(()=>{
+     const color=id=>getComputedStyle(document.getElementById(id)).color;
+     const sample=document.querySelector('[data-mv-order-demo="standard"] > span');
+     const header=document.getElementById('ink-header');
+     const probe=document.createElement('span');
+     document.body.append(probe);
+     probe.style.color='var(--m-d-bc)';
+     const surface=getComputedStyle(probe).color;
+     probe.remove();
+     return {
+      normal:['ink-first','ink-child','ink-task','ink-html','ink-html-child','ink-row'].map(color),
+      sample:getComputedStyle(sample).color,
+      dialog:getComputedStyle(sample.closest('.mv-content-settings')).backgroundColor,
+      header:color('ink-header'),headerBg:getComputedStyle(header.closest('.li')).backgroundColor,
+      explicit:color('ink-explicit'),excluded:color('ink-excluded'),
+      docInk:getComputedStyle(document.querySelector('.protyle-wysiwyg > .p > div')).color,surface,
+     };
+    });
+    assert(headerContrast(paint.header,paint.headerBg,paint.surface)>=4.5,`${palette}/${mode}: table-list header contrast`);
+    assert(paint.normal.every(ink=>ink===paint.sample),`${palette}/${mode}: list items and settings sample use the same foreground`);
+    assert(colorContrast(channels(paint.sample),channels(paint.surface))>=4.5);
+    assert(colorContrast(channels(paint.sample),channels(paint.dialog))>=4.5);
+    assert.equal(paint.explicit,'rgb(209, 43, 95)');
+    assert.equal(paint.excluded,paint.docInk,'database text keeps its own paragraph foreground');
+    paints.add(paint.sample);
+   }
+   assert(paints.size>1,`${mode}: list text changes with the palette`);
+  }
+ }finally{await page.close();}
+});
+
+test('C88: all seven table shapes render in both modes while preserving explicit formatting and editing',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.locator('.table').evaluate(block=>{
+   const table=block.querySelector('table');
+   table.tHead.rows[0].cells[1].style='background-color:rgb(120, 30, 150); color:rgb(250, 240, 245); text-align:right';
+   table.tHead.rows[0].style.height='42px';
+   table.style.width='691px';
+   block.setAttribute('colgroup','240px|250px|201px');
+   block.insertAdjacentHTML('afterend','<div data-av-type="table"><table id="c88-database"><thead><tr><th>Database</th></tr></thead></table></div>');
+  });
+  for(const mode of ['light','dark']){
+   await page.locator('html').evaluate((html,value)=>html.dataset.themeMode=value,mode);
+   for(const id of await page.evaluate(()=>options.map(option=>option.id))){
+    await page.evaluate(id=>controller.select(options.find(option=>option.id===id),false),id);
+    const shapes=await page.evaluate(()=>{
+     const root=document.documentElement,block=document.querySelector('.protyle-wysiwyg > .table'),table=block.querySelector('table');
+     const head=table.tHead.rows[0].cells[0], [first,second]=Array.from(table.tBodies[0].rows,row=>row.cells[0]);
+     return Object.fromEntries(['theme','book','simple','modern','flat','contrast','three-line'].map(preset=>{
+      root.dataset.mvContentTable=preset;
+      const t=getComputedStyle(table), h=getComputedStyle(head), body=getComputedStyle(first), stripe=getComputedStyle(second);
+      const author=getComputedStyle(table.tHead.rows[0].cells[1]), db=getComputedStyle(document.querySelector('#c88-database th'));
+      return [preset, {table:[t.borderTopWidth,t.borderBottomWidth,t.borderLeftWidth,t.borderCollapse],head:[h.borderBottomWidth,h.backgroundColor,h.color,h.borderTopLeftRadius],
+       body:[body.borderRightWidth,body.borderBottomWidth,body.borderRightColor,body.backgroundColor,body.fontFamily],stripe:stripe.backgroundColor,
+       surface:t.backgroundColor,width:table.getBoundingClientRect().width,height:table.tHead.rows[0].getBoundingClientRect().height,overflow:getComputedStyle(block).overflowX,
+       author:[author.backgroundColor,author.color,author.textAlign],db:[db.backgroundColor,db.borderBottomWidth]}];
+     }));
+    });
+    assert.deepEqual(shapes.book.table,['2px','2px','2px','collapse']);
+    assert(shapes.book.body[4].includes('Times New Roman'));
+    assert.deepEqual(shapes.simple.table,['1px','1px','1px','collapse']);
+    assert.notEqual(shapes.book.body[2],shapes.simple.body[2]);
+    assert.equal(shapes.modern.table[3],'separate');
+    assert.equal(shapes.modern.body[0],'1px');
+    assert.notEqual(shapes.modern.body[3],shapes.modern.stripe);
+    assert.equal(shapes.flat.table[3],'separate');
+    assert.equal(shapes.flat.body[0],'0px');
+    assert.notEqual(shapes.flat.body[3],shapes.flat.stripe);
+    assert.notEqual(shapes.modern.head[1],shapes.flat.head[1]);
+    assert(headerContrast(shapes.theme.head[2],shapes.theme.head[1],shapes.theme.surface)>=4.5,`${id}/${mode}: theme header contrast`);
+    assert(colorContrast(channels(shapes.contrast.head[1]),channels(shapes.contrast.head[2]))>=4.5,`${id}/${mode}: contrast header`);
+    assert.deepEqual(shapes['three-line'].table,['2px','2px','0px','collapse']);
+    assert.equal(shapes['three-line'].head[0],'1px');
+    assert.deepEqual(shapes['three-line'].body.slice(0,2),['0px','0px']);
+    for(const shape of Object.values(shapes)){
+     assert.deepEqual(shape.author,['rgb(120, 30, 150)','rgb(250, 240, 245)','right']);
+     assert.deepEqual(shape.db,shapes.theme.db);
+     assert.equal(shape.width,691);
+     assert.equal(shape.height,42);
+     assert.equal(shape.overflow,'auto');
+    }
+   }
+  }
+  const cell=page.locator('.table td [contenteditable]');
+  await cell.fill('保留编辑');
+  assert.equal(await cell.innerText(),'保留编辑');
+ }finally{await page.close();}
+});
+
+test('C94: keycap and counter textures preview, save and restore independently',async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,keycapStyle:'flat-inverse',counterStyle:'invalid'}});
+ try{
+  const keyboard=page.getByLabel('键帽质感',{exact:true});
+  const counter=page.getByLabel('计数任务质感',{exact:true});
+  const labels=['扁平','扁平_反转','立体','立体_反转'];
+  const preferences=()=>page.locator('html').evaluate(root=>[
+   root.getAttribute('data-mv-content-keycap-style'),root.getAttribute('data-mv-content-counter-style')
+  ]);
+  for(const key of ['keycapStyle','counterStyle']){
+   for(const value of [null,undefined,['flat'],'constructor','bad'])assert.equal(normalizeContentStyle({[key]:value})[key],'raised');
+  }
+  await open(page,'行内组件');
+  for(const setting of [keyboard,counter])assert.deepEqual(await setting.locator('option').allTextContents(),labels);
+  assert.deepEqual(await preferences(),['flat-inverse','raised']);
+  await counter.selectOption('flat');
+  assert.deepEqual(await preferences(),['flat-inverse','flat']);
+  await keyboard.selectOption('raised-inverse');
+  assert.deepEqual(await preferences(),['raised-inverse','flat']);
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.deepEqual(await preferences(),['flat-inverse','raised']);
+  assert.equal(writes.length,0);
+  await page.unroute('**/api/file/putFile');
+  await page.route('**/api/file/putFile',async route=>{
+   const snapshot=JSON.parse(route.request().postDataBuffer().toString().match(/\{[\s\S]*\}/)[0]);
+   writes.push(snapshot);
+   await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),snapshot);
+   await route.fulfill({json:{code:0}});
+  });
+  await open(page,'行内组件');
+  await counter.selectOption('raised-inverse');
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.deepEqual(writes.map(({mvOptionContentStyle:s})=>[s.version,s.keycapStyle,s.counterStyle]),[[1,'flat-inverse','raised-inverse']]);
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  await open(page,'行内组件');
+  assert.deepEqual([await keyboard.inputValue(),await counter.inputValue()],['flat-inverse','raised-inverse']);
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.deepEqual(await preferences(),['raised','raised']);
+  await page.keyboard.press('Escape');
+  assert.deepEqual(await preferences(),['flat-inverse','raised-inverse']);
+  await page.evaluate(()=>content.destroy());
+  assert.deepEqual(await preferences(),[null,null]);
+ }finally{await page.close();}
+});
+
+test('C94: four textures are distinct and readable in both modes without replacing counter colors',async()=>{
+ const {page}=await fixture();
+ try{
+  const original=await page.locator('.protyle-wysiwyg').evaluate(editor=>{
+   editor.insertAdjacentHTML('afterbegin',`<div class="p" data-node-id="c94" data-type="NodeParagraph"><div contenteditable="true">
+    <span id="c94-key" data-type="kbd">Ctrl</span> <kbd id="c94-html-key">Shift</kbd>
+    <span id="c94-button" data-type="em count">+[3]</span><span id="c94-label" data-type="em code count">待处理</span>
+    <span id="c94-regular" data-type="em code count" style="--mv-vlook-count-fg:#102030">常规</span>
+    <span id="c94-emphasis" data-type="em code count" style="--mv-vlook-count-fg:#fff; --mv-vlook-count-bg:#a02032">强调</span>
+    <span id="c94-old" data-type="em code count" style="--theme-wzline-count-nameBgcolor:#294c82">已保存色号</span>
+    <span id="c94-legacy" class="vk-todo"><button type="button" custom-codelabel-todo-count="2">旧计数</button></span>
+    <span data-type="code" id="c94-code">inline code</span>
+   </div></div>`);
+   return editor.firstElementChild.innerHTML;
+  });
+  await open(page,'行内组件');
+  assert(await page.locator('.mv-keycap-settings__sample kbd').first().isVisible());
+  assert(await page.locator('.mv-counter-settings__sample [data-type~="count"]').first().isVisible());
+  const swatches=new Set();
+  for(const palette of await page.evaluate(()=>options.map(option=>option.id))){
+   await page.evaluate(id=>controller.select(options.find(o=>o.id===id),false),palette);
+   const modes=await page.evaluate(()=>{
+    const root=document.documentElement;
+    const paint=selector=>{
+     const s=getComputedStyle(document.querySelector(selector));
+     return {ink:s.color,bg:s.backgroundColor,image:s.backgroundImage,edge:s.borderTopColor,bottom:s.borderBottomColor,shadow:s.boxShadow,width:s.borderTopWidth};
+    };
+    const selectors={key:'#c94-key',htmlKey:'#c94-html-key',keySample:'.mv-keycap-settings__sample kbd',
+     button:'#c94-button',label:'#c94-label',counterSample:'.mv-counter-settings__sample [data-type~="count"]:not([data-type~="code"])',
+     regular:'#c94-regular',emphasis:'#c94-emphasis',old:'#c94-old',legacy:'#c94-legacy button',code:'#c94-code'};
+    return Object.fromEntries(['light','dark'].map(mode=>{
+     root.dataset.themeMode=mode;
+     const styles=Object.fromEntries(['flat','flat-inverse','raised','raised-inverse'].map(value=>{
+      root.dataset.mvContentKeycapStyle=value;
+      root.dataset.mvContentCounterStyle=value;
+      return [value,Object.fromEntries(Object.entries(selectors).map(([name,selector])=>[name,paint(selector)]))];
+     }));
+     root.dataset.mvContentKeycapStyle='raised-inverse';
+     root.dataset.mvContentCounterStyle='flat';
+     return [mode,{styles,independent:{key:paint(selectors.key),button:paint(selectors.button)}}];
+    }));
+   });
+   for(const [mode,{styles,independent}] of Object.entries(modes)){
+    assert.deepEqual(independent.key,styles['raised-inverse'].key);
+    assert.deepEqual(independent.button,styles.flat.button);
+    for(const [value,shape] of Object.entries(styles)){
+     assert.deepEqual(shape.key,shape.htmlKey);
+     assert.deepEqual(shape.key,shape.keySample);
+     assert.deepEqual(shape.button,shape.counterSample);
+     assert.deepEqual(shape.button,shape.label);
+     assert.deepEqual(shape.code,styles.flat.code);
+     assert.equal(shape.legacy.bg,shape.button.bg);
+     assert.equal(shape.emphasis.bg,'rgb(160, 32, 50)');
+     assert.equal(shape.emphasis.ink,'rgb(255, 255, 255)');
+     assert.equal(shape.old.ink,'rgb(41, 76, 130)');
+     assert.equal(shape.regular.bg,shape.button.bg);
+     assert.notEqual(shape.regular.ink,shape.button.ink);
+     for(const cap of [shape.key,shape.button,shape.regular]){
+      assert(colorContrast(channels(cap.ink),channels(cap.bg))>=4.5,`${palette}/${mode}/${value}: readable keycaps`);
+      assert.equal(cap.width,'2px');
+     }
+     const raised=value.startsWith('raised');
+     for(const cap of [shape.key,shape.button,shape.emphasis]){
+      assert.equal(cap.shadow==='none',!raised);
+      assert.equal(cap.edge===cap.bottom,!raised);
+      assert.equal(cap.image==='none',!raised);
+     }
+    }
+    assert.notEqual(styles.raised.key.bg,styles['raised-inverse'].key.bg);
+    assert.equal(styles.flat.key.bg,styles.raised.key.bg);
+    assert.equal(styles['flat-inverse'].key.bg,styles['raised-inverse'].key.bg);
+   }
+   for(const kind of ['key','button']){
+    assert(channels(modes.light.styles.flat[kind].bg).every(channel=>channel>220));
+    assert(channels(modes.dark.styles['flat-inverse'][kind].bg).every(channel=>channel>220));
+    assert(channels(modes.dark.styles.flat[kind].bg).every(channel=>channel<80));
+    assert(channels(modes.light.styles['flat-inverse'][kind].bg).every(channel=>channel<80));
+   }
+   swatches.add(modes.light.styles.flat.key.bg);
+  }
+  assert(swatches.size>1,'keycap surfaces follow the palette');
+  assert.equal(await page.locator('[data-node-id="c94"]').innerHTML(),original);
+ }finally{await page.close();}
+});
+
+test('C93: table width previews and persists independently from table style',async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,table:'book'}});
+ try{
+  await page.addStyleTag({content:'.mv-table-settings__sample { display: flex; flex-direction: column; }'});
+  const width=page.getByLabel('表格宽度',{exact:true});
+  const style=page.getByLabel('表格',{exact:true});
+  const sample=page.getByRole('table',{name:'表格样式示例'});
+  const root=page.locator('html');
+  const attribute='data-mv-content-table-width';
+  for(const value of [undefined,null,['full'],'constructor','100%'])assert.equal(normalizeContentStyle({tableWidth:value}).tableWidth,'auto');
+  assert.equal(normalizeContentStyle({tableWidth:'full'}).tableWidth,'full');
+  await open(page,'块级样式');
+  assert.deepEqual(await width.locator('option').allTextContents(),['根据内容自适应','左右顶边（100%）']);
+  assert.equal(await width.inputValue(),'auto');
+  const sizes=()=>sample.evaluate(table=>[table.getBoundingClientRect().width,table.parentElement.clientWidth]);
+  const [auto,available]=await sizes();
+  assert(auto<available);
+  await width.selectOption('full');
+  assert.equal(await root.getAttribute(attribute),'full');
+  assert.deepEqual(await sizes(),[available,available]);
+  assert.equal(await style.inputValue(),'book');
+  await style.selectOption('modern');
+  assert.equal(await width.inputValue(),'full');
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(await root.getAttribute(attribute),'auto');
+  assert.equal(writes.length,0);
+  await page.unroute('**/api/file/putFile');
+  await page.route('**/api/file/putFile',async route=>{
+   const snapshot=JSON.parse(route.request().postDataBuffer().toString().match(/\{[\s\S]*\}/)[0]);
+   writes.push(snapshot);
+   await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),snapshot);
+   await route.fulfill({json:{code:0}});
+  });
+  await open(page,'块级样式');
+  await width.selectOption('full');
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.deepEqual(writes.map(({mvOptionContentStyle:s})=>[s.version,s.tableWidth,s.table]),[[1,'full','book']]);
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  await open(page,'块级样式');
+  assert.equal(await width.inputValue(),'full');
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.equal(await width.inputValue(),'auto');
+  await page.keyboard.press('Escape');
+  assert.equal(await root.getAttribute(attribute),'full');
+  await page.evaluate(()=>content.destroy());
+  assert.equal(await root.getAttribute(attribute),null);
+ }finally{await page.close();}
+});
+
+test('C93: native and rendered tables fit content or align to both edges while preserving manual sizes and local overflow',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.evaluate(()=>{
+   const columns='<colgroup><col style="min-width:60px"><col style="min-width:60px"></colgroup>';
+   const row=(text,style='')=>`<table ${style}>${columns}<tbody><tr><td><div contenteditable="true">${text}</div></td><td>Item</td></tr></tbody></table>`;
+   const native=(id,table)=>`<div id="${id}" class="table" data-type="NodeTable" data-node-id="${id}" colgroup="min-width: 60px;|min-width: 60px;"><div class="c93-scroll">${table}</div></div>`;
+   document.querySelector('.protyle-wysiwyg').insertAdjacentHTML('afterbegin',
+    native('c93-short',row('Short'))+native('c93-medium',row('A wider column of content'))+
+    native('c93-long',row('UnbrokenTableCell'.repeat(18)))+
+    native('c93-inline',row('Manual','style="width: 144px"'))+
+    native('c93-fixed',row('Wide').replace('min-width:60px','min-width:420px'))+
+    `<div id="c93-preview" class="b3-typography">${row('Preview')}</div>`+
+    `<div id="c93-database" class="av">${row('Database')}</div>`+
+    `<div id="c93-html" data-type="NodeHTMLBlock">${row('HTML block')}</div>`);
+  });
+  await page.addStyleTag({content:`
+   .c93-scroll { overflow-x: auto; }
+   .protyle-wysiwyg [data-node-id].table { padding: 4px; }
+   .protyle-wysiwyg [data-node-id].table table { display: inline-table; min-width: 0; }
+   .protyle-wysiwyg [id^="c93-"] table td { min-width: 0; }
+   #c93-preview { display: flex; flex-direction: column; }`});
+  const original=await page.locator('#c93-short').innerHTML();
+  const sizes=()=>page.evaluate(()=>Object.fromEntries(['short','medium','long','inline','fixed','preview','database','html'].map(id=>{
+   const table=document.querySelector(`#c93-${id} table`);
+   const parent=table.parentElement;
+   const rect=table.getBoundingClientRect(),container=parent.getBoundingClientRect();
+   return [id,{width:rect.width,available:parent.clientWidth,scroll:parent.scrollWidth,left:rect.left-container.left,right:container.right-rect.right}];
+  })));
+  const auto=await sizes();
+  assert(auto.short.width<auto.medium.width);
+  assert(auto.medium.width<auto.medium.available);
+  assert(auto.preview.width<auto.preview.available);
+  assert.equal(auto.short.left,0);
+  await open(page,'块级样式');
+  await page.getByLabel('表格宽度',{exact:true}).selectOption('full');
+  const full=await sizes();
+  for(const id of ['short','medium','long','preview']){
+   assert(Math.abs(full[id].width-full[id].available)<1,`${id}: fills available space`);
+   assert(Math.abs(full[id].left)<1 && Math.abs(full[id].right)<1,`${id}: both edges aligned`);
+  }
+  for(const id of ['inline','database','html'])assert.deepEqual(full[id],auto[id]);
+  await page.locator('.protyle').evaluate(editor=>editor.style.width='240px');
+  const narrow=await sizes();
+  assert.equal(narrow.short.width,narrow.short.available);
+  assert.equal(narrow.long.width,narrow.long.available);
+  assert(narrow.fixed.width>narrow.fixed.available);
+  assert.equal(narrow.fixed.scroll,Math.round(narrow.fixed.width));
+  assert.equal(await page.locator('#c93-short').innerHTML(),original);
+  assert.equal(await page.locator('#c93-fixed col').first().getAttribute('style'),'min-width:420px');
+  await page.keyboard.press('Escape');
+  const cell=page.locator('#c93-short [contenteditable]').first();
+  await cell.fill('Edit a cell');
+  assert.equal(await cell.innerText(),'Edit a cell');
+ }finally{await page.close();}
+});
+
+test('C92: tab styles use the content setting lifecycle and accept only four values',async()=>{
+ const {page,writes}=await fixture({mvOptionContentStyle:{version:1,table:'book'}});
+ try{
+  const setting=page.getByLabel('页签样式',{exact:true});
+  const root=page.locator('html');
+  const attribute='data-mv-content-tabs-style';
+  for(const value of [undefined,null,['modern'],'constructor','other'])assert.equal(normalizeContentStyle({tabsStyle:value}).tabsStyle,'standard');
+  for(const value of ['standard','modern','simple','simple-up'])assert.equal(normalizeContentStyle({tabsStyle:value}).tabsStyle,value);
+  await open(page,'块级样式');
+  assert.deepEqual(await setting.locator('option').allTextContents(),['标准','现代','简约','简约_UP']);
+  assert.equal(await setting.inputValue(),'standard');
+  await setting.selectOption('modern');
+  assert.equal(await root.getAttribute(attribute),'modern');
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(await root.getAttribute(attribute),'standard');
+  assert.equal(writes.length,0);
+  await page.unroute('**/api/file/putFile');
+  await page.route('**/api/file/putFile',async route=>{
+   const snapshot=JSON.parse(route.request().postDataBuffer().toString().match(/\{[\s\S]*\}/)[0]);
+   writes.push(snapshot);
+   await page.evaluate(value=>localStorage.setItem('content-test-config',JSON.stringify(value)),snapshot);
+   await route.fulfill({json:{code:0}});
+  });
+  await open(page,'块级样式');
+  await setting.selectOption('simple-up');
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog').waitFor({state:'detached'});
+  assert.deepEqual(writes.map(({mvOptionContentStyle:s})=>[s.version,s.tabsStyle,s.table]),[[1,'simple-up','book']]);
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  await open(page,'块级样式');
+  assert.equal(await setting.inputValue(),'simple-up');
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.equal(await setting.inputValue(),'standard');
+  await page.keyboard.press('Escape');
+  assert.equal(await root.getAttribute(attribute),'simple-up');
+  await page.evaluate(()=>content.destroy());
+  assert.equal(await root.getAttribute(attribute),null);
+ }finally{await page.close();}
+});
+
+test('C92: native tab groups and previews share four palette-aware shapes without styling host and embedded tabs',async()=>{
+ const {page}=await fixture();
+ try{
+  await page.evaluate(()=>{
+   const group=document.querySelector('.protyle-wysiwyg > .tabs');
+   group.dataset.type='NodeTabs';
+   group.dataset.tabsReady='true';
+   group.dataset.tabsOrientation='horizontal';
+   const preview=group.cloneNode(true);
+   const wrapper=document.createElement('div');
+   wrapper.className='b3-typography';
+   preview.id='c92-html-preview';
+   wrapper.append(preview);
+   group.after(wrapper);
+   for(const [id,attributes] of [['c92-database','class="av"'],['c92-html','data-type="NodeHTMLBlock"']]){
+    group.insertAdjacentHTML('afterend',`<div ${attributes}><div id="${id}" class="tabs">${group.firstElementChild.outerHTML}</div></div>`);
+   }
+  });
+  await page.addStyleTag({content:`
+   :is(.protyle-wysiwyg,.b3-typography) .tabs-header { display: none; }
+   :is(.protyle-wysiwyg,.b3-typography) .tabs[data-tabs-ready="true"][data-tabs-orientation="horizontal"] > .tabs-header {
+    display: flex;
+    border-radius: 6px 6px 0 0;
+    border-color: rgb(220, 220, 220);
+   }`});
+  await open(page,'块级样式');
+  assert(await page.locator('.mv-tabs-settings__sample .tabs-header').isVisible());
+  for(const mode of ['light','dark']){
+   await page.locator('html').evaluate((html,value)=>html.dataset.themeMode=value,mode);
+   const paletteEdges=new Set();
+   for(const id of await page.evaluate(()=>options.map(o=>o.id))){
+    await page.evaluate(id=>controller.select(options.find(o=>o.id===id),false),id);
+    const appearances=await page.evaluate(()=>{
+     const root=document.documentElement;
+     const group=selector=>{
+      const strip=document.querySelector(`${selector} > .tabs-header`);
+      const header=getComputedStyle(strip);
+      const tab=el=>{
+       const style=getComputedStyle(el);
+       return {bg:style.backgroundColor,ink:style.color,radius:style.borderRadius,edge:style.borderTopColor,mark:style.boxShadow};
+      };
+      return {strip:[header.backgroundColor,header.backgroundImage,header.borderRadius,header.borderBottomColor],
+       selected:tab(strip.querySelector('[aria-selected="true"]')),
+       idle:tab(strip.querySelector('[aria-selected="false"]:not([data-mv-tab-demo-hover])'))};
+     };
+     return Object.fromEntries(['standard','modern','simple','simple-up'].map(style=>{
+      root.dataset.mvContentTabsStyle=style;
+      const body=group('.protyle-wysiwyg > .tabs');
+      const hover=getComputedStyle(document.querySelector('[data-mv-tab-demo-hover]'));
+      return [style,{body,sample:group('.mv-tabs-settings__sample > .tabs'),preview:group('#c92-html-preview'),
+       hover:[hover.color,hover.backgroundColor],host:getComputedStyle(document.querySelector('#host-tab')).backgroundColor,
+       excluded:[group('#c92-database'),group('#c92-html')]}];
+     }));
+    });
+    for(const [style,{body,sample,preview,hover,host,excluded}] of Object.entries(appearances)){
+     assert.deepEqual(sample,body);
+     assert.deepEqual(preview,body);
+     assert.equal(host,appearances.standard.host);
+     assert.deepEqual(excluded,appearances.standard.excluded);
+     assert(colorContrast(channels(body.selected.ink),channels(body.selected.bg))>=4.5,`${id}/${mode}/${style}: selected contrast`);
+     assert(colorContrast(channels(hover[0]),channels(hover[1]))>=4.5,`${id}/${mode}/${style}: hover contrast`);
+     if(style==='standard')assert(colorContrast(channels(body.idle.ink),channels(body.idle.bg))>=4.5,`${id}/${mode}: idle contrast`);
+    }
+    const {standard,modern,simple,'simple-up':up}=appearances;
+    assert.notEqual(standard.body.selected.edge,'rgba(0, 0, 0, 0)');
+    assert.equal(standard.body.selected.mark,'none');
+    assert.notEqual(modern.body.strip[2],standard.body.strip[2]);
+    assert.equal(new Set(modern.body.selected.radius.split(' ')).size,1);
+    assert.equal(simple.body.selected.radius,'0px');
+    assert.match(simple.body.selected.mark,/0px -3px 0px 0px inset$/);
+    assert.match(up.body.selected.mark,/0px 3px 0px 0px inset$/);
+    assert.match(up.body.strip[1],/^linear-gradient/);
+    paletteEdges.add(standard.body.selected.edge);
+   }
+   assert(paletteEdges.size>1,`${mode}: tab paint updates with the active palette`);
+  }
+ }finally{await page.close();}
+});
+
+test('C92: narrow content keeps tab scrolling, native controls and keyboard focus in every style',async()=>{
+ const {page}=await fixture();
+ try{
+  const editor=page.locator('.protyle-wysiwyg');
+  const tabs=editor.locator(':scope > .tabs > .tabs-header');
+  await tabs.evaluate(header=>header.insertAdjacentHTML('beforeend','<button class="tabs-control" type="button">+</button>'));
+  await page.locator('.protyle').evaluate(e=>e.style.width='240px');
+  const original=await editor.innerHTML();
+  for(const style of ['standard','modern','simple','simple-up']){
+   await page.locator('html').evaluate((html,value)=>html.dataset.mvContentTabsStyle=value,style);
+   const state=await tabs.evaluate(header=>{
+    const list=header.querySelector('.tabs-list');
+    const control=header.querySelector('.tabs-control');
+    return {overflow:getComputedStyle(list).overflowX,scroll:list.scrollWidth>list.clientWidth,
+     visible:control.getBoundingClientRect().right<=header.getBoundingClientRect().right,
+     selected:[...list.children].map(tab=>tab.getAttribute('aria-selected'))};
+   });
+   assert.deepEqual(state,{overflow:'auto',scroll:true,visible:true,selected:['true','false','false']});
+  }
+  const first=tabs.getByRole('button',{name:'方案一'});
+  const idle=tabs.getByRole('button',{name:'长标题 Long tab name'});
+  await first.press('Tab');
+  assert.equal(await idle.evaluate(tab=>[tab===document.activeElement,getComputedStyle(tab).outlineStyle].join(' ')),'true solid');
+  const resting=await idle.evaluate(tab=>getComputedStyle(tab).backgroundColor);
+  await idle.hover();
+  assert.notEqual(await idle.evaluate(tab=>getComputedStyle(tab).backgroundColor),resting);
+  assert.equal(await editor.innerHTML(),original);
+ }finally{await page.close();}
+});
+
 test('C45/47: 11 palettes × 2 modes constrain long content, preserve editing, explicit colors/fonts and host geometry',async()=>{
  const {page}=await fixture();
  try{
@@ -1169,7 +2853,7 @@ test('C45/47: 11 palettes × 2 modes constrain long content, preserve editing, e
    assert.equal(v.table,'auto');assert(v.tableWidth>v.tableBox);assert.equal(v.codeOverflow,'auto');assert(v.codeWide);assert.equal(v.tabsOverflow,'auto');assert(v.tabsWide);assert(v.code.length>0);
   }
  }
- await open(page);await page.getByLabel('字体组合',{exact:true}).selectOption('book');await page.getByLabel('表格',{exact:true}).selectOption('striped');
+ await open(page);await page.getByLabel('字体组合',{exact:true}).selectOption('book');await settingsTab(page,'块级样式').click();await page.getByLabel('表格',{exact:true}).selectOption('modern');
  assert.equal(await page.locator('td[style]').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 0, 0)');
  assert.equal(await page.locator('.p span[style]').evaluate(e=>getComputedStyle(e).fontFamily),'monospace');
  await page.keyboard.press('Escape');await page.locator('td [contenteditable]').fill('编辑后');assert.equal(await page.locator('td [contenteditable]').innerText(),'编辑后');

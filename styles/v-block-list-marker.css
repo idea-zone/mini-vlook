@@ -1,0 +1,124 @@
+:root {
+    --mv-list-body-ink: color-mix(in srgb, var(--m-control-content-idle-fg) 65%, var(--m-ui-action-fg));
+    --mv-order-emphasis-bg: color-mix(in srgb, var(--m-theme2-background) 45%, black);
+}
+
+.protyle-wysiwyg .li > .p:where(:not(
+    .av *, .table__cell-rich *, .mindmap-view__content *,
+    :is([custom-f~="map"], [custom-f~="kb"], [custom-f~="kbw"]) *,
+    .protyle-wysiwyg:not([custom-f~="bc"]) .hr + .list *,
+    [style*="background" i], .li[style*="background" i] *
+)) {
+    --m-para-text-color: var(--mv-list-body-ink);
+}
+
+.b3-typography :is(ol, ul) > li:where(:not(
+    .av *, .table__cell-rich *, :is(ol, ul, li)[style*="background" i], :is(ol, ul, li)[style*="background" i] *
+)) {
+    color: var(--mv-list-body-ink);
+
+    & > p {
+        --m-para-text-color: var(--mv-list-body-ink);
+    }
+}
+
+/* Ordered-list badges use the host number and leave the action hit area in place. */
+:root, [data-mv-order-demo] {
+    --mv-order-radius: .12em;
+    --mv-order-background: transparent;
+    --mv-order-ink: var(--m-ui-action-fg);
+    --mv-order-border: var(--m-control-content-edge);
+}
+
+:is(html[data-mv-content-ordered-list-style$="-b"], [data-mv-order-demo$="-b"]) {
+    --mv-order-radius: 50% .12em 50% .12em;
+}
+
+:is(html[data-mv-content-ordered-list-style$="-c"], [data-mv-order-demo$="-c"]) {
+    --mv-order-radius: 999px;
+}
+
+:is(html[data-mv-content-ordered-list-style^="emphasis-"], [data-mv-order-demo^="emphasis-"]) {
+    --mv-order-background: var(--mv-order-emphasis-bg);
+    --mv-order-ink: #fff;
+    --mv-order-border: transparent;
+}
+
+[data-mv-order-demo] {
+    display: grid;
+    line-height: 1.55;
+    color: var(--mv-list-body-ink);
+}
+
+[data-mv-order-demo] > span {
+    position: relative;
+    padding-inline-start: 1.8em;
+    --mv-order-marker-end: calc(100% - 1.45em);
+}
+
+[data-mv-order-demo="standard"] > span::before {
+    content: attr(data-mv-order-number) ".";
+    position: absolute;
+    inset-inline-start: .15em;
+    color: var(--ac-t2);
+}
+
+html[data-mv-content-ordered-list-style="standard"]
+    .b3-typography ol:not(ol *, ul *, .av *, [custom-f~="card"] *, [custom-f~="map"] *) > li::marker {
+    color: var(--ac-t2);
+}
+
+:is(
+    html[data-mv-content-ordered-list-style]:not([data-mv-content-ordered-list-style="standard"])
+    .protyle-wysiwyg .list[data-subtype="o"]:not(
+        [custom-f~="card"], [custom-f~="card"] *, [custom-f~="map"], [custom-f~="map"] *,
+        .protyle-wysiwyg:not([custom-f~="bc"]) .hr + .list
+    ) > .li > .protyle-action--order[data-mv-order-number],
+    html[data-mv-content-ordered-list-style]:not([data-mv-content-ordered-list-style="standard"])
+        .b3-typography ol:not(ol *, ul *, .av *, [custom-f~="card"] *, [custom-f~="map"] *) > li,
+    [data-mv-order-demo]:not([data-mv-order-demo="standard"]) > span
+) {
+    &.protyle-action--order {
+        color: transparent !important;
+        --mv-order-marker-end: 5px;
+        --mv-order-marker-top: 50%;
+        --mv-order-marker-translate: 0 -50%;
+
+        &:is(:hover, :focus-visible)::before {
+            box-shadow: 0 0 0 2px var(--b3-list-icon-hover);
+        }
+    }
+
+    &:is(li) {
+        position: relative;
+        --mv-order-marker-content: counter(list-item) / "";
+        --mv-order-marker-end: calc(100% + .4em);
+
+        &::marker { content: ""; }
+    }
+
+    &::before {
+        content: var(--mv-order-marker-content, attr(data-mv-order-number) / "");
+        position: absolute;
+        z-index: 1;
+        inset-block-start: var(--mv-order-marker-top, .18em);
+        inset-inline-end: var(--mv-order-marker-end);
+        translate: var(--mv-order-marker-translate, none);
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        min-inline-size: 1.42em;
+        block-size: 1.42em;
+        padding-inline: .19em;
+        border: 1px solid var(--mv-order-border);
+        border-radius: var(--mv-order-radius);
+        background-color: var(--mv-order-background);
+        color: var(--mv-order-ink);
+        font-size: .875em;
+        font-weight: var(--v-f-w-bd);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+}

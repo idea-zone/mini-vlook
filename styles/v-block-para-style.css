@@ -66,8 +66,8 @@ html[data-ui-density="compact"] [data-av-type="table"] .av__container { padding-
 }
 
 thead tr th{
-    color: var(--m-d-bc) !important; 
-    background: var(--m-d-fc-a) !important; /*  #9ea9a9 ; */
+    color: var(--m-d-bc);
+    background-color: var(--m-d-fc-a);
     font: var(--m-v-f-w-bd) 1em var(--m-v-f-fm-bd);
     border-right: 1px solid var(--m-d-bc);
     margin: 0;

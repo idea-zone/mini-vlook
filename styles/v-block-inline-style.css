@@ -251,7 +251,7 @@ div.item__readme blockquote {
     padding: 0.75em 1em;
     margin-top: 0;
     margin-bottom: 20px;
-    border: 0px !important;
+    border: 0;
 }
 
 .b3-typography blockquote::before,

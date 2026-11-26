@@ -133,6 +133,7 @@
 
 /* 设置 github style*/
 .bq[custom-bqstyle]:not([custom-bqstyle=""]) {
+  --vlook-quote-alert-icon: var(--i-bq-collout-note);
   border-radius: var(--v-r-b);
   padding: 0.5em;
   background: linear-gradient(
@@ -194,7 +195,7 @@
 .bq[custom-bqstyle]:not([custom-bqstyle=""])
   > .p:first-child
   > div[contenteditable="true"]:before {
-  content: var(--i-bq-collout-note);
+  content: var(--vlook-quote-alert-icon);
   padding-right: 3px !important;
   /* padding: 60px 5px 5px 5px !important; */
 }
@@ -223,6 +224,7 @@
 
 /* 适配 Github 的引用块 */
 .bq[custom-bqstyle][custom-bqstyle~="NOTE" i] {
+  --vlook-quote-alert-icon: var(--i-bq-collout-note);
   border: 2px solid var(--ac-bu-lg) !important;
   background: linear-gradient(
     180deg,
@@ -232,13 +234,8 @@
   ) !important;
 }
 
-.bq[custom-bqstyle][custom-bqstyle~="NOTE" i]
-  > .p:first-child
-  > div[contenteditable="true"]:before {
-  content: var(--i-bq-collout-note);
-}
-
 .bq[custom-bqstyle][custom-bqstyle~="TIP" i] {
+  --vlook-quote-alert-icon: var(--i-bq-collout-tip);
   border: 2px solid var(--ac-gn-lg) !important;
   background: linear-gradient(
     180deg,
@@ -247,13 +244,8 @@
     var(--ac-gn-fade)
   ) !important;
 }
-.bq[custom-bqstyle][custom-bqstyle~="TIP" i]
-  > .p:first-child
-  > div[contenteditable="true"]:before {
-  content: var(--i-bq-collout-tip);
-}
-
 .bq[custom-bqstyle][custom-bqstyle~="WARNING" i] {
+  --vlook-quote-alert-icon: var(--i-bq-collout-warning);
   border: 2px solid var(--ac-bn-lg) !important;
   background: linear-gradient(
     180deg,
@@ -262,13 +254,8 @@
     var(--ac-bn-fade)
   ) !important;
 }
-.bq[custom-bqstyle][custom-bqstyle~="WARNING" i]
-  > .p:first-child
-  > div[contenteditable="true"]:before {
-  content: var(--i-bq-collout-warning);
-}
-
 .bq[custom-bqstyle][custom-bqstyle~="IMPORTANT" i] {
+  --vlook-quote-alert-icon: var(--i-bq-callout-important);
   border: 2px solid var(--ac-pu-lg) !important;
   background: linear-gradient(
     180deg,
@@ -280,11 +267,11 @@
 .bq[custom-bqstyle][custom-bqstyle~="IMPORTANT" i]
   > .p:first-child
   > div[contenteditable="true"]:before {
-  content: var(--i-bq-callout-important);
   font-weight: bolder !important;
 }
 
 .bq[custom-bqstyle][custom-bqstyle~="CAUTION" i] {
+  --vlook-quote-alert-icon: var(--i-bq-callout-caution);
   border: 2px solid var(--ac-rd-lg) !important;
   background: linear-gradient(
     180deg,
@@ -293,12 +280,6 @@
     var(--ac-rd-fade)
   ) !important;
 }
-.bq[custom-bqstyle][custom-bqstyle~="CAUTION" i]
-  > .p:first-child
-  > div[contenteditable="true"]:before {
-  content: var(--i-bq-callout-caution);
-}
-
 /* 和彩虹引用适配 */
 .bq[custom-bqcolor~="t1" i]
   > .p:first-child
