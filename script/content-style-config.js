@@ -3,6 +3,7 @@ import { defaultParagraphStyles, normalizeParagraphStyles } from './paragraph-st
 export const contentStyleKey = 'mvOptionContentStyle';
 const alertStyles = Object.freeze({simple:'简约',flat:'扁平','flat-up':'扁平_up',emphasis:'强调'});
 const keycapStyles = Object.freeze({flat:'扁平','flat-inverse':'扁平_反转',raised:'立体','raised-inverse':'立体_反转'});
+const tableStyles = Object.freeze({theme:'主题默认',book:'书籍',simple:'简洁',modern:'现代',flat:'扁平',contrast:'高比对','three-line':'三线表'});
 export const contentStyleOptions = {
   font: { label: '字体组合', values: {theme:'跟随主题',local:'系统',book:'书籍',zen:'正楷',yuan:'亲和',dyn:'活力',serif:'优雅',sans:'清新',ink:'手写'} },
   spacing: { label: '正文间距', values: {standard:'标准',compact:'紧凑',relaxed:'宽松'} },
@@ -11,8 +12,10 @@ export const contentStyleOptions = {
   quote: { label: '引述块样式', group:'quotes', values: {outline:'线框',standard:'标准',gradient:'渐变',simple:'简约'} },
   quoteWidth: { label: '引述块宽度', group:'quotes', attribute:'data-mv-content-quote-width', values: {document:'与文档宽度保持一致',fit:'适应内容宽度并居中'} },
   alert: { label: '提示块', group:'alerts', values: alertStyles },
-  table: { label: '表格', group:'table', values: {theme:'主题默认',book:'书籍',simple:'简洁',modern:'现代',flat:'扁平',contrast:'高比对','three-line':'三线表'} },
+  table: { label: '表格', group:'table', values: tableStyles },
   tableWidth: { label: '表格宽度', group:'table', attribute:'data-mv-content-table-width', values:{auto:'根据内容自适应',full:'左右顶边（100%）'} },
+  listTable: { label:'列表转表格样式', group:'list-table', attribute:'data-mv-content-list-table', values:tableStyles },
+  listTableFullWidth: { label:'宽度 100%', group:'list-table', attribute:'data-mv-content-list-table-full-width', type:'boolean' },
   tabsStyle: { label: '页签样式', group:'tabs', attribute:'data-mv-content-tabs-style', values:{standard:'标准',modern:'现代',simple:'简约','simple-up':'简约_UP'} },
   keycapStyle: { label: '键帽质感', group:'keyboard', attribute:'data-mv-content-keycap-style', values:keycapStyles },
   counterStyle: { label: '计数任务质感', group:'counter', attribute:'data-mv-content-counter-style', values:keycapStyles },
@@ -35,7 +38,7 @@ export const contentStyleOptions = {
   slashMenuColumns: { label: '显示列数', group:'slash', attribute:'data-mv-slash-columns', type:'integer', values:{1:'1 栏',2:'2 栏',3:'3 栏',4:'4 栏',5:'5 栏',6:'6 栏'} },
   blockRefBrackets: { label: '块引用显示 [[ 和 ]]', attribute:'data-mv-content-block-ref-brackets', type:'boolean' },
 };
-export const defaultContentStyle = Object.freeze({version:1,font:'theme',spacing:'standard',radius:'theme',paper:'theme',quote:'standard',quoteWidth:'document',alert:'emphasis',table:'theme',tableWidth:'auto',tabsStyle:'standard',keycapStyle:'raised',counterStyle:'raised',linkButtonStyle:'flat',linkButtonRadius:'theme',linkButtonAutoCenter:true,orderedListStyle:'standard',singleTagStyle:'standard',multiTagStyle:'standard',blockRefStyle:'reference',blockRefBrackets:false,badgeColorVisibility:'item',slashMenuEnabled:true,slashMenuColumns:4,paragraphStyles:defaultParagraphStyles});
+export const defaultContentStyle = Object.freeze({version:1,font:'theme',spacing:'standard',radius:'theme',paper:'theme',quote:'standard',quoteWidth:'document',alert:'emphasis',table:'theme',tableWidth:'auto',listTable:'theme',listTableFullWidth:true,tabsStyle:'standard',keycapStyle:'raised',counterStyle:'raised',linkButtonStyle:'flat',linkButtonRadius:'theme',linkButtonAutoCenter:true,orderedListStyle:'standard',singleTagStyle:'standard',multiTagStyle:'standard',blockRefStyle:'reference',blockRefBrackets:false,badgeColorVisibility:'item',slashMenuEnabled:true,slashMenuColumns:4,paragraphStyles:defaultParagraphStyles});
 export function normalizeContentStyle(value) {
   const clean = {...defaultContentStyle};
   if (!value || typeof value !== 'object' || Array.isArray(value) || (value.version !== undefined && value.version !== 1)) return clean;

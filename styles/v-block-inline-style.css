@@ -381,12 +381,12 @@ div.item__readme li blockquote {
 }
 
 
-/* #region ******************** HTML块处理 ******************** */
-[data-type="NodeHTMLBlock"]{
+/* HTML blocks and lists converted to tables share the outer top and bottom rules. */
+[data-type="NodeHTMLBlock"],
+.list[data-type="NodeList"][custom-f="bg"] {
     border-top: 1px solid var(--m-theme1-background);
     border-bottom: 1px solid var(--m-theme1-background);
 }
-/* #endregion ******************** 普通表格的处理  */
 
 
 /* #region ******************** 数据公式块 ******************** */

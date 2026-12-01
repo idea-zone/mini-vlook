@@ -28,6 +28,15 @@ const tableSample = `<table aria-label="表格样式示例">
     <thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
     <tbody>${[1,2,3].map(row=>`<tr><td>${row}</td><td>${row}</td><td>${row}</td><td>${row}</td></tr>`).join('')}</tbody>
   </table>`;
+const listTableSample = `<div class="list" data-type="NodeList" custom-f="bg" aria-label="列表转表格样式示例">
+  ${[['阶段','状态'],['准备','待处理'],['复核','已完成']].map(([label,status])=>`
+    <div class="li" data-type="NodeListItem">
+      <div class="p" data-type="NodeParagraph">${label}</div>
+      <div class="list" data-type="NodeList"><div class="li" data-type="NodeListItem">
+        <div class="p" data-type="NodeParagraph">${status}</div>
+      </div></div>
+    </div>`).join('')}
+</div>`;
 
 function exampleChoices(key, sample, description = '') {
   const {label, values} = contentStyleOptions[key];
@@ -176,6 +185,7 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
         <p class="mv-content-settings__hint">字体使用本机资源，缺少时使用系统字体。</p></fieldset>`
         + `<fieldset class="mv-content-settings__compat"><legend>斜杠菜单</legend>${groupFields('slash')}<p>窗口较窄时自动减少实际列数，变宽后恢复。</p></fieldset>`],
       ['blocks', '块级样式', sampleFields('table','表格设置',tableSample,'mv-table-settings__sample')
+        + sampleFields('list-table','列表转表格',listTableSample,'mv-list-table-settings__sample')
         + exampleChoices('orderedListStyle', orderedListSample, '应用于有序列表的第一级。')
         + sampleFields('alerts','GitHub Style Alert',alertSample,'mv-alert-settings__sample')
         + sampleFields('quotes','引述块',quoteSample,'mv-quote-settings__sample')

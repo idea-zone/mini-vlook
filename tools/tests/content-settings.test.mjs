@@ -96,7 +96,7 @@ test('C98: section headers distinguish and identify settings groups in light, da
  try {
   await open(page);
   const groups = {
-   '块级样式':['表格设置','有序列表编号样式','GitHub Style Alert','引述块','页签组'],
+   '块级样式':['表格设置','列表转表格','有序列表编号样式','GitHub Style Alert','引述块','页签组'],
    '基础设置':['正文外观','斜杠菜单'],
    '行内组件':['单级标签样式','多级标签样式','键帽','计数任务','按钮链接','块引用'],
    '段落样式':['段落加粗','段落斜体','段落高亮','段落下划线'],
@@ -3115,6 +3115,159 @@ test('C45/47: 11 palettes × 2 modes constrain long content, preserve editing, e
  await page.keyboard.press('Escape');await page.locator('td [contenteditable]').fill('编辑后');assert.equal(await page.locator('td [contenteditable]').innerText(),'编辑后');
  await page.setViewportSize({width:320,height:480});await open(page);const b=await page.locator('[role="dialog"]').boundingBox();assert(b.width<=296);assert(b.height<=456);
  }finally{await page.close();}
+});
+
+async function mountListTableFixture(page) {
+ return page.evaluate(() => {
+  const editor = document.querySelector('.protyle-wysiwyg');
+  const item = (id, text, extra = '') =>
+   `<div class="li" data-type="NodeListItem" data-node-id="${id}">
+     <div class="protyle-action" draggable="true" aria-label="列表拖柄"></div>
+     <div class="p" data-type="NodeParagraph" data-node-id="${id}-paragraph">
+       <div contenteditable="true">${text}</div>
+     </div>${extra}
+    </div>`;
+  const nested = (id, items) => `<div class="list" data-type="NodeList" data-node-id="${id}" data-subtype="u">${items}</div>`;
+  const list = (id, property = '') =>
+   `<div class="list" id="${id}" data-type="NodeList" data-node-id="${id}" data-subtype="u" ${property}>
+     ${item(id+'-head','阶段', nested(id+'-header-list',item(id+'-header-cell','状态')))}
+     ${item(id+'-row','准备', nested(id+'-nested',item(id+'-nested-a','待处理')+item(id+'-nested-b','完成')))}
+     ${item(id+'-tail','复核')}
+    </div>`;
+  editor.insertAdjacentHTML('afterbegin', list('converted-list','custom-f="bg"') + list('unconverted-list')
+   + '<div id="list-table-html-frame" data-type="NodeHTMLBlock">HTML</div>');
+ });
+}
+
+test('C102: independent list-table style and default full-width switch share the preview and save lifecycle', async () => {
+ const {page,writes} = await fixture({mvOptionContentStyle:{version:1,table:'simple',tableWidth:'auto'}});
+ try {
+  await mountListTableFixture(page);
+  const root = page.locator('html');
+  const list = page.locator('#converted-list');
+  await open(page, '块级样式');
+  const group = page.getByRole('group',{name:'列表转表格',exact:true});
+  const style = group.getByRole('combobox',{name:'列表转表格样式'});
+  const fullWidth = group.getByRole('switch',{name:'宽度 100%'});
+  const sample = group.getByLabel('列表转表格样式示例');
+  assert.deepEqual(await style.locator('option').allTextContents(),Object.values(contentStyleOptions.table.values));
+  assert.equal(await style.inputValue(),'theme');
+  assert(await fullWidth.isChecked());
+  assert.equal(normalizeContentStyle({listTable:'invalid',listTableFullWidth:'false'}).listTable,'theme');
+  assert.equal(normalizeContentStyle({listTable:'invalid',listTableFullWidth:'false'}).listTableFullWidth,true);
+  const wide = (await list.boundingBox()).width;
+  const previewWide = (await sample.boundingBox()).width;
+
+  await style.selectOption('three-line');
+  await fullWidth.uncheck();
+  assert((await list.boundingBox()).width < wide);
+  assert((await sample.boundingBox()).width < previewWide);
+  assert.equal(await root.getAttribute('data-mv-content-list-table-full-width'),'false');
+  await style.selectOption('book');
+  assert.equal(await fullWidth.isChecked(),false);
+  assert.equal(await root.getAttribute('data-mv-content-table'),'simple');
+  assert.equal(await root.getAttribute('data-mv-content-table-width'),'auto');
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  assert.equal(await root.getAttribute('data-mv-content-list-table'),'theme');
+  assert.equal((await list.boundingBox()).width,wide);
+  assert.equal(writes.length,0);
+
+  await open(page, '块级样式');
+  await style.selectOption('contrast');
+  await fullWidth.uncheck();
+  await page.getByRole('button',{name:'保存',exact:true}).click();
+  await page.getByRole('dialog',{name:'内容样式设置'}).waitFor({state:'detached'});
+  const saved = writes.at(-1).mvOptionContentStyle;
+  assert.equal(saved.listTable,'contrast');
+  assert.equal(saved.listTableFullWidth,false);
+  assert.equal(saved.table,'simple');
+  await page.evaluate(config => localStorage.setItem('content-test-config',JSON.stringify(config)),writes.at(-1));
+  await page.reload();
+  await page.waitForFunction(()=>window.ready);
+  await open(page,'块级样式');
+  assert.equal(await style.inputValue(),'contrast');
+  assert.equal(await fullWidth.isChecked(),false);
+  await page.getByRole('button',{name:'恢复默认',exact:true}).click();
+  assert.equal(await style.inputValue(),'theme');
+  assert(await fullWidth.isChecked());
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  await page.evaluate(()=>window.content.destroy());
+  assert.equal(await root.getAttribute('data-mv-content-list-table'),null);
+  assert.equal(await root.getAttribute('data-mv-content-list-table-full-width'),null);
+ } finally { await page.close(); }
+});
+
+test('C102: six presets style converted lists in both modes while preserving the HTML frame and list nodes', async () => {
+ const {page} = await fixture();
+ try {
+  await mountListTableFixture(page);
+  await open(page,'块级样式');
+  const style = page.getByRole('combobox',{name:'列表转表格样式'});
+  const originalList = page.locator('#unconverted-list');
+  for (const mode of ['light','dark']) {
+   await page.locator('html').evaluate((el,value)=>el.dataset.themeMode=value,mode);
+   for (const palette of await page.evaluate(()=>options.map(option=>option.id))) {
+    await page.evaluate(id=>controller.select(options.find(option=>option.id===id),false),palette);
+    const original = await originalList.evaluate(el=>({display:getComputedStyle(el).display,border:getComputedStyle(el).borderTopWidth}));
+    const paints = {};
+    for (const preset of Object.keys(contentStyleOptions.table.values)) {
+     await style.selectOption(preset);
+     const paint = await page.evaluate(() => {
+      const list = document.getElementById('converted-list');
+      const css = el => getComputedStyle(el);
+      const frame = el => [css(el).borderTopColor,css(el).borderTopWidth,css(el).borderBottomColor,css(el).borderBottomWidth];
+      const header = list.firstElementChild;
+      const body = list.children[1];
+      const last = list.children[2];
+      const preview = document.querySelector('.mv-list-table-settings__sample > .list');
+      return {
+       frame:frame(list),htmlFrame:frame(document.getElementById('list-table-html-frame')),previewFrame:frame(preview),
+       sides:[css(list).borderLeftWidth,css(list).borderRightWidth],
+       header:css(header).backgroundColor,previewHeader:css(preview.firstElementChild).backgroundColor,
+       headerInk:css(header.querySelector('[contenteditable]')).color,
+       rowRule:css(body).borderTopWidth,lastRule:css(last).borderTopWidth,cellRule:css(body.querySelector('.list')).borderInlineStartWidth,
+       stripe:css(last).backgroundColor,body:css(body).backgroundColor,font:css(body.querySelector('[contenteditable]')).fontFamily,
+       surface:css(document.querySelector('.mv-content-settings')).backgroundColor,
+       nativeTableRule:css(document.querySelector('.protyle-wysiwyg table th')).borderTopWidth,
+      };
+     });
+     const label = `${palette}/${mode}/${preset}`;
+     assert.deepEqual(paint.frame,paint.htmlFrame,label);
+     assert.deepEqual(paint.previewFrame,paint.frame,label);
+     assert.deepEqual(paint.sides,['0px','0px'],label);
+     assert.equal(paint.header,paint.previewHeader,label);
+     assert(headerContrast(paint.headerInk,paint.header,paint.surface)>=4.5,label);
+     assert.deepEqual(await originalList.evaluate(el=>({display:getComputedStyle(el).display,border:getComputedStyle(el).borderTopWidth})),original,label);
+     paints[preset] = paint;
+    }
+    assert.equal(paints.theme.header,'rgba(0, 0, 0, 0)');
+    assert.deepEqual([paints.theme.rowRule,paints.theme.lastRule,paints.theme.cellRule],['0px','0px','0px']);
+    assert.equal(paints.book.rowRule,'2px');
+    assert.notEqual(paints.book.font,paints.simple.font);
+    assert.equal(paints.simple.cellRule,'1px');
+    assert.notEqual(paints.modern.stripe,paints.modern.body);
+    assert.notEqual(paints.flat.stripe,paints.flat.body);
+    assert.notEqual(paints.modern.header,paints.flat.header);
+    assert.notEqual(paints.contrast.header,paints.simple.header);
+    assert.deepEqual([paints['three-line'].rowRule,paints['three-line'].lastRule,paints['three-line'].cellRule],['1px','0px','0px']);
+    assert.equal(new Set(Object.values(paints).map(paint=>paint.nativeTableRule)).size,1);
+   }
+  }
+  await page.getByRole('button',{name:'取消',exact:true}).click();
+  const list = page.locator('#converted-list');
+  const nested = list.locator('[data-node-id="converted-list-nested-a"] [contenteditable]');
+  await nested.fill('编辑后的内容');
+  assert.equal(await nested.innerText(),'编辑后的内容');
+  assert.equal(await list.locator('.protyle-action').first().getAttribute('draggable'),'true');
+  await originalList.evaluate(el=>el.setAttribute('custom-f','bg'));
+  assert.equal(await originalList.evaluate(el=>getComputedStyle(el).display),'grid');
+  await page.locator('.protyle').evaluate(el=>el.style.width='230px');
+  const narrow = await list.evaluate(el=>({
+   width:el.getBoundingClientRect().width,max:el.parentElement.clientWidth,scroll:getComputedStyle(el).overflowX,
+  }));
+  assert(narrow.width <= narrow.max);
+  assert.equal(narrow.scroll,'auto');
+ } finally { await page.close(); }
 });
 
 async function mountHoverFixture(page, {layout = 'attribute-card', paragraphOnly = false} = {}) {
