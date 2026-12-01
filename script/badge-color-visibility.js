@@ -5,11 +5,27 @@ import {createLinkButtonIcons, createPreviewFootnoteLinks, isButtonOnlyParagraph
 
 const defaultSingleTagAccent = 'var(--theme-wzline-only-nameColor)';
 
-function addSingleTagRules(add, selector, outline, accent = defaultSingleTagAccent) {
+function addSingleTagRules(add, selector, outline, selected) {
   add(selector, `color:color-mix(in srgb,var(--m-d-fc) 80%,${defaultSingleTagAccent});font-weight:var(--v-f-w-bd);
     background-color:color-mix(in srgb,var(--theme-wzline-only-nameBgColor) var(--mv-tag-single-fill-strength),var(--m-d-bc));`);
-  add(outline, `color:color-mix(in srgb,var(--m-d-fc) 80%,${accent})!important;
-    background-color:transparent!important;box-shadow:inset 0 0 0 1px ${accent};`);
+  if (!selected) {
+    // A standalone color-code label already has its own paint rules.
+    add(`${outline}:where(:not([custom-tag-color]))`,
+      `color:color-mix(in srgb,var(--m-d-fc) 80%,${defaultSingleTagAccent})!important;
+      background-color:transparent!important;box-shadow:inset 0 0 0 1px ${defaultSingleTagAccent};`);
+    return;
+  }
+  const {nameBgColor, nameColor, onlyValueColor} = selected.colors;
+  const documentBackground = 'var(--m-d-bc)';
+  if (selected.emphasis) {
+    const colorName = selected.key.slice(0, -1).toLowerCase();
+    const ink = ['ye', 'pk', 'gd'].includes(colorName) ? '#000' : nameColor;
+    add(outline, `color:${ink}!important;background-color:${nameBgColor}!important;
+      border:1px solid ${documentBackground}!important;box-shadow:none!important;`);
+  } else {
+    add(outline, `color:${onlyValueColor}!important;background-color:${documentBackground}!important;
+      border:1px solid currentColor!important;box-shadow:none!important;`);
+  }
 }
 
 function addMultiTagRules(add, {head, code, tail}, accent = 'var(--theme-wzline-nameBgColor)') {
@@ -233,8 +249,8 @@ export function createBadgeColorVisibility() {
       add(prefix + ':where(html:not([data-mv-content-link-button-auto-center="false"]) *)' + deemphasize, 'text-align:center;');
     }
     const block = scope.closest('[data-node-id]');
-    const appliedValues = block && state.groups.some(({kind, code, color}) =>
-      usesInlineColorTail(kind) || (kind === 'badge' && color && code.style.backgroundColor))
+    const appliedValues = block && state.groups.some(({kind, head, code, tail, color}) =>
+      usesInlineColorTail(kind) || (kind === 'badge' && color && (code.style.backgroundColor || (!head && !tail))))
       ? VLookPluginEnter.manualColors?.appliedValues(block) : null;
     const appliedColor = ({code,color}) => resolveVlookColor((appliedValues?.has(code) ? appliedValues.get(code) : color?.textContent) ?? '');
     const paragraph = paragraphFormat(scope,state.paragraph,state.groups,appliedColor);
@@ -264,11 +280,12 @@ export function createBadgeColorVisibility() {
         add(at(color), `background-color:${chip.colors.nameBgColor};color:${chip.colors.nameColor};`);
       }
       if (kind === 'badge') {
-        const accent = code.style.backgroundColor ? appliedColor(group)?.colors.nameBgColor : undefined;
+        const selected = appliedColor(group);
         if (head || tail) {
+          const accent = code.style.backgroundColor ? selected?.colors.nameBgColor : undefined;
           addMultiTagRules(add, {head: head && at(head), code: at(code), tail: tail && at(tail)}, accent);
         } else {
-          addSingleTagRules(add, at(code), `${at(code)}:where(html[data-mv-content-single-tag-style="outline"] *)`, accent);
+          addSingleTagRules(add, at(code), `${at(code)}:where(html[data-mv-content-single-tag-style="outline"] *)`, selected);
         }
       }
       if (isInlineColorKind(kind)) {

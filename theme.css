@@ -16,6 +16,8 @@
 /* 基础内容块配置 */
 /* 行级样式 */
 @import url(./styles/v-block-inline-style.css);
+/* 预置色板：行内代码色号线框（移植 VLOOK .v-tag，MV-BUG-0062） */
+@import url(./styles/v-color-codes.css);
 /* 块级样式 */
 @import url(./styles/v-block-para-style.css);
 

@@ -1,0 +1,340 @@
+/* mini-vlook 预置色板线框（行内代码色号）—— 移植 VLOOK 官方 .v-tag
+ * 常规：文档底色 + 彩色文字 + 当前文字色边框；强调（!）：实底 + 白字（浅色 ye/pk/gd 黑字、bk 正文底字色），并使用公共边框
+ * 触发：badge-color-visibility.js 按 custom-tag-color / custom-tag-em 标记行内代码
+ * 缺陷：MV-BUG-0062 */
+
+/* 基础标签盒（未识别色号时用主题2色，与官方 .v-tag 默认一致） */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color] {
+  font-family: var(--v-f-fm-tag);
+  font-weight: var(--v-f-w-bd);
+  font-size: .875em;
+  line-height: 1;
+  white-space: pre;
+  vertical-align: middle;
+  padding: 4px 6px !important;
+  border-radius: var(--v-r-tag) var(--v-r-tag-xc) !important;
+  text-shadow: none;
+  cursor: var(--cur-copy);
+}
+
+/* rd */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="rd"]:not([custom-tag-em]) {
+  color: var(--ac-rd) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="rd"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-rd) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* ye */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="ye"]:not([custom-tag-em]) {
+  color: var(--ac-ye-tt) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="ye"][custom-tag-em] {
+  color: #000 !important;
+  background: var(--ac-ye) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* og */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="og"]:not([custom-tag-em]) {
+  color: var(--ac-og) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="og"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-og) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* t1 */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="t1"]:not([custom-tag-em]) {
+  color: var(--ac-t1) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="t1"][custom-tag-em] {
+  color: #f8e8dd !important;
+  background: var(--ac-t1) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* t2 */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="t2"]:not([custom-tag-em]) {
+  color: var(--ac-t2) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="t2"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-t2) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* gd */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="gd"]:not([custom-tag-em]) {
+  color: var(--ac-gd-tt) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="gd"][custom-tag-em] {
+  color: #000 !important;
+  background: var(--ac-gd) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* pk */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="pk"]:not([custom-tag-em]) {
+  color: var(--ac-pk-tt) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="pk"][custom-tag-em] {
+  color: #000 !important;
+  background: var(--ac-pk) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* lm */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="lm"]:not([custom-tag-em]) {
+  color: var(--ac-lm-tt) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="lm"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-lm) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* aq */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="aq"]:not([custom-tag-em]) {
+  color: var(--ac-aq-tt) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="aq"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-aq) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* la */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="la"]:not([custom-tag-em]) {
+  color: var(--ac-la-tt) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="la"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-la) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* bn */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="bn"]:not([custom-tag-em]) {
+  color: var(--ac-bn) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="bn"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-bn) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* ro */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="ro"]:not([custom-tag-em]) {
+  color: var(--ac-ro) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="ro"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-ro) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* gn */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="gn"]:not([custom-tag-em]) {
+  color: var(--ac-gn) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="gn"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-gn) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* cy */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="cy"]:not([custom-tag-em]) {
+  color: var(--ac-cy) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="cy"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-cy) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* bu */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="bu"]:not([custom-tag-em]) {
+  color: var(--ac-bu) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="bu"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-bu) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* vn */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="vn"]:not([custom-tag-em]) {
+  color: var(--ac-vn) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="vn"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-vn) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* gy */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="gy"]:not([custom-tag-em]) {
+  color: var(--ac-gy) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="gy"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-gy) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* pu */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="pu"]:not([custom-tag-em]) {
+  color: var(--ac-pu) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="pu"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-pu) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* wn */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="wn"]:not([custom-tag-em]) {
+  color: var(--ac-wn) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="wn"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-wn) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* ol */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="ol"]:not([custom-tag-em]) {
+  color: var(--ac-ol) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="ol"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-ol) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* mn */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="mn"]:not([custom-tag-em]) {
+  color: var(--ac-mn) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="mn"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-mn) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* se */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="se"]:not([custom-tag-em]) {
+  color: var(--ac-se) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="se"][custom-tag-em] {
+  color: #fff !important;
+  background: var(--ac-se) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}
+
+/* bk */
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="bk"]:not([custom-tag-em]) {
+  color: var(--ac-bk) !important;
+  background: var(--d-bc) !important;
+  border: 1px solid currentColor !important;
+  box-shadow: none !important;
+}
+:is(code:not(.hljs), span[data-type~="code"])[custom-tag-color="bk"][custom-tag-em] {
+  color: var(--d-bc) !important;
+  background: var(--ac-bk) !important;
+  border: 1px solid var(--d-bc) !important;
+  box-shadow: none !important;
+}

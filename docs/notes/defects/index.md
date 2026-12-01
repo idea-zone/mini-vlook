@@ -1,5 +1,21 @@
 # mini-vlook 跨版本缺陷台账
 
+## MV-BUG-0062
+
+- 来源（SOURCE）为 2026-11-27 用户截图「1.2.1 mini-vlook 预置色板」，内容照 VLOOK 官方 guide 复制；用户指出线框渲染错误——常规色号的边框与文字色没有随色号变化，强调色也不应显示为统一灰色描边。P2，mini-vlook 3.7.5 工作区、思源 3.8.12。
+- 复现（OBSERVED）：预置色板把 `T1`/`Gd`/`Pk`…（常规）与 `T1!`/`Gd!`…（强调）写成行内代码（`span[data-type~="code"]` / `code:not(.hljs)`）。主题 `v-block-inline-style.css` 只按固定 `--m-inline-code-color`/`--m-inline-code-border` 统一着色，未按色号逐个上色，故全部显示为同色描边灰框。
+- 根因（OBSERVED）：官方 VLOOK 用 `.v-tag.<color>` 与 `.v-tag.<color>.em` 规则按色号渲染色号线框，mini-vlook 未移植该能力，也没有把行内代码识别为色号的解析，故 `grep .v-tag` 在 `styles/` 为 0 命中。
+- 修复（实现）：新增 `styles/v-color-codes.css` 移植官方 `.v-tag` 全套（常规=彩色文字+浅色底+同色 inset 描边；强调=实底+官方前景，浅色 ye/pk/gd 用黑字、bk 用正文底字色、t1 使用 `#f8e8dd`；浅色文字色用 `--ac-X-tt`），并在新增 `script/color-code-tags.js`（由 `content-style.js` 挂载）识别纯色号行内代码，按 `custom-tag-color`/`custom-tag-em` 属性应用。继承既有 `custom-codelabel-*` 的属性标记做法。
+- 验证（STATIC 通过 / UI 待验证）：本轮执行 `node tools/tests/color-code-css.test.mjs` 48/48、`node tools/tests/css-parse.test.mjs` 4/4、`node tools/theme-check.mjs` dangling=0/missingOfficial=0/perThemeMissing=0/syntax=0、`node --check script/color-code-tags.js` 和 `node --check script/content-style.js` 均通过。浏览器 `color-code-tags.test.mjs` 因环境缺少 `playwright` 未执行；真实思源 Computer Use 在用户物理 Escape 中断，尚未完成界面核对。详见[简报](../20261127_详细设计_预置色板线框/简报_预置色板行内代码色号线框_20261127_132500.md)。状态 已报告→已确认→修复中（界面待验证）。
+- 2026-11-30 语义修订（SOURCE/DECIDED）：用户明确常规线框必须为文档底色、彩色文字和彩色边框，强调色为实色背景、对比色文字和公共边框。实现保留 MV-BUG-0062，23 个常规 CSS 规则直接声明最终语义，解析层把 `!` 后缀拆为基础 `custom-tag-color` 与 `custom-tag-em`。
+- 2026-11-30 回归（VERIFIED 范围）：`color-code-css.test.mjs` 49/49、`css-parse.test.mjs` 4/4、`theme-check` dangling=0/missingOfficial=0/perThemeMissing=0/syntax=0、Playwright `color-code-tags.test.mjs` 4/4、脚本语法和 `git diff --check` 均通过。真实思源页面、桌面客户端、暗色实景和 Computer Use 尚未核对，状态保持修复中→待验证。[测试报告](../20261130_功能测试_预置色板线框/README.md)，关联 C101 / ADR081 / T65。
+
+- 2026-12-01 复发（SOURCE）：用户确认线框的常规标签正确，带 `!` 的标签仍与常规一样。沿用 MV-BUG-0062（P2，3.7.5 工作区），关联 C89 / T53 及 C101 / T65。源码走读（OBSERVED）发现正文的单级微章由共享分组和动态规则绘制，线框规则无条件使用透明底并覆盖已保存的填色。状态由待验证转为修复中。
+- 2026-12-01 修复与验证（VERIFIED 范围）：C89 / T53 / ADR082 按已应用尾随色号切换单级线框的强调外观。修复前已在正文夹具复现，修复后相关浏览器 7/7、独立色号 4/4、静态 53/53。思源 3.8.12 Web Aurora 浅色已确认原文档的 `Bu!` 变为蓝底白字，常规标签保持线框，设置取消后恢复。桌面最终重载和暗色实景待验证，状态修复中转为待验证。[命令及证据](../20261201_功能测试_单级线框强调色/测试_单级线框强调色_20261201_090000.md)。
+
+- 2026-12-01 再次复发（SOURCE/OBSERVED）：用户图及思源 3.8.12 Web 原文档的「mini-vlook 预置色板」显示常规色号的文字与边框暗化。23 枚标签同时有色号正文与尾随色号。动态单级线框规则覆盖 C101 色板前景，边框的 `currentColor` 随之变暗。沿用 P2 和 MV-BUG-0062，关联 C89、C101、T53、T65，状态转为修复中。
+- 2026-12-01 修复及复验（VERIFIED 范围）：ADR083 由已应用的尾随色号绘制单级线框外观。正文重叠夹具修复前失败，修复后相关浏览器 8/8、独立色号 4/4、静态 53/53。思源 3.8.12 Web Aurora 浅色原文档核对 23 对色号和实际设置恢复。桌面重载与暗色实景待验证，状态转为待验证。[命令和证据](../20261201_功能测试_预置色板常规线框/README.md)。
+
 ## MV-BUG-0061
 
 - 来源（SOURCE）为 2026-11-27 用户截图，排版元素中的 Flowchart 画布变黑，黑色连线与箭头难辨。P2，mini-vlook 3.7.5 工作区、思源 3.8.12。

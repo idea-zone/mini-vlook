@@ -2153,7 +2153,8 @@ test('C89: all tag shapes share preview paint, preserve role boundaries and leav
    const colored=span('em code','强调','style="background-color:var(--m-ac-rd);color:white"');
    const editor=document.querySelector('.protyle-wysiwyg');
    editor.innerHTML=row('c89-single',single)+row('c89-pair',head+core)+row('c89-triple',head+core+tail)+row('c89-tail',core+tail)+
-    row('c89-colored',colored+color)+row('c89-separated',head+'文字'+core)+
+    row('c89-colored',colored+color)+row('c89-imported',core+span('em sub','Ye!'))+row('c89-blue',core+span('em sub','Bu!'))+
+    row('c89-regular',colored+span('em sub','Rd'))+row('c89-separated',head+'文字'+core)+
     row('c89-unrelated',span('tag','原生')+span('em code count','计数')+span('code','代码'))+
     '<div class="av">'+row('c89-av',head+core)+'</div>';
    return editor.innerHTML;
@@ -2176,6 +2177,16 @@ test('C89: all tag shapes share preview paint, preserve role boundaries and leav
     const surface=await page.locator('.mv-content-settings').evaluate(dialog=>getComputedStyle(dialog).backgroundColor);
     const unrelated=page.locator('#c89-unrelated span,#c89-av span,#c89-separated span:first-child');
     const before=await unrelated.evaluateAll(elements=>elements.map(element=>getComputedStyle(element).backgroundColor));
+    const [red,yellow,blue,documentBackground]=await root.evaluate(html=>{
+     const probe=document.createElement('span');
+     html.append(probe);
+     const colors=['--m-ac-rd','--m-ac-ye','--m-ac-bu','--m-d-bc'].map(name=>{
+      probe.style.color=`var(${name})`;
+      return getComputedStyle(probe).color;
+     });
+     probe.remove();
+     return colors;
+    });
     for(const style of ['standard','outline']){
      await page.locator(`input[name="singleTagStyle"][value="${style}"]`).check();
      const single=await page.locator('#c89-single span').evaluate(paint);
@@ -2185,8 +2196,24 @@ test('C89: all tag shapes share preview paint, preserve role boundaries and leav
      assert.equal(single.bg==='rgba(0, 0, 0, 0)',border);
      const contrast=headerContrast(single.fg,single.bg,surface);
      assert(contrast>=4.5, `${mode}/${palette}/${style}: text contrast ${contrast.toFixed(2)}`);
-     assert.equal(colored.shadow==='none',!border);
-     assert.equal(colored.fg==='rgb(255, 255, 255)',!border);
+     const imported=await page.locator('#c89-imported span').first().evaluate(paint);
+     const blueTag=await page.locator('#c89-blue span').first().evaluate(paint);
+     const regular=await page.locator('#c89-regular span').first().evaluate(paint);
+     assert.equal(colored.bg,red,`${mode}/${palette}/${style}: saved Rd! uses its solid accent`);
+     assert.equal(colored.fg,'rgb(255, 255, 255)');
+     assert.equal(colored.shadow,'none');
+     if(border){
+      assert.deepEqual([imported.bg,imported.fg,imported.frame,imported.shadow],
+       [yellow,'rgb(0, 0, 0)',documentBackground,'none'],`${mode}/${palette}: imported Ye!`);
+      assert.deepEqual([blueTag.bg,blueTag.fg,blueTag.frame,blueTag.shadow],
+       [blue,'rgb(255, 255, 255)',documentBackground,'none'],`${mode}/${palette}: imported Bu!`);
+      assert.equal(colored.frame,documentBackground);
+      assert.deepEqual([regular.bg,regular.fg,regular.frame,regular.shadow],
+       [documentBackground,red,red,'none']);
+     }else{
+      assert.deepEqual(imported,single);
+      assert.deepEqual(blueTag,single);
+     }
     }
     for(const style of ['standard','capsule','dynamic','dynamic-capsule']){
      await page.locator(`input[name="multiTagStyle"][value="${style}"]`).check();
@@ -2209,6 +2236,54 @@ test('C89: all tag shapes share preview paint, preserve role boundaries and leav
   assert.equal(await generated.textContent(),rules);
   assert.equal(await page.locator('.protyle-wysiwyg').evaluate(editor=>editor.innerHTML),original);
   assert.equal(await page.locator('#c89-colored span').last().evaluate(color=>color.getBoundingClientRect().width),6);
+ }finally{await page.close();}
+});
+
+test('C89/C101: preset palette badges keep the declared color when their labels are also color codes',async()=>{
+ const {page}=await fixture({mvOptionContentStyle:{version:1,singleTagStyle:'outline'}});
+ try{
+  const samples=[
+   {label:'T1',tail:'T1',color:'t1',saved:true},
+   {label:'Rd',tail:'Rd',color:'rd'},
+   {label:'Ye',tail:'Ye',color:'ye'},
+   {label:'Bu',tail:'Bu',color:'bu'},
+   {label:'Ye!',tail:'Ye!',color:'ye',emphasis:true},
+   {label:'Rd!',tail:'Rd!',color:'rd',emphasis:true,saved:true},
+   {label:'Rd!',tail:'Bu',color:'bu'},
+   {label:'Bu',color:'bu'},
+  ];
+  await page.locator('.protyle-wysiwyg').evaluate((editor,samples)=>{
+   const tags=samples.map(({label,tail,color,saved})=>{
+    const style=saved?` style="color:var(--m-ac-${color});background-color:var(--m-ac-${color}-a)"`:'';
+    const chip=tail?`<span data-type="em sub">\u2060${tail}</span>`:'';
+    return `<span data-type="em code"${style}>\u2060${label}</span>${chip}`;
+   }).join('　');
+   editor.insertAdjacentHTML('afterbegin',`<div data-node-id="palette-badges" class="p"><div contenteditable="true">常规　${tags}</div></div>`);
+  },samples);
+  const tags=page.locator('[data-node-id="palette-badges"] span[data-type~="code"]');
+  await tags.last().waitFor({state:'visible'});
+  await page.waitForFunction(n=>document.querySelectorAll('[data-node-id="palette-badges"] [custom-tag-color]').length===n,samples.length);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const paints=await tags.evaluateAll((elements,samples)=>{
+   const probe=document.createElement('span');
+   document.body.append(probe);
+   const getColor=name=>{
+    probe.style.color=`var(${name})`;
+    return getComputedStyle(probe).color;
+   };
+   const surface=getColor('--m-d-bc');
+   const result=elements.map((element,i)=>{
+    const {color,tail,emphasis}=samples[i];
+    const accent=getColor(tail?`--m-ac-${color}`:`--ac-${color}`);
+    const s=getComputedStyle(element);
+    const expected=emphasis?[accent,color==='ye'?'rgb(0, 0, 0)':'rgb(255, 255, 255)',surface,'none']
+      :[surface,accent,accent,'none'];
+    return {actual:[s.backgroundColor,s.color,s.borderTopColor,s.boxShadow],expected};
+   });
+   probe.remove();
+   return result;
+  },samples);
+  for(const [i,{actual,expected}] of paints.entries())assert.deepEqual(actual,expected,JSON.stringify(samples[i]));
  }finally{await page.close();}
 });
 

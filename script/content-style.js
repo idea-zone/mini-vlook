@@ -2,6 +2,7 @@ import { getItem, setItems } from './config.js';
 import { ThemeDialog } from './ThemeDialog.js';
 import { createSlashMenu } from './slash-menu.js';
 import { createBadgeColorVisibility } from './badge-color-visibility.js';
+import { createColorCodeTags } from './color-code-tags.js';
 import { createOrderedListStyle } from './ordered-list-style.js';
 import { createVlookLinkCardLayout } from './link-card-layout.js';
 import { paragraphDecorations, paragraphFormats } from './paragraph-style-config.js';
@@ -116,6 +117,7 @@ function enableDialogDrag(container) {
 export function createContentStyle({owner = window.theme, persist = setItems} = {}) {
   owner.destroyContentStyle?.();
   const badgeColors = createBadgeColorVisibility();
+  const colorCodeTags = createColorCodeTags();
   const linkCards = createVlookLinkCardLayout();
   const orderedLists = createOrderedListStyle();
   const slashMenu = createSlashMenu();
@@ -327,7 +329,7 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
   function destroy() {
     if (destroyed) return;
     destroyed = true; dialog?.destroy();
-    badgeColors.destroy(); linkCards.destroy(); orderedLists.destroy(); slashMenu.destroy(); paragraphStyle.remove();
+    badgeColors.destroy(); colorCodeTags.destroy(); linkCards.destroy(); orderedLists.destroy(); slashMenu.destroy(); paragraphStyle.remove();
     for (const [name,value] of originals) { if(value===null)root.removeAttribute(name);else root.setAttribute(name,value); }
     restoreFonts(); owner.eventTarget?.removeEventListener('destroy',destroy);
     if(owner.destroyContentStyle===destroy)delete owner.destroyContentStyle;
