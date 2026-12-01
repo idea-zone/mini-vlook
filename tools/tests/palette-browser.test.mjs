@@ -110,6 +110,30 @@ test('successful selection saves one complete snapshot and reload restores it',a
   }finally{await page.close();}
 });
 
+test('MV-BUG-0060: tooltip suppression follows the body-level palette menu through close and unload', async () => {
+  const {page} = await fixture();
+  try {
+    const trigger = page.locator('#minivlookToolbar');
+    await page.evaluate(() => {
+      document.body.insertAdjacentHTML('beforeend', '<div id="tooltip">Native tooltip</div>');
+      document.getElementById('minivlookToolbar').setAttribute('aria-expanded', 'true');
+    });
+    const tooltip = page.locator('#tooltip');
+    const visibility = () => tooltip.evaluate(node => getComputedStyle(node).visibility);
+    assert.equal(await visibility(), 'visible', 'a hidden menu does not suppress native tooltips');
+    await trigger.click();
+    assert.equal(await visibility(), 'hidden');
+    await tooltip.evaluate(node => node.replaceWith(node.cloneNode(true)));
+    assert.equal(await visibility(), 'hidden', 'a recreated native tooltip is also suppressed');
+    await page.keyboard.press('Escape');
+    assert.equal(await visibility(), 'visible');
+    await trigger.click();
+    assert.equal(await visibility(), 'hidden');
+    await page.evaluate(() => controller.destroy());
+    assert.equal(await visibility(), 'visible');
+  } finally { await page.close(); }
+});
+
 test('CSS load failure and stale completion preserve the active theme; last request wins',async()=>{
   const {page,writes}=await fixture();
   try{

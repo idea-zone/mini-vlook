@@ -289,7 +289,7 @@ html :is(.toolbar__item, .dock__item, .block__icon, .block__logo, .protyle-bread
   color: var(--b3-theme-error);
   background-color: color-mix(in srgb, var(--b3-theme-error) 12%, var(--m-control-idle-bg));
 }
-body:has(#minivlookToolbar[aria-expanded="true"]) #tooltip {
+html[data-mv-palette-open] #tooltip {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: reduce) {

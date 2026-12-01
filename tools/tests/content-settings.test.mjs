@@ -1621,6 +1621,33 @@ test('MV-BUG-0060/C99: identical block IDs in different panes keep their own sty
  } finally { await page.close(); }
 });
 
+test('MV-BUG-0060: scrolling past a rendered chart preserves its output and styles newly mounted badges', async () => {
+ const {page} = await fixture();
+ try {
+  await page.evaluate(() => {
+   const editor = document.querySelector('.protyle-wysiwyg');
+   editor.style.cssText = 'height:240px;overflow:auto';
+   editor.innerHTML = '<div class="render-node" data-type="NodeCodeBlock" data-subtype="flowchart" data-node-id="flow">'
+    + '<div contenteditable="false"><svg width="160" height="320"><path stroke="black" d="M0 0L100 100"/></svg></div></div>'
+    + '<div class="h1" data-node-id="heading" data-type="NodeHeading"><div contenteditable="true">mini-vlook 扩展</div></div>';
+   editor.addEventListener('scroll', () => {
+    editor.querySelector('svg').insertAdjacentHTML('beforeend', '<path stroke="black" d="M20 0L120 100"/>');
+    editor.insertAdjacentHTML('beforeend', '<div data-node-id="mounted" data-type="NodeParagraph"><div contenteditable="true">'
+     + '<span data-type="em">Badge</span><span data-type="em code">Value</span><span data-type="em sub">Rd</span></div></div>');
+   }, {once:true});
+   editor.scrollTop = 160;
+  });
+  const chart = page.locator('[data-node-id="flow"] svg');
+  await chart.locator('path').nth(1).waitFor({state:'attached'});
+  assert.equal(await chart.locator('path').count(), 2);
+  assert.equal(await chart.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 255, 255)');
+  const chip = page.locator('[data-node-id="mounted"] [data-type="em sub"]');
+  await page.waitForFunction(() => document.querySelector('[data-node-id="mounted"] [data-type="em sub"]')?.offsetWidth === 6);
+  await page.locator('[data-node-id="mounted"] [data-type="em code"]').hover();
+  assert((await chip.boundingBox()).width > 6);
+ } finally { await page.close(); }
+});
+
 test('MV-BUG-0048/C73: scope-rule fallback preserves boundaries without requiring a newer browser',async()=>{
  const {page}=await fixture();
  try{

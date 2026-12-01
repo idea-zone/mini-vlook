@@ -139,10 +139,14 @@ export function createPalette(options) {
   function message(text = '') {
     if (status) { status.textContent = text; status.hidden = !text; }
   }
+  function setMenuOpen(open) {
+    menu.hidden = !open;
+    trigger.setAttribute('aria-expanded', String(open));
+    root.toggleAttribute('data-mv-palette-open', open);
+  }
   function close(refocus = false) {
     if (!menu) return;
-    menu.hidden = true;
-    trigger.setAttribute('aria-expanded', 'false');
+    setMenuOpen(false);
     if (refocus && trigger.isConnected) trigger.focus();
   }
   function position() {
@@ -159,8 +163,7 @@ export function createPalette(options) {
     menu.style.top = `${useAbove ? Math.max(8, r.top - 4 - Math.min(menu.scrollHeight, room)) : Math.max(8, r.bottom + 4)}px`;
   }
   function open(last = false) {
-    menu.hidden = false;
-    trigger.setAttribute('aria-expanded', 'true');
+    setMenuOpen(true);
     position();
     const item = last ? menu.querySelector('[role="menuitem"]') : document.getElementById((active || options[0]).id);
     item?.focus();
@@ -173,7 +176,7 @@ export function createPalette(options) {
       if (!destroyed && active === option) {
         unsaved = true;
         message('配色已应用，保存失败。请重新选择以重试。');
-        if (menu) { menu.hidden = false; trigger.setAttribute('aria-expanded', 'true'); position(); }
+        if (menu) { setMenuOpen(true); position(); }
         console.error('[Mini-VLOOK]', error);
       }
     }
@@ -323,6 +326,7 @@ export function createPalette(options) {
     mountObserver?.disconnect();
     observer.disconnect();
     cleanups.forEach(fn => fn());
+    close();
     trigger?.remove(); menu?.remove();
     document.body.removeAttribute('mini-vlook-mode');
     for (const [name, value, priority] of originalText) {
