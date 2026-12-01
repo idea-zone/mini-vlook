@@ -141,7 +141,15 @@ export function createShellLayout(layouts, toolbar) {
   // Focus can scroll a flex ancestor without resizing it. Its splitter moves
   // relative to the overlaid toolbar, so size observation alone is insufficient.
   listen(doc, 'scroll', event => {
-    if (event.target === doc || [...records.keys()].some(e => event.target.contains?.(e))) refresh();
+    // Editor wheel events are frequent and do not change the shell geometry.
+    // Only refresh when the scrolled node owns one of the measured layout
+    // elements. This keeps dock/splitter protection while removing a geometry
+    // read/write from every document scroll frame.
+    const target = event.target;
+    if (!target || target === doc) return;
+    for (const element of records.keys()) {
+      if (target.contains?.(element)) { refresh(); break; }
+    }
   });
   listen(doc, 'click', event => {
     const node = event.target.closest?.(actionSelector);

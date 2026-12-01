@@ -471,7 +471,14 @@ test('MV-BUG-0043/C41: legacy commands keep keyboard behavior without buttons or
     await page.evaluate(()=>legacyCalls.length=0);
     await page.keyboard.press('Control+Alt+0');
     assert.equal(await page.evaluate(()=>legacyConfig.theme.codelabel.render.enable),true);
-    assert.equal(await page.evaluate(()=>legacyCalls.length),1);
+    await page.waitForFunction(()=>legacyCalls.length===1);
+    const synchronous = await page.evaluate(() => {
+      legacyCalls.length = 0;
+      document.body.dispatchEvent(new KeyboardEvent('keyup', {key:'a', bubbles:true}));
+      return legacyCalls.length;
+    });
+    assert.equal(synchronous,0,'ordinary key handling is deferred out of the key event');
+    await page.waitForFunction(()=>legacyCalls.length===1);
     await page.evaluate(()=>{legacyCalls.length=0;theme.eventTarget.dispatchEvent(new Event('destroy'));});
     await page.keyboard.press('Control+Alt+0');await page.keyboard.press('Control+0');
     assert.equal(await page.evaluate(()=>legacyCalls.length),0,'unload removes hotkeys');

@@ -88,6 +88,7 @@ export function createBadgeColorVisibility() {
   let scoped=true;
   try{const probe=sheet.insertRule('@scope (body) {}',sheet.cssRules.length);sheet.deleteRule(probe);}catch{scoped=false;}
   let frame, destroyed=false, composing=false, discoverNeeded=true, selectionNeeded=true;
+  let selectionScope;
   let openRows=new Set(),openCodes=new Set();
   const scopes='.protyle-wysiwyg [contenteditable]';
   const dirtyEditors = new Set();
@@ -179,16 +180,21 @@ export function createBadgeColorVisibility() {
       }
     }
   }
-  function selectionState() {
+  function selectionState(preferredScope) {
     openRows=new Set();openCodes=new Set();
     const selection=document.getSelection();
     if(selection?.rangeCount && document.activeElement?.closest('.protyle-wysiwyg')){
       const range=selection.getRangeAt(0);
       if(selection.isCollapsed){
         const node=selection.focusNode,element=node?.nodeType===1?node:node?.parentElement;
-        const scope=element?.closest('[contenteditable]');if(states.has(scope))openRows.add(scope);
+        const scope=element?.closest('[contenteditable]');if(states.get(scope)?.groups.length)openRows.add(scope);
       }else{
-        for(const [scope,state] of states)if(!state.preview && range.intersectsNode(scope))openRows.add(scope);
+        if (preferredScope) {
+          const state = states.get(preferredScope);
+          if (state?.groups.length && !state.preview && range.intersectsNode(preferredScope)) openRows.add(preferredScope);
+        } else {
+          for(const [scope,state] of states)if(!state.preview && state.groups.length && range.intersectsNode(scope))openRows.add(scope);
+        }
       }
       for(const scope of openRows){
         for(const group of states.get(scope).groups)if(badgeContainsSelection(group,selection))openCodes.add(group.code);
@@ -313,7 +319,12 @@ export function createBadgeColorVisibility() {
       render(scope, selector);
     }
     dirty.clear();
-    if(selectionNeeded && !composing){selectionNeeded=false;selectionState();}
+    if(selectionNeeded && !composing){
+      selectionNeeded=false;
+      const scope = selectionScope;
+      selectionScope = undefined;
+      selectionState(scope);
+    }
     if(rebuildPending){
       // Parse initial/structural batches once, rather than repeatedly rebuilding
       // the browser rule set for thousands of individual insertRule calls.
@@ -338,7 +349,14 @@ export function createBadgeColorVisibility() {
     }
   }
   const schedule=()=>{if(!destroyed && frame===undefined)frame=requestAnimationFrame(update);};
-  const onSelection=()=>{selectionNeeded=true;schedule();};
+  const onSelection=event=>{
+    selectionNeeded=true;
+    if (event?.type === 'input') {
+      const target = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
+      selectionScope = target?.closest?.('[contenteditable]') || undefined;
+    } else selectionScope = undefined;
+    schedule();
+  };
   function onColorCommit(event) {
     for (const scope of event.target.querySelectorAll('[contenteditable]')) {
       if (states.has(scope)) dirty.add(scope);
@@ -360,6 +378,11 @@ export function createBadgeColorVisibility() {
       }
       const scope=target?.closest('[contenteditable]');
       if(scope && editor && !scope.closest('.av')){
+        // Plain text edits in a scope with no rendered VLOOK groups cannot
+        // change the generated badge rules. Leave that scope out of the
+        // frame so ordinary typing does not trigger a full inline parse.
+        if (record.type === 'characterData' && states.get(scope)?.groups.length === 0
+          && !target.closest('span[data-type],code,[custom-codelabel-wz-title],[custom-codelabel-wz-msg]')) continue;
         if(states.has(scope))dirty.add(scope);else dirtyEditors.add(editor);
         if (record.attributeName === 'contenteditable') dirtyEditors.add(editor);
         selectionNeeded=true;

@@ -17,6 +17,9 @@ export function RenderVLook13() {
     for (const id of ['toolbar-theme-style-codelabel', 'toolbar-theme-style-codelabelrender']) removeToolbarItem(id);
     const body = document.body;
     const timers = new Set();
+    const pendingBlocks = new Set();
+    let blockFrame;
+    let fullTimer;
     let destroyed = false;
     const phoneticType = config.theme.codelabel.ptype.find(item => item.typeid === 'pg');
     const sourceSelector = 'span[data-type="code"]:not(.vk-pg)';
@@ -43,16 +46,36 @@ export function RenderVLook13() {
     });
     // SiYuan can replace an edited block with its saved source after a color write.
     if (phoneticType) phonetics.observe(body, {childList:true, subtree:true});
+    const scheduleBlock = block => {
+        if (destroyed || !block?.isConnected) return;
+        pendingBlocks.add(block);
+        if (blockFrame !== undefined) return;
+        blockFrame = requestAnimationFrame(() => {
+            blockFrame = undefined;
+            if (destroyed || config.theme.codelabel.render.enable === false) {
+                pendingBlocks.clear();
+                return;
+            }
+            const blocks = [...pendingBlocks];
+            pendingBlocks.clear();
+            for (const pending of blocks) if (pending.isConnected) render(pending);
+        });
+    };
     const schedule = () => {
-        const timer = setTimeout(() => { timers.delete(timer); if (!destroyed) renderAll(); }, 0);
-        timers.add(timer);
+        if (destroyed || fullTimer !== undefined) return;
+        fullTimer = setTimeout(() => {
+            timers.delete(fullTimer);
+            fullTimer = undefined;
+            if (!destroyed) renderAll();
+        }, 0);
+        timers.add(fullTimer);
     };
     const onKeyUp = e => {
         if (['Control', 'Meta', 'Alt', 'Shift'].includes(e.key)) return;
         const el = mv.GetSiyuanBlock(document.getSelection()?.focusNode?.parentElement);
         if (isKey(e, config.theme.hotkeys.codelabel.render))
             config.theme.codelabel.render.enable = !config.theme.codelabel.render.enable;
-        if (config.theme.codelabel.render.enable !== false) render(el);
+        if (config.theme.codelabel.render.enable !== false) scheduleBlock(el);
         if (isKey(e, config.theme.hotkeys.codelabel.render2)) schedule();
     };
     const destroy = () => {
@@ -60,6 +83,11 @@ export function RenderVLook13() {
         destroyed = true;
         phonetics.disconnect();
         body.removeEventListener('keyup', onKeyUp);
+        if (blockFrame !== undefined) cancelAnimationFrame(blockFrame);
+        blockFrame = undefined;
+        pendingBlocks.clear();
+        if (fullTimer !== undefined) clearTimeout(fullTimer);
+        fullTimer = undefined;
         owner.eventTarget?.removeEventListener('destroy', destroy);
         timers.forEach(clearTimeout);
         timers.clear();
