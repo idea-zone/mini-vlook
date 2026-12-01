@@ -3116,3 +3116,158 @@ test('C45/47: 11 palettes × 2 modes constrain long content, preserve editing, e
  await page.setViewportSize({width:320,height:480});await open(page);const b=await page.locator('[role="dialog"]').boundingBox();assert(b.width<=296);assert(b.height<=456);
  }finally{await page.close();}
 });
+
+async function mountHoverFixture(page, {layout = 'attribute-card', paragraphOnly = false} = {}) {
+ await page.evaluate(({layout, paragraphOnly}) => {
+  const editor = document.createElement('div');
+  editor.className = 'protyle hover-fixture';
+  editor.style.cssText = 'position:fixed;inset:80px auto auto 50px;width:560px;height:310px;z-index:100;';
+  const attributes = {
+   'attribute-card': 'data-type="NodeBlockquote" custom-f="card"',
+   'vlook-card': 'class="bq" data-type="NodeBlockquote" data-mv-vlook-link-card="summary"',
+   'native-columns': 'class="sb" data-sb-layout="row" data-type="NodeSuperBlock"',
+   'quote-columns': 'class="bq" data-type="NodeBlockquote"',
+   'list-columns': 'class="li" data-type="NodeListItem"',
+  };
+  const column = (suffix, left) =>
+   `<div data-hover-source data-node-id="card-${suffix}" ${attributes[layout]} style="left:${left}px;top:14px">
+     <div data-node-id="paragraph-${suffix}" data-type="NodeParagraph">Paragraph ${suffix}</div>
+    </div>`;
+  const columns = column('a', 70) + column('b', 260);
+  const markup = {
+   'attribute-card': columns,
+   'vlook-card': columns,
+   'native-columns': `<div class="sb" data-node-id="native-columns" data-sb-layout="col">${columns}</div>`,
+   'quote-columns': `<div class="hr"></div>${columns}`,
+   'list-columns': `<div class="hr"></div><div class="list" data-subtype="u">${columns}</div>`,
+  };
+  editor.innerHTML = `
+   <style>
+    .hover-fixture > .protyle-wysiwyg { position:relative; height:100%; background:white; }
+    .hover-fixture [data-hover-source] { position:absolute; width:176px; height:34px; }
+    .hover-fixture > .protyle-gutters {
+     position:absolute; display:flex; width:44px; height:34px; z-index:2; padding:0; margin:0;
+    }
+    .hover-fixture > .protyle-gutters.fn__none { display:none; }
+    .hover-fixture > .protyle-gutters > button { flex:1; min-width:0; padding:0; }
+   </style>
+   <div class="protyle-wysiwyg">
+    ${markup[layout]}
+    <div class="av" data-node-id="table" data-av-type="table"><div class="av__body">
+     <div data-hover-source class="av__row" data-id="row-a" style="left:87px;top:90px">Row A</div>
+     <div data-hover-source class="av__row" data-id="row-b" style="left:87px;top:124px">Row B</div>
+    </div></div>
+    <div data-hover-source data-node-id="ordinary" style="left:70px;top:205px">Ordinary paragraph</div>
+   </div>
+   <div class="protyle-gutters fn__none"></div>`;
+  document.body.append(editor);
+  const gutter = editor.querySelector('.protyle-gutters');
+  // Model the host's routing when the mouse enters the source, the native gutter or the gap.
+  editor.addEventListener('mouseover', e => {
+   if (gutter.contains(e.target)) return;
+   const source = e.target.closest('[data-hover-source]');
+   if (!source) {
+    gutter.classList.add('fn__none');
+    return;
+   }
+   const {left, top} = source.getBoundingClientRect();
+   const editorRect = editor.getBoundingClientRect();
+   const gap = source.dataset.id ? 17 : 14;
+   gutter.style.left = `${left - editorRect.left - 44 - gap}px`;
+   gutter.style.top = `${top - editorRect.top}px`;
+   if (source.dataset.id) {
+    const rowId = source.dataset.id;
+    gutter.innerHTML = `<button data-type="NodeAttributeViewRow" data-node-id="table" data-row-id="${rowId}">+</button>
+     <button data-type="NodeAttributeViewRowMenu" data-node-id="table" data-row-id="${rowId}">row</button>`;
+   } else if (source.dataset.nodeId !== 'ordinary') {
+    const paragraph = `<button data-type="NodeParagraph" data-node-id="${source.firstElementChild.dataset.nodeId}">para</button>`;
+    if (layout === 'list-columns') {
+     gutter.innerHTML = `<button data-type="NodeListItem" data-node-id="${source.dataset.nodeId}">item</button>`;
+    } else {
+     gutter.innerHTML = paragraphOnly ? paragraph
+      : `<button data-type="NodeBlockquote" data-node-id="${source.dataset.nodeId}">card</button>${paragraph}`;
+    }
+   } else {
+    gutter.innerHTML = '<button data-type="NodeParagraph" data-node-id="ordinary">para</button>';
+   }
+   gutter.classList.remove('fn__none');
+  });
+  gutter.addEventListener('contextmenu', e => {
+   const button = e.target.closest('button');
+   if (button) gutter.dataset.menuTarget = button.dataset.rowId ?? button.dataset.nodeId;
+   e.preventDefault();
+  });
+ }, {layout, paragraphOnly});
+ return page.locator('.hover-fixture > .protyle-gutters');
+}
+
+async function reachGutter(page, source, icon) {
+ const box = await source.boundingBox();
+ const y = box.y + 17;
+ await page.mouse.move(box.x + 16, y);
+ const button = await icon.boundingBox();
+ assert(button, 'the native button appeared');
+ const gapX = (button.x + button.width + box.x) / 2;
+ await page.mouse.move(gapX, y, {steps: 9});
+ assert(await page.evaluate(({x,y}) => document.elementFromPoint(x,y).matches('.protyle-gutters'), {x:gapX,y}),
+  'the path across the gap belongs to the active gutter');
+ assert(await icon.isVisible(), 'the original native target stays visible in the gap');
+ await page.mouse.move(button.x + button.width / 2, y, {steps: 6});
+ await page.mouse.click(button.x + button.width / 2, y, {button:'right'});
+}
+
+test('MV-BUG-0063: card gutter reaches the right block across a column gap',async()=>{
+ const {page} = await fixture();
+ try {
+  const gutter = await mountHoverFixture(page);
+  for (const suffix of ['b','a']) {
+   await reachGutter(page, page.locator(`.hover-fixture [data-node-id="card-${suffix}"]`),
+    gutter.locator(`[data-node-id="paragraph-${suffix}"]`));
+   assert.equal(await gutter.getAttribute('data-menu-target'), `paragraph-${suffix}`);
+  }
+  await page.locator('.hover-fixture [data-node-id="ordinary"]').hover();
+  assert.equal(await gutter.getAttribute('data-mv-gutter-bridge'), null);
+  await gutter.locator('[data-node-id="ordinary"]').click({button:'right'});
+  assert.equal(await gutter.getAttribute('data-menu-target'), 'ordinary');
+ } finally { await page.close(); }
+});
+
+test('MV-BUG-0063: database gutter keeps each row handle and clears on scroll and unload',async()=>{
+ const {page} = await fixture();
+ try {
+  const gutter = await mountHoverFixture(page);
+  for (const id of ['row-b','row-a']) {
+   await reachGutter(page, page.locator(`.hover-fixture [data-id="${id}"]`),
+    gutter.locator(`[data-type="NodeAttributeViewRowMenu"][data-row-id="${id}"]`));
+   assert.equal(await gutter.getAttribute('data-menu-target'), id);
+  }
+  await gutter.evaluate(el => el.previousElementSibling.dispatchEvent(new Event('scroll')));
+  assert.equal(await gutter.getAttribute('data-mv-gutter-bridge'), null);
+  await page.locator('.hover-fixture [data-id="row-b"]').hover();
+  assert.equal(await gutter.getAttribute('data-mv-gutter-bridge'), 'right');
+  await page.evaluate(() => window.content.destroy());
+  assert.equal(await gutter.getAttribute('data-mv-gutter-bridge'), null);
+  assert.equal(await gutter.evaluate(el => el.style.getPropertyValue('--mv-gutter-bridge-width')), '');
+  await page.locator('.hover-fixture [data-id="row-a"]').hover();
+  assert.equal(await gutter.getAttribute('data-mv-gutter-bridge'), null);
+ } finally { await page.close(); }
+});
+
+for (const layout of ['attribute-card', 'vlook-card', 'native-columns', 'quote-columns', 'list-columns']) {
+ test(`MV-BUG-0063: ${layout} follows the native block mark without an outer container mark`, async () => {
+  const {page} = await fixture();
+  try {
+   const gutter = await mountHoverFixture(page, {layout, paragraphOnly:true});
+   const column = page.locator('.hover-fixture [data-hover-source][data-node-id="card-b"]');
+   const expected = layout === 'list-columns' ? 'card-b' : 'paragraph-b';
+   await reachGutter(page, column, gutter.locator(`[data-node-id="${expected}"]`));
+   assert.equal(await gutter.getAttribute('data-menu-target'), expected);
+
+   // A host update to a different column should immediately release the current gap.
+   await gutter.evaluate((element, id) => {
+    element.innerHTML = `<button data-type="NodeParagraph" data-node-id="${id}">other</button>`;
+   }, 'paragraph-a');
+   assert.equal(await gutter.getAttribute('data-mv-gutter-bridge'), null);
+  } finally { await page.close(); }
+ });
+}

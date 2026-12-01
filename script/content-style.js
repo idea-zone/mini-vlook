@@ -5,6 +5,7 @@ import { createBadgeColorVisibility } from './badge-color-visibility.js';
 import { createColorCodeTags } from './color-code-tags.js';
 import { createOrderedListStyle } from './ordered-list-style.js';
 import { createVlookLinkCardLayout } from './link-card-layout.js';
+import { createGutterHover } from './gutter-hover.js';
 import { paragraphDecorations, paragraphFormats } from './paragraph-style-config.js';
 import { paragraphDecorationAttribute, paragraphModeAttribute, paragraphOverrides } from './paragraph-style.js';
 
@@ -119,6 +120,7 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
   const badgeColors = createBadgeColorVisibility();
   const colorCodeTags = createColorCodeTags();
   const linkCards = createVlookLinkCardLayout();
+  const gutterHover = createGutterHover();
   const orderedLists = createOrderedListStyle();
   const slashMenu = createSlashMenu();
   const root = document.documentElement;
@@ -330,6 +332,7 @@ export function createContentStyle({owner = window.theme, persist = setItems} = 
     if (destroyed) return;
     destroyed = true; dialog?.destroy();
     badgeColors.destroy(); colorCodeTags.destroy(); linkCards.destroy(); orderedLists.destroy(); slashMenu.destroy(); paragraphStyle.remove();
+    gutterHover.destroy();
     for (const [name,value] of originals) { if(value===null)root.removeAttribute(name);else root.setAttribute(name,value); }
     restoreFonts(); owner.eventTarget?.removeEventListener('destroy',destroy);
     if(owner.destroyContentStyle===destroy)delete owner.destroyContentStyle;

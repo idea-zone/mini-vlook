@@ -811,3 +811,15 @@ html[data-mv-content-block-ref-style="button"] :is(.protyle-wysiwyg,.b3-typograp
 }
 html[data-mv-content-block-ref-brackets="true"] :is(.protyle-wysiwyg,.b3-typography,.table__cell-rich) span[data-type~="block-ref"]:not(.av__celltext,.custom-codelabel-wz)::before { content: "[["; }
 html[data-mv-content-block-ref-brackets="true"] :is(.protyle-wysiwyg,.b3-typography,.table__cell-rich) span[data-type~="block-ref"]:not(.av__celltext,.custom-codelabel-wz)::after { content: "]]"; }
+
+/* Keep the host gutter hovered across the gap to a card, column or database row. */
+.protyle > .protyle-gutters[data-mv-gutter-bridge]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: var(--mv-gutter-bridge-width);
+  pointer-events: auto;
+}
+
+.protyle > .protyle-gutters[data-mv-gutter-bridge="right"]::after { left: 100%; }
+.protyle > .protyle-gutters[data-mv-gutter-bridge="left"]::after { right: 100%; }
