@@ -208,6 +208,11 @@ html[data-mv-content-tabs-style] :is(.protyle-wysiwyg,.b3-typography) :is(.tabs,
 :is(.protyle-wysiwyg,.b3-typography) .code-block > .hljs {
  font-family: var(--vlook-content-code-font); background: var(--vlook-content-code-bg);
 }
+/* Flowchart.js draws black connectors. SiYuan's default themes use white for this canvas. */
+:is(.protyle-wysiwyg,.b3-typography,.table__cell-rich,.mindmap-view__content)
+ [data-subtype="flowchart"] [contenteditable="false"] svg {
+ background-color: #fff;
+}
 /* Document table paint leaves inline cell colors and the host layout in control. */
 :is(.protyle-wysiwyg,.b3-typography) table th {
  background-color: var(--m-d-fc-a); color: var(--m-d-bc);

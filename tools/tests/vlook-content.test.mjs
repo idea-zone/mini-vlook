@@ -34,6 +34,51 @@ for(const mode of ['light','dark']) test(`content computed styles and nested tab
 });
 test('entry imports content adapter',()=>assert(readFileSync('theme.css','utf8').includes('./styles/vlook-content.css')));
 
+test('MV-BUG-0061: the native Flowchart canvas stays readable in both modes', async () => {
+ const page = await browser.newPage();
+ try {
+  const graphic = '<svg width="120" height="80"><defs><marker id="arrow"><use href="#arrow-shape" fill="black"/></marker>'
+    + '<path id="arrow-shape" d="M0 0L5 5L0 10Z"/></defs>'
+    + '<rect class="flowchart" fill="#ffffff" stroke="#000000" width="60" height="20"/>'
+    + '<text class="flowchartt" fill="#000000">Start</text>'
+    + '<path stroke="#000000" fill="none" d="M30 20L30 60" marker-end="url(#arrow)"/>'
+    + '<rect class="flowchart" fill="#ffd678" width="60" height="20" y="60"/></svg>';
+  const block = subtype => `<div class="render-node" data-subtype="${subtype}">
+   <div class="protyle-icons"><svg width="16" height="16"></svg></div>
+   <div contenteditable="false" spin="1"><div>${graphic}</div></div></div>`;
+  const surfaces = ['protyle-wysiwyg','b3-typography','table__cell-rich','mindmap-view__content'];
+  await page.setContent(`<style>
+    :is(.protyle-wysiwyg,.b3-typography,.table__cell-rich,.mindmap-view__content)
+    [data-subtype="flowchart"] [contenteditable="false"] svg {
+     background: var(--b3-theme-on-primary); border-radius: 5px;
+    }
+   </style>${surfaces.map(surface => `<div class="${surface}">${block('flowchart')}${block('mermaid')}</div>`).join('')}`);
+  await page.addStyleTag({content:css});
+  for (const mode of ['light','dark']) {
+   await page.evaluate(mode => {
+    document.documentElement.dataset.themeMode = mode;
+    document.documentElement.style.setProperty('--b3-theme-on-primary', '#000');
+   }, mode);
+   const diagrams = await page.locator('[data-subtype="flowchart"] > [spin="1"] svg').evaluateAll(svgs => svgs.map(svg => ({
+    canvas: getComputedStyle(svg).backgroundColor,
+    radius: getComputedStyle(svg).borderRadius,
+    label: getComputedStyle(svg.querySelector('text')).fill,
+    line: getComputedStyle(svg.querySelector('[marker-end]')).stroke,
+    arrow: getComputedStyle(svg.querySelector('marker use')).fill,
+    custom: getComputedStyle(svg.lastElementChild).fill,
+   })));
+   assert.equal(diagrams.length, surfaces.length);
+   for (const diagram of diagrams) assert.deepEqual(diagram, {
+    canvas:'rgb(255, 255, 255)', radius:'5px', label:'rgb(0, 0, 0)',
+    line:'rgb(0, 0, 0)', arrow:'rgb(0, 0, 0)', custom:'rgb(255, 214, 120)',
+   });
+   const otherBackgrounds = await page.locator('[data-subtype="mermaid"] svg,.protyle-icons svg')
+    .evaluateAll(svgs => svgs.map(svg => getComputedStyle(svg).backgroundColor));
+   assert(otherBackgrounds.every(color => color === 'rgba(0, 0, 0, 0)'));
+  }
+ } finally { await page.close(); }
+});
+
 test('MV-BUG-0053: superblock columns and nested blocks have no decorative border while content styles survive',async()=>{
  const page=await browser.newPage();
  try{
