@@ -1557,6 +1557,70 @@ test('MV-BUG-0048/C73: thousand-badge structural parsing is incremental and neve
  }finally{await page.close();}
 });
 
+test('MV-BUG-0060/C99: plain edits and block replacement leave the dynamic stylesheet intact', async () => {
+ const {page} = await fixture();
+ try {
+  const result = await page.evaluate(async () => {
+   const editor = document.querySelector('.protyle-wysiwyg');
+   const plain = index => '<div data-type="NodeParagraph" data-node-id="plain-' + index
+    + '"><div contenteditable="true">Plain text</div><div class="protyle-attr"></div></div>';
+   editor.innerHTML = '<div data-node-id="badge"><div contenteditable="true">'
+    + '<span data-type="em">label</span><span data-type="em code">value</span></div></div>'
+    + Array.from({length: 1000}, (_, index) => plain(index)).join('');
+   const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+   await settle();
+   const style = document.querySelector('style[data-mv-badge-color-visibility]');
+   const initialSheet = style.sheet;
+   const changed = editor.children[500];
+   const query = document.querySelectorAll;
+   let documentScans = 0;
+   document.querySelectorAll = function(selector) {
+    if (selector.includes('[contenteditable]')) documentScans++;
+    return query.call(this, selector);
+   };
+   try {
+    changed.firstElementChild.firstChild.data += 'a';
+    changed.lastElementChild.append(document.createElement('span'));
+    await settle();
+    changed.outerHTML = plain(1001);
+    await settle();
+    return {documentScans, sameSheet: style.sheet === initialSheet,
+     badge: getComputedStyle(editor.querySelector('[data-type="em code"]')).borderTopStyle};
+   } finally {
+    document.querySelectorAll = query;
+   }
+  });
+  assert.deepEqual(result, {documentScans: 0, sameSheet: true, badge: 'solid'});
+ } finally { await page.close(); }
+});
+
+test('MV-BUG-0060/C99: identical block IDs in different panes keep their own styles through moves', async () => {
+ const {page} = await fixture();
+ try {
+  const result = await page.evaluate(async () => {
+   const markup = (label, divider) => '<div class="protyle"><div class="protyle-wysiwyg">'
+    + '<div data-node-id="same-block"><div contenteditable="true">'
+    + '<span data-type="em">' + label + '</span>' + divider
+    + '<span data-type="em code">value</span></div></div></div></div>';
+   const panes = document.createElement('section');
+   panes.innerHTML = markup('Badge', '') + markup('Ordinary italic', ' separated ');
+   document.body.prepend(panes);
+   const [badge, plain] = panes.children;
+   const displays = () => [badge, plain].map(pane => getComputedStyle(pane.querySelector('span')).display);
+   const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+   await settle();
+   const initial = displays();
+   panes.prepend(plain);
+   await settle();
+   const moved = displays();
+   badge.remove();
+   await settle();
+   return {initial, moved, remaining: getComputedStyle(plain.querySelector('span')).display};
+  });
+  assert.deepEqual(result, {initial: ['inline-block', 'inline'], moved: ['inline-block', 'inline'], remaining: 'inline'});
+ } finally { await page.close(); }
+});
+
 test('MV-BUG-0048/C73: scope-rule fallback preserves boundaries without requiring a newer browser',async()=>{
  const {page}=await fixture();
  try{

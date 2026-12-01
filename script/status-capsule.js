@@ -32,7 +32,8 @@ export function createStatusCapsule(layouts, refresh) {
     if(next!==status){release();status=next;if(status){
       original={marker:status.getAttribute('data-mv-status-capsule'),styles:save(status,names)};
       status.setAttribute('data-mv-status-capsule','');
-      observer.observe(status,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden']});
+      // Counter text can change on every edit. ResizeObserver already covers size changes.
+      observer.observe(status,{attributes:true,attributeFilter:['class','hidden']});
       resize.observe(status);
     }}
     const nextCenter=layouts.querySelector('.layout__center');

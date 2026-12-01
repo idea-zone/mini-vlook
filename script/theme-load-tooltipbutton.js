@@ -1,74 +1,55 @@
-/**
- * 选中文字的悬浮栏上增加按钮
- */
-  export{ appendToolbarBtn }
-  import { VLookPluginEnter } from "./theme-vlook-plugin.js";
-  
-  //#region *********************** 在工具栏添加相关按钮 ***********************
-  let toolbarObserver = null;
-  let retryTimer = null;
-  let retryCount = 0;
-  const maxRetryCount = 10;
+import {VLookPluginEnter} from './theme-vlook-plugin.js';
 
-  /**
-   * 往 toolbar 中添加按钮
-   * @param {node} protyle 需要添加功能按钮的 protyle editor
-   */
-  function appendToolbarBtn(protyle) {
-    const toolbars = protyle
-      ? Array.from(protyle.querySelectorAll(".protyle-toolbar"))
-      : Array.from(document.querySelectorAll(".protyle-toolbar"));
+const toolbarSelector = '.protyle-toolbar';
 
-    if (toolbars.length === 0) {
-      scheduleToolbarRetry();
-      return false;
-    }
+export function mountEditorToolbarButtons(owner = window.theme) {
+  owner.destroyEditorToolbarButtons?.();
+  const mounted = new Map();
 
-    toolbars.forEach((toolbar) => safeAppendToolbarBtn(toolbar));
-    return true;
-  }
-
-  function safeAppendToolbarBtn(toolbar) {
-    if (!toolbar || toolbar.querySelector('[data-type="wz-label"]')) return;
-    try {
-      let fragment = createToolbarBtn();
-      if (fragment) toolbar.appendChild(fragment);
-    } catch (error) {
-      console.warn("[Mini-VLOOK] appendToolbarBtn failed", error);
-    }
-  }
-
-  function scheduleToolbarRetry() {
-    if (retryTimer || retryCount >= maxRetryCount) return;
-    retryTimer = window.setTimeout(() => {
-      retryTimer = null;
-      retryCount += 1;
-      appendToolbarBtn();
-    }, 300);
-  }
-
-  function observeToolbarMount() {
-    if (toolbarObserver || !document.body) return;
-    toolbarObserver = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        for (const node of mutation.addedNodes) {
-          if (node.nodeType !== Node.ELEMENT_NODE) continue;
-          if (node.matches?.(".protyle-toolbar")) safeAppendToolbarBtn(node);
-          node.querySelectorAll?.(".protyle-toolbar").forEach((toolbar) => safeAppendToolbarBtn(toolbar));
-        }
-      }
+  function append(toolbar) {
+    if (!toolbar.isConnected) return;
+    const previous = mounted.get(toolbar);
+    if (previous?.every(node => node.parentNode === toolbar)) return;
+    previous?.forEach(node => {
+      if (node.parentNode === toolbar) node.remove();
     });
-    toolbarObserver.observe(document.body, { childList: true, subtree: true });
-    window.theme?.eventTarget?.addEventListener("destroy", () => toolbarObserver?.disconnect(), { once: true });
+    const fragment = VLookPluginEnter.ToolBarShow();
+    mounted.set(toolbar, [...fragment.childNodes]);
+    toolbar.append(fragment);
   }
 
-  observeToolbarMount();
-
-  /**
-   * 创建 toolbar 功能按钮
-   * @returns
-   */
- function createToolbarBtn() {
-    return VLookPluginEnter.ToolBarShow();
+  function collect(node, toolbars) {
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (node.matches(toolbarSelector)) toolbars.add(node);
+    if (node.firstElementChild) node.querySelectorAll(toolbarSelector).forEach(toolbar => toolbars.add(toolbar));
   }
-  //#endregion *********************** 在工具栏添加相关按钮
+
+  const observer = new MutationObserver(records => {
+    const toolbars = new Set();
+    for (const {target, addedNodes, removedNodes} of records) {
+      if (target.matches?.(toolbarSelector)) toolbars.add(target);
+      for (const node of addedNodes) collect(node, toolbars);
+      for (const node of removedNodes) collect(node, toolbars);
+    }
+    for (const toolbar of toolbars) {
+      if (toolbar.isConnected) append(toolbar);
+      else {
+        mounted.get(toolbar)?.forEach(node => {
+          if (node.parentNode === toolbar) node.remove();
+        });
+        mounted.delete(toolbar);
+      }
+    }
+  });
+  document.querySelectorAll(toolbarSelector).forEach(append);
+  observer.observe(document.body, {childList: true, subtree: true});
+  function destroy() {
+    observer.disconnect();
+    for (const nodes of mounted.values()) nodes.forEach(node => node.remove());
+    mounted.clear();
+    owner.eventTarget?.removeEventListener('destroy', destroy);
+    if (owner.destroyEditorToolbarButtons === destroy) delete owner.destroyEditorToolbarButtons;
+  }
+  owner.destroyEditorToolbarButtons = destroy;
+  owner.eventTarget?.addEventListener('destroy', destroy, {once: true});
+}

@@ -254,6 +254,40 @@ test('MV-BUG-0026/0034 C76: 44 palettes/densities use a 24px capsule and hide on
  }finally{await page.close()}
 });
 
+test('MV-BUG-0060/C99: word count updates do not remeasure a stable layout', async () => {
+  const page = await fixture(0);
+  try {
+    const measured = await page.evaluate(async () => {
+      const status = document.getElementById('status');
+      const counter = status.querySelector('.status__counter');
+      const settle = async () => {
+        for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
+      };
+      configureBottom(0);
+      counter.textContent = '100 words';
+      status.style.setProperty('width', '180px', 'important');
+      await settle();
+      const layouts = document.getElementById('layouts');
+      const read = layouts.getBoundingClientRect.bind(layouts);
+      let count = 0;
+      layouts.getBoundingClientRect = () => { count++; return read(); };
+      try {
+        counter.textContent = '101 words';
+        await settle();
+        counter.firstChild.data = '102 words';
+        await settle();
+        const duringTyping = count;
+        status.classList.add('fn__none');
+        await settle();
+        return {duringTyping, visibilityRefreshed: count > duringTyping};
+      } finally {
+        delete layouts.getBoundingClientRect;
+      }
+    });
+    assert.deepEqual(measured, {duringTyping: 0, visibilityRefreshed: true});
+  } finally { await page.close(); }
+});
+
 test('MV-BUG-0026: status icons share the text centerline in the native toolbar box', async () => {
   const page = await fixture(0);
   try {

@@ -90,45 +90,92 @@ export function createBadgeColorVisibility() {
   let frame, destroyed=false, composing=false, discoverNeeded=true, selectionNeeded=true;
   let openRows=new Set(),openCodes=new Set();
   const scopes='.protyle-wysiwyg [contenteditable]';
+  const dirtyEditors = new Set();
+  let pathContainers = new WeakSet();
   const iconRules = createLinkButtonIcons();
   const previewFootnotes = createPreviewFootnoteLinks();
-  function domPath(element) {
-    const parts=[];let node=element;
-    while(node && node!==document.documentElement){
-      if(node===document.body){parts.unshift('body');return parts.join(' > ');}
-      if(node.id){parts.unshift(`#${CSS.escape(node.id)}`);return parts.join(' > ');}
-      parts.unshift(`:nth-child(${[...node.parentElement.children].indexOf(node)+1})`);node=node.parentElement;
+  function createSelectorCache() {
+    const paths = new Map(), positions = new Map();
+    function position(element) {
+      const parent = element.parentElement;
+      pathContainers.add(parent);
+      if (!positions.has(parent)) positions.set(parent, new Map([...parent.children].map((child, index) => [child, index + 1])));
+      return `:nth-child(${positions.get(parent).get(element)})`;
     }
-    return `html > ${parts.join(' > ')}`;
+    function path(element) {
+      if (element === document.body) return 'body';
+      if (element === document.documentElement) return 'html';
+      if (element.id) return `#${CSS.escape(element.id)}`;
+      if (!paths.has(element)) paths.set(element, `${path(element.parentElement)} > ${position(element)}`);
+      return paths.get(element);
+    }
+    return element => {
+      const block = element.parentElement, root = block.closest('.protyle-wysiwyg');
+      const id = block.getAttribute('data-node-id');
+      if (!root || id === null) return {prefix: path(element)};
+      const anchor = path(root);
+      const blockSelector = `[data-node-id="${CSS.escape(id)}"]`;
+      const member = '[contenteditable]' + position(element);
+      return {prefix: `${anchor} ${blockSelector} > ${member}`, anchor, blockSelector, member};
+    };
   }
-  function selector(element) {
-    const block=element.parentElement,root=element.closest('.protyle-wysiwyg');
-    if(root && block.hasAttribute('data-node-id'))return `${domPath(root)} [data-node-id="${CSS.escape(block.getAttribute('data-node-id'))}"] > :nth-child(${[...block.children].indexOf(element)+1})`;
-    return domPath(element);
+  function scopeStarts(locations) {
+    const starts = [], anchors = new Map();
+    for (const {prefix, anchor, blockSelector, member} of locations) {
+      if (!anchor) {
+        starts.push(prefix);
+        continue;
+      }
+      if (!anchors.has(anchor)) anchors.set(anchor, new Map());
+      const children = anchors.get(anchor);
+      if (!children.has(member)) children.set(member, []);
+      children.get(member).push(blockSelector);
+    }
+    for (const [anchor, children] of anchors) {
+      for (const [member, blocks] of children) {
+        const parent = blocks.length === 1 ? blocks[0] : `:is(${blocks.join(',')})`;
+        starts.push(`${anchor} ${parent} > ${member}`);
+      }
+    }
+    return starts.join(',');
   }
-  function discover() {
-    previewFootnotes.scan();
+  function discover(selector, editor) {
     const previews = new Set();
-    for (const link of document.querySelectorAll(previewButtonLink)) {
-      if (link.closest('.protyle-wysiwyg,' + linkButtonExclusions)) continue;
-      previews.add((link.parentElement.matches('em,strong,b,i') ? link.parentElement : link).parentElement);
+    if (!editor) {
+      pathContainers = new WeakSet();
+      previewFootnotes.scan();
+      for (const link of document.querySelectorAll(previewButtonLink)) {
+        if (link.closest('.protyle-wysiwyg,' + linkButtonExclusions)) continue;
+        previews.add((link.parentElement.matches('em,strong,b,i') ? link.parentElement : link).parentElement);
+      }
     }
+    const candidates = editor ? editor.querySelectorAll('[contenteditable]') : document.querySelectorAll(scopes);
     for(const [scope,state] of states){
+      if (editor && state.editor !== editor) continue;
       if(!scope.isConnected || (state.preview ? !previews.has(scope) : !scope.matches(scopes) || scope.closest('.av'))){
-        rebuildPending=true;
+        if (state.signature) rebuildPending=true;
+        if (state.groups.length) selectionNeeded=true;
         states.delete(scope);dirty.delete(scope);
       }
     }
-    for(const scope of [...document.querySelectorAll(scopes), ...previews]){
+    for(const scope of [...candidates, ...previews]){
       if(scope.closest('.av'))continue;
+      const scopeEditor = scope.closest('.protyle-wysiwyg');
+      if (editor && scopeEditor !== editor) continue;
       if(!states.has(scope)){
-        states.set(scope,{rule:null,groups:[],prefix:'',signature:'',paragraph:null,preview:previews.has(scope)});dirty.add(scope);rebuildPending=true;
+        states.set(scope,{rule:null,groups:[],location:null,signature:'',paragraph:null,preview:previews.has(scope),editor:scopeEditor});dirty.add(scope);
       }
-      const state=states.get(scope),prefix=selector(scope),paragraph=state.preview ? null : paragraphContext(scope);
+      const state=states.get(scope),paragraph=state.preview || !scope.firstElementChild ? null : paragraphContext(scope);
+      state.editor = scopeEditor;
       if (paragraph !== state.paragraph) { state.paragraph = paragraph; dirty.add(scope); }
-      if(prefix!==state.prefix){
-        if(state.prefix)rebuildPending=true;
-        state.prefix=prefix;dirty.add(scope);
+      if (state.signature) {
+        const location = selector(scope);
+        if (location.prefix !== state.location.prefix) {
+          rebuildPending = true;
+          state.location = location;
+          if (!scoped) dirty.add(scope);
+          selectionNeeded = true;
+        }
       }
     }
   }
@@ -150,7 +197,8 @@ export function createBadgeColorVisibility() {
     const selectors=[], editLabels=[];
     for(const scope of openRows){
       const state=states.get(scope);
-      const child = node => state.prefix + ' > :nth-child(' + ([...scope.children].indexOf(node)+1) + ')';
+      if (!state.location) continue;
+      const child = node => state.location.prefix + ' > :nth-child(' + ([...scope.children].indexOf(node)+1) + ')';
       for (const group of state.groups) {
         if (group.kind === 'link-button' && openCodes.has(group.code)) editLabels.push(child(group.code));
       }
@@ -166,9 +214,11 @@ export function createBadgeColorVisibility() {
     if(selectionStyle.textContent!==css)selectionStyle.textContent=css;
   }
   const dot='display:inline-block!important;box-sizing:border-box;font-size:0!important;line-height:0!important;width:6px!important;height:6px!important;min-width:0!important;padding:0!important;margin-inline:3px;vertical-align:middle;border:0;border-radius:50%;overflow:hidden;';
-  function render(scope){
+  function render(scope, selector){
     const state=states.get(scope);if(!state)return;
-    const prefix=scoped?':scope':state.prefix,positions=new Map([...scope.children].map((node,i)=>[node,i+1]));
+    if (!state.groups.length && !state.paragraph && !state.signature) return;
+    const location = state.location ?? selector(scope);
+    const prefix=scoped?':scope':location.prefix,positions=new Map([...scope.children].map((node,i)=>[node,i+1]));
     const at=node=>`${prefix} > span[data-type]:nth-child(${positions.get(node)})`;
     const rules=[];
     const add=(sel,body)=>rules.push(`${sel}{${body}}`);
@@ -228,27 +278,40 @@ export function createBadgeColorVisibility() {
         add(at(color), 'color:var(--theme-wzline-valueColor);background:color-mix(in srgb,var(--theme-wzline-valueBgColor) 35%,white);padding:1px 3px!important;line-height:.8;');
       }
       const hover=members.map(node=>`:nth-child(${positions.get(node)})`).join(',');
-      const collapsed=[];
-      collapsed.push(`:where(html[data-mv-content-badge-color-visibility="cursor"] ${prefix}:not(:hover) > :nth-child(${positions.get(color)}))`);
-      collapsed.push(`:where(html[data-mv-content-badge-color-visibility="item"] ${prefix}:not(:has(> :is(${hover}):hover)) > :nth-child(${positions.get(color)}))`);
+      const chip = `span:where([data-type~="sub"]:nth-child(${positions.get(color)}))`;
+      const collapsed=[
+        `:where(html[data-mv-content-badge-color-visibility="cursor"] ${prefix}:not(:hover)) > ${chip}`,
+        `:where(html[data-mv-content-badge-color-visibility="item"] ${prefix}:not(:has(> :is(${hover}):hover))) > ${chip}`,
+      ];
       if(collapsed.length){
         rules.push(`@layer mv-badge-collapse-c73 {${collapsed.join(',')}{${dot}} ${collapsed.flatMap(sel=>[`${sel}::before`,`${sel}::after`]).join(',')}{display:none!important;}}`);
       }
     }
     const signature=rules.join('');if(signature===state.signature)return;
+    state.location = signature ? location : null;
     state.signature=signature;
-    if(scoped){rebuildPending=true;return;}
-    if(state.rule && !rebuildPending){
+    if (!signature || scoped || !state.rule) { rebuildPending = true; return; }
+    if(!rebuildPending){
       const index=[...sheet.cssRules].indexOf(state.rule);
       sheet.deleteRule(index);sheet.insertRule(ruleText(state),index);state.rule=sheet.cssRules[index];
     }
   }
-  const ruleText=state=>`${scoped?`@scope (${state.prefix})`:'@media all'} {${state.signature}}`;
+  const ruleText=state=>`@media all {${state.signature}}`;
   function update(){
     frame=undefined;if(destroyed)return;
-    if(discoverNeeded){discoverNeeded=false;discover();}
+    const selector=createSelectorCache();
+    if(discoverNeeded){discoverNeeded=false;discover(selector);}
+    else for (const editor of dirtyEditors) discover(selector, editor);
+    dirtyEditors.clear();
     if(dirty.size)selectionNeeded=true;
-    for(const scope of dirty){const state=states.get(scope);if(state){state.groups=state.preview ? previewButtonGroups(scope, previewFootnotes) : parseVlookColorGroups(scope);render(scope);}}
+    for(const scope of dirty){
+      const state=states.get(scope);
+      if(!state)continue;
+      state.groups=state.preview ? previewButtonGroups(scope, previewFootnotes)
+        : scope.firstElementChild ? parseVlookColorGroups(scope) : [];
+      state.paragraph = state.preview || !scope.firstElementChild ? null : paragraphContext(scope);
+      render(scope, selector);
+    }
     dirty.clear();
     if(selectionNeeded && !composing){selectionNeeded=false;selectionState();}
     if(rebuildPending){
@@ -261,13 +324,16 @@ export function createBadgeColorVisibility() {
         const buckets=new Map();
         for(const state of states.values())if(state.signature){
           if(!buckets.has(state.signature))buckets.set(state.signature,[]);
-          buckets.get(state.signature).push(state.prefix);
+          buckets.get(state.signature).push(state.location);
         }
-        style.textContent=baseCSS+[...buckets].map(([rules,prefixes])=>`@scope (:is(${prefixes.join(',')})) {${rules}}`).join('');
+        const css=baseCSS+[...buckets].map(([rules,locations])=>`@scope (${scopeStarts(locations)}) {${rules}}`).join('');
+        if (style.textContent !== css) style.textContent=css;
         sheet=style.sheet;
       }else{
-        style.textContent=baseCSS+[...states.values()].map(ruleText).join('');sheet=style.sheet;
-        let index=baseRuleCount;for(const state of states.values())state.rule=sheet.cssRules[index++];
+        const styled = [...states.values()].filter(state => state.signature);
+        style.textContent=baseCSS+styled.map(ruleText).join('');sheet=style.sheet;
+        let index=baseRuleCount;
+        for(const state of states.values())state.rule=state.signature ? sheet.cssRules[index++] : null;
       }
     }
   }
@@ -281,27 +347,40 @@ export function createBadgeColorVisibility() {
   }
   const onStart=()=>{selectionState();composing=true;};
   const onEnd=()=>{composing=false;onSelection();};
-  const relevant=node=>node?.nodeType===1 && (node.matches('.protyle-wysiwyg,.b3-typography') || node.querySelector('.protyle-wysiwyg,.b3-typography'));
+  const surfaces = '.protyle-wysiwyg,.b3-typography';
+  const relevant=node=>node.nodeType===1 && (node.matches(surfaces) || (node.firstElementChild && node.querySelector(surfaces)));
   const observer=new MutationObserver(records=>{
     for(const record of records){
       const target=record.target.nodeType===1?record.target:record.target.parentElement;
-      if (record.attributeName === 'custom-f') {
-        if (target?.closest('.protyle-wysiwyg')) {
-          for (const scope of states.keys()) if (target.contains(scope)) dirty.add(scope);
+      const editor = target?.closest('.protyle-wysiwyg');
+      if (record.attributeName === 'custom-f' && editor) {
+        for (const scope of target.querySelectorAll('[contenteditable]')) {
+          if (states.has(scope)) dirty.add(scope);
         }
       }
       const scope=target?.closest('[contenteditable]');
-      if(scope?.closest('.protyle-wysiwyg') && !scope.closest('.av')){
-        if(states.has(scope))dirty.add(scope);else discoverNeeded=true;
+      if(scope && editor && !scope.closest('.av')){
+        if(states.has(scope))dirty.add(scope);else dirtyEditors.add(editor);
+        if (record.attributeName === 'contenteditable') dirtyEditors.add(editor);
         selectionNeeded=true;
       }else if(target?.closest('.b3-typography') && !target.closest(linkButtonExclusions)){
         let parent=target;
         while (parent && !states.get(parent)?.preview && !parent.matches('.b3-typography')) parent=parent.parentElement;
         if (states.get(parent)?.preview) dirty.add(parent);
         if (record.type !== 'characterData' || !states.get(parent)?.preview) discoverNeeded=true;
-      }else if(target?.closest('.protyle-wysiwyg') || [...record.addedNodes,...record.removedNodes].some(relevant))discoverNeeded=true;
+      }else if(record.type === 'attributes'){
+        if (['contenteditable','data-node-id','data-type'].includes(record.attributeName) &&
+          editor && !target.closest('.protyle-attr,.av')) dirtyEditors.add(editor);
+      }else if(record.type === 'childList'){
+        const changed = [...record.addedNodes,...record.removedNodes];
+        if (changed.some(relevant) || (pathContainers.has(target) && !editor && changed.some(node => node.nodeType === 1))) {
+          discoverNeeded=true;
+        } else if (editor && !target.closest('.protyle-attr,.av') && changed.some(node => node.nodeType === 1)) {
+          dirtyEditors.add(editor);
+        }
+      }
     }
-    if(dirty.size || discoverNeeded)schedule();
+    if(dirty.size || dirtyEditors.size || discoverNeeded)schedule();
   });
   observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-type','data-node-id','contenteditable','custom-f','href','data-href']});
   for(const event of ['selectionchange','focusin','focusout','input'])document.addEventListener(event,onSelection);
@@ -313,6 +392,6 @@ export function createBadgeColorVisibility() {
     for(const event of ['selectionchange','focusin','focusout','input'])document.removeEventListener(event,onSelection);
     document.removeEventListener('mv-vlook-color-commit',onColorCommit);
     document.removeEventListener('compositionstart',onStart);document.removeEventListener('compositionend',onEnd);
-    previewFootnotes.destroy();states.clear();dirty.clear();style.remove();selectionStyle.remove();
+    previewFootnotes.destroy();states.clear();dirty.clear();dirtyEditors.clear();style.remove();selectionStyle.remove();
   }};
 }

@@ -37,6 +37,44 @@ async function fixture(run) {
     return await page.evaluate(run);
   } finally { await page.close(); }
 }
+test('MV-BUG-0060/C99: editor toolbar follows host mounts and replacements without selection scans', async () => {
+  const result = await fixture(async () => {
+    const {mountEditorToolbarButtons} = await import('/script/theme-load-tooltipbutton.js');
+    const owner = {eventTarget: new EventTarget()};
+    plugin.VLookPluginEnter.items = [{name: 'wz-label', tooltip: {isShow: true, title: 'Badge', icon: ''}}];
+    document.body.innerHTML = '<div class="protyle"><div class="protyle-toolbar"><button>Host</button></div></div>';
+    const first = document.querySelector('.protyle-toolbar');
+    const query = document.querySelectorAll;
+    let scans = 0;
+    document.querySelectorAll = function(selector) {
+      if (selector === '.protyle-toolbar') scans++;
+      return query.call(this, selector);
+    };
+    const buttons = toolbar => toolbar.querySelectorAll('[data-type="wz-label"]').length;
+    try {
+      mountEditorToolbarButtons(owner);
+      for (let index = 0; index < 20; index++) document.dispatchEvent(new Event('selectionchange'));
+      const second = first.parentElement.cloneNode(false);
+      second.innerHTML = '<div class="protyle-toolbar"><button>Second host</button></div>';
+      document.body.append(second);
+      await Promise.resolve();
+      const added = buttons(second.firstElementChild);
+      first.innerHTML = '<button>Rebuilt</button>';
+      await Promise.resolve();
+      const rebuilt = buttons(first);
+      second.remove();
+      await Promise.resolve();
+      const detached = buttons(second.firstElementChild);
+      owner.eventTarget.dispatchEvent(new Event('destroy'));
+      return {scans, added, rebuilt, detached, destroyed: buttons(first), host: first.textContent};
+    } finally {
+      document.querySelectorAll = query;
+      owner.destroyEditorToolbarButtons?.();
+    }
+  });
+  assert.deepEqual(result, {scans: 1, added: 1, rebuilt: 1, detached: 0, destroyed: 0, host: 'Rebuilt'});
+});
+
 test('MV-BUG-0048: all inline predicates reject non-elements', async () => {
   assert.equal(await fixture(() => {
     const nodes = [null, undefined, document.createTextNode('x'), document.createComment('x'), document, document.createDocumentFragment()];

@@ -1,7 +1,7 @@
 import { render, 获取文件Savor,写入文件Savor } from "./api.js";
 import { isKey } from "./hotkey.js";
 import { applySavedThemeEffects, themeButton } from "./theme-load-switchbutton.js";
-import { appendToolbarBtn} from "./theme-load-tooltipbutton.js";
+import { mountEditorToolbarButtons } from "./theme-load-tooltipbutton.js";
 import { ClickMonitor } from "./theme-load-menubutton.js";
 import { VLookPluginEnter, setWzLabel } from "./theme-vlook-plugin.js";
 import {RenderVLook13} from "./vlook13/codelabel-custom.js"
@@ -82,16 +82,9 @@ function sanitizeMiniVlookConfig(v) {
       await safeInit("applySavedThemeEffects", () => applySavedThemeEffects());
       safeInit("themeButton", () => themeButton({ applySaved: false }));
       safeInit("contentStyle", () => mountContentStyle());
-      safeInit("appendToolbarBtn", () => appendToolbarBtn());
       safeInit("toolbarOverflow", () => mountToolbarOverflow());
       safeInit("shellLayout", () => mountShellLayout());
       safeInit("notebookColors", () => mountNotebookColors());
-
-      safeInit("selectionchange.appendToolbarBtn", () => {
-        window.theme?.addEventListener?.(document, "selectionchange", async () => {
-          safeInit("appendToolbarBtn.selectionchange", () => appendToolbarBtn());
-        });
-      });
 
       safeInit("VLookPluginEnter.HandleShortcutKey", () => {
         if (!document.body) return;
@@ -101,6 +94,7 @@ function sanitizeMiniVlookConfig(v) {
       });
 
       safeInit("VLookPluginEnter.Init", () => VLookPluginEnter.Init());
+      safeInit("editorToolbarButtons", () => mountEditorToolbarButtons());
       safeInit("ClickMonitor", () => setTimeout(() => safeInit("ClickMonitor.delayed", () => ClickMonitor()), 3000));
       safeInit("RenderVLook13", () => RenderVLook13());
 
