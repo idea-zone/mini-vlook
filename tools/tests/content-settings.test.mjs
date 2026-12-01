@@ -1412,6 +1412,7 @@ test('MV-BUG-0056/C72: thousand-badge selection uses local candidates with no mo
  try{
  const metrics=await page.evaluate(async()=>{
   const editor=document.querySelector('.protyle-wysiwyg');editor.innerHTML=Array.from({length:1000},(_,i)=>`<div data-node-id="perf-${i}"><div contenteditable="true"><span data-type="em">name${i}</span><span data-type="em code">value</span><span data-type="em sub">RD</span></div></div>`).join('');
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   const original=Element.prototype.querySelectorAll;let visits=0;
   Element.prototype.querySelectorAll=function(selector){const nodes=original.call(this,selector);if(selector.includes('span[data-type'))visits+=nodes.length;return nodes;};
   const values=[];
@@ -1621,9 +1622,82 @@ test('MV-BUG-0060/C99: identical block IDs in different panes keep their own sty
  } finally { await page.close(); }
 });
 
+async function useDirectBadges(page) {
+ await page.evaluate(async () => {
+  content.destroy();
+  const {createBadgeColorVisibility} = await import('/script/badge-color-visibility.js');
+  document.documentElement.dataset.mvContentBadgeColorVisibility = 'item';
+  window.content = createBadgeColorVisibility({directTargets:true});
+ });
+}
+
+test('MV-BUG-0060: the default uses direct targets only with the verified SiYuan host version', async () => {
+ const {page} = await fixture();
+ try {
+  const results = await page.evaluate(async () => {
+   content.destroy();
+   document.querySelector('.protyle-wysiwyg').innerHTML = '<div data-node-id="host-test"><div contenteditable="true">'
+    + '<span data-type="em code">Badge label</span></div></div>';
+   const {createBadgeColorVisibility} = await import('/script/badge-color-visibility.js');
+   return [undefined,'3.8.11','3.8.12','3.8.13'].map(kernelVersion=>{
+    window.siyuan.config = {system:{kernelVersion}};
+    const badgeColors = createBadgeColorVisibility();
+    const direct = !!document.querySelector('.protyle-wysiwyg span[data-mv-badge-render]');
+    badgeColors.destroy();
+    return direct;
+   });
+  });
+  assert.deepEqual(results,[false,false,true,false]);
+ } finally { await page.close(); }
+});
+
+test('MV-BUG-0060: direct badge selectors isolate split panes, clones and detached nodes', async () => {
+ const {page} = await fixture();
+ try {
+  await useDirectBadges(page);
+  const result = await page.evaluate(async () => {
+   const attr = 'data-mv-badge-render';
+   const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+   const editor = document.querySelector('.protyle-wysiwyg');
+   const block = '<div class="p" data-type="NodeParagraph" data-node-id="same-id"><div contenteditable="true">'
+    + '<span data-type="em">Label</span><span data-type="em code">Badge</span><span data-type="em sub">RD</span></div></div>';
+   editor.innerHTML = block + '<div data-node-id="plain"><div contenteditable="true">Plain</div></div>';
+   const first = editor.firstElementChild;
+   const core = first.querySelector('[data-type="em code"]');
+   await settle();
+   const original = core.getAttribute(attr);
+   let duringCopy;
+   first.addEventListener('copy',()=>{duringCopy=first.querySelectorAll(`[${attr}]`).length;},{once:true});
+   core.dispatchEvent(new Event('copy',{bubbles:true}));
+   await settle();
+   const afterCopy = core.getAttribute(attr) === original;
+   const other = editor.cloneNode(false), clone = first.cloneNode(true);
+   other.append(clone);
+   document.body.append(other);
+   await settle();
+   const copy = clone.querySelector('[data-type="em code"]');
+   const independent = !!original && !!copy.getAttribute(attr) && copy.getAttribute(attr) !== original;
+   const painted = [core,copy].map(node=>getComputedStyle(node).borderTopLeftRadius);
+   const plain = editor.lastElementChild.querySelectorAll(`[${attr}]`).length;
+   const clonedOutside = clone.cloneNode(true);
+   document.body.append(clonedOutside);
+   document.body.append(first);
+   await settle();
+   const moved = first.querySelectorAll(`[${attr}]`).length;
+   other.remove();
+   await settle();
+   const detached = other.querySelectorAll(`[${attr}]`).length;
+   content.destroy();
+   return {independent,painted,plain,moved,detached,duringCopy,afterCopy,left:document.querySelectorAll(`[${attr}]`).length};
+  });
+  assert.deepEqual(result,{independent:true,painted:['0px','0px'],plain:0,moved:0,detached:0,duringCopy:0,afterCopy:true,left:0});
+ } finally { await page.close(); }
+});
+
 test('MV-BUG-0060: scrolling past a rendered chart preserves its output and styles newly mounted badges', async () => {
  const {page} = await fixture();
  try {
+  await useDirectBadges(page);
   await page.evaluate(() => {
    const editor = document.querySelector('.protyle-wysiwyg');
    editor.style.cssText = 'height:240px;overflow:auto';
@@ -1643,8 +1717,16 @@ test('MV-BUG-0060: scrolling past a rendered chart preserves its output and styl
   assert.equal(await chart.evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(255, 255, 255)');
   const chip = page.locator('[data-node-id="mounted"] [data-type="em sub"]');
   await page.waitForFunction(() => document.querySelector('[data-node-id="mounted"] [data-type="em sub"]')?.offsetWidth === 6);
+  assert.match(await chip.getAttribute('data-mv-badge-render'), /^\d+$/);
   await page.locator('[data-node-id="mounted"] [data-type="em code"]').hover();
   assert((await chip.boundingBox()).width > 6);
+  await page.mouse.move(980,780);
+  await page.evaluate(() => {
+   const chip = document.querySelector('[data-node-id="mounted"] [data-type="em sub"]');
+   chip.parentElement.focus();
+   getSelection().collapse(chip.firstChild,1);
+  });
+  await page.waitForFunction(() => document.querySelector('[data-node-id="mounted"] [data-type="em sub"]')?.offsetWidth > 6);
  } finally { await page.close(); }
 });
 
@@ -2266,9 +2348,17 @@ test('C89: all tag shapes share preview paint, preserve role boundaries and leav
  }finally{await page.close();}
 });
 
-test('C89/C101: preset palette badges keep the declared color when their labels are also color codes',async()=>{
+for(const directTargets of [false,true]) test(`C89/C101: preset palette badges with ${directTargets?'direct':'path'} selectors honor the declared color`,async()=>{
  const {page}=await fixture({mvOptionContentStyle:{version:1,singleTagStyle:'outline'}});
  try{
+  if(directTargets){
+   await useDirectBadges(page);
+   await page.evaluate(async()=>{
+    document.documentElement.dataset.mvContentSingleTagStyle='outline';
+    const {createColorCodeTags}=await import('/script/color-code-tags.js');
+    createColorCodeTags();
+   });
+  }
   const samples=[
    {label:'T1',tail:'T1',color:'t1',saved:true},
    {label:'Rd',tail:'Rd',color:'rd'},

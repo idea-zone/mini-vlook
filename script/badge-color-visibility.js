@@ -92,14 +92,17 @@ function inlineColorStyle(kind, {key, emphasis, colors}) {
   return style;
 }
 
-// C73: cache groups per editable fragment and share identical head-only CSS
-// templates. Reparse only changed fragments; never mark persisted note DOM.
-export function createBadgeColorVisibility() {
+const renderAttribute = 'data-mv-badge-render';
+
+// The native clipboard and storage round trips are verified for SiYuan 3.8.12.
+export function createBadgeColorVisibility({
+  directTargets = window.siyuan?.config?.system?.kernelVersion === '3.8.12',
+} = {}) {
   const style=document.createElement('style');style.dataset.mvBadgeColorVisibility='';
   style.textContent='.protyle-wysiwyg span[data-type~="em"][data-type~="sub"]:not(.av *) { caret-color:#202124; }'+paragraphDemoRules()+tagDemoRules();
   document.head.append(style);
   const selectionStyle=document.createElement('style');selectionStyle.dataset.mvBadgeSelection='';document.head.append(selectionStyle);
-  const baseCSS=style.textContent, states=new Map(),dirty=new Set();let sheet=style.sheet,rebuildPending=false;
+  const baseCSS=style.textContent, states=new Map(),dirty=new Set();let sheet=style.sheet,rebuildPending=false, editedRules=false;
   const baseRuleCount=sheet.cssRules.length;
   let scoped=true;
   try{const probe=sheet.insertRule('@scope (body) {}',sheet.cssRules.length);sheet.deleteRule(probe);}catch{scoped=false;}
@@ -108,9 +111,56 @@ export function createBadgeColorVisibility() {
   let openRows=new Set(),openCodes=new Set();
   const scopes='.protyle-wysiwyg [contenteditable]';
   const dirtyEditors = new Set();
+  const renderIds = new WeakMap();
+  const withheldTargets = new Map();
+  let nextRenderId = 0;
+  let transferFrame;
   let pathContainers = new WeakSet();
   const iconRules = createLinkButtonIcons();
   const previewFootnotes = createPreviewFootnoteLinks();
+  const directSelector = node => `[${renderAttribute}="${renderIds.get(node)}"]`;
+  function syncRenderTargets(state, targets) {
+    for (const node of state.targets) if (!targets.has(node)) {
+      if (node.getAttribute(renderAttribute) === renderIds.get(node)) node.removeAttribute(renderAttribute);
+    }
+    for (const node of targets) {
+      const id = renderIds.get(node);
+      if (node.getAttribute(renderAttribute) !== id) node.setAttribute(renderAttribute, id);
+    }
+    state.targets = targets;
+  }
+  function clearCopiedTargets(root) {
+    if (root.nodeType !== 1) return;
+    const clear = node => {
+      if (node.hasAttribute(renderAttribute) && node.getAttribute(renderAttribute) !== renderIds.get(node)) {
+        node.removeAttribute(renderAttribute);
+      }
+    };
+    clear(root);
+    if (root.firstElementChild) {
+      for (const node of root.querySelectorAll(`[${renderAttribute}]`)) clear(node);
+    }
+  }
+  function withholdTransferTargets() {
+    // SiYuan can embed the live block HTML in its rich clipboard format.
+    for (const state of states.values()) for (const node of state.targets) {
+      const id = renderIds.get(node);
+      if (node.getAttribute(renderAttribute) !== id) continue;
+      node.removeAttribute(renderAttribute);
+      withheldTargets.set(node, {state,id});
+    }
+    if (!withheldTargets.size || transferFrame !== undefined) return;
+    // Trusted input can run microtasks between the capture and editor listeners.
+    transferFrame = requestAnimationFrame(() => {
+      transferFrame=undefined;
+      for (const [node, {state,id}] of withheldTargets) {
+        if (state.targets.has(node) && node.closest('.protyle-wysiwyg') && node.isConnected) {
+          node.setAttribute(renderAttribute, id);
+        }
+      }
+      withheldTargets.clear();
+    });
+  }
   function createSelectorCache() {
     const paths = new Map(), positions = new Map();
     function position(element) {
@@ -172,6 +222,7 @@ export function createBadgeColorVisibility() {
       if(!scope.isConnected || (state.preview ? !previews.has(scope) : !scope.matches(scopes) || scope.closest('.av'))){
         if (state.signature) rebuildPending=true;
         if (state.groups.length) selectionNeeded=true;
+        if (state.direct) syncRenderTargets(state, new Set());
         states.delete(scope);dirty.delete(scope);
       }
     }
@@ -180,12 +231,14 @@ export function createBadgeColorVisibility() {
       const scopeEditor = scope.closest('.protyle-wysiwyg');
       if (editor && scopeEditor !== editor) continue;
       if(!states.has(scope)){
-        states.set(scope,{rule:null,groups:[],location:null,signature:'',paragraph:null,preview:previews.has(scope),editor:scopeEditor});dirty.add(scope);
+        const preview = previews.has(scope);
+        states.set(scope,{rule:null,groups:[],location:null,signature:'',paragraph:null,preview,editor:scopeEditor,
+          direct:directTargets && !preview,targets:new Set()});dirty.add(scope);
       }
       const state=states.get(scope),paragraph=state.preview || !scope.firstElementChild ? null : paragraphContext(scope);
       state.editor = scopeEditor;
       if (paragraph !== state.paragraph) { state.paragraph = paragraph; dirty.add(scope); }
-      if (state.signature) {
+      if (state.signature && !state.direct) {
         const location = selector(scope);
         if (location.prefix !== state.location.prefix) {
           rebuildPending = true;
@@ -219,13 +272,19 @@ export function createBadgeColorVisibility() {
     const selectors=[], editLabels=[];
     for(const scope of openRows){
       const state=states.get(scope);
-      if (!state.location) continue;
-      const child = node => state.location.prefix + ' > :nth-child(' + ([...scope.children].indexOf(node)+1) + ')';
+      if (!state.signature) continue;
+      const child = node => state.direct
+        ? state.targets.has(node) && directSelector(node)
+        : state.location.prefix + ' > :nth-child(' + ([...scope.children].indexOf(node)+1) + ')';
       for (const group of state.groups) {
-        if (group.kind === 'link-button' && openCodes.has(group.code)) editLabels.push(child(group.code));
+        if (group.kind === 'link-button' && openCodes.has(group.code)) {
+          const label = child(group.code);
+          if (label) editLabels.push(label);
+        }
       }
       for(const group of state.groups)if(group.color){
         const color=child(group.color);
+        if (!color) continue;
         selectors.push(`html[data-mv-content-badge-color-visibility="cursor"] ${color}`);
         if(openCodes.has(group.code))selectors.push(`html[data-mv-content-badge-color-visibility="item"] ${color}`);
       }
@@ -239,9 +298,17 @@ export function createBadgeColorVisibility() {
   function render(scope, selector){
     const state=states.get(scope);if(!state)return;
     if (!state.groups.length && !state.paragraph && !state.signature) return;
-    const location = state.location ?? selector(scope);
-    const prefix=scoped?':scope':location.prefix,positions=new Map([...scope.children].map((node,i)=>[node,i+1]));
-    const at=node=>`${prefix} > span[data-type]:nth-child(${positions.get(node)})`;
+    const targets = new Set();
+    const target = node => {
+      targets.add(node);
+      if (!renderIds.has(node)) renderIds.set(node, String(++nextRenderId));
+      return directSelector(node);
+    };
+    const location = state.direct ? null : state.location ?? selector(scope);
+    const prefix = state.direct ? target(scope) : scoped ? ':scope' : location.prefix;
+    const positions = new Map([...scope.children].map((node,i)=>[node,i+1]));
+    // Keep the cascade weight of :scope > span[data-type]:nth-child(...).
+    const at = node => state.direct ? `span[data-type]:not(:root)${target(node)}` : `${prefix} > span[data-type]:nth-child(${positions.get(node)})`;
     const rules=[];
     const add=(sel,body)=>rules.push(`${sel}{${body}}`);
     const deemphasize = ':not(:where([align],[align] *,[style*="text-align"],[style*="text-align"] *,[custom-align],[custom-align] *))';
@@ -262,7 +329,7 @@ export function createBadgeColorVisibility() {
     for(const group of state.groups){
       const {kind,head,code,tail,color,members}=group;
       if (kind === 'link-button') {
-        const child = node => prefix + ' > :nth-child(' + positions.get(node) + ')';
+        const child = node => state.direct ? `:not(:root)${target(node)}` : prefix + ' > :nth-child(' + positions.get(node) + ')';
         const link = !state.preview || group.link === code ? child(code) : child(code) + ' > a';
         const label = !state.preview || group.label === group.link ? link : link + ' > :is(kbd,span[data-type~="kbd"])';
         const icon = iconRules(group.label ?? code, () => {
@@ -301,7 +368,7 @@ export function createBadgeColorVisibility() {
         add(at(color), 'color:var(--theme-wzline-valueColor);background:color-mix(in srgb,var(--theme-wzline-valueBgColor) 35%,white);padding:1px 3px!important;line-height:.8;');
       }
       const hover=members.map(node=>`:nth-child(${positions.get(node)})`).join(',');
-      const chip = `span:where([data-type~="sub"]:nth-child(${positions.get(color)}))`;
+      const chip = state.direct ? `span${target(color)}` : `span:where([data-type~="sub"]:nth-child(${positions.get(color)}))`;
       const collapsed=[
         `:where(html[data-mv-content-badge-color-visibility="cursor"] ${prefix}:not(:hover)) > ${chip}`,
         `:where(html[data-mv-content-badge-color-visibility="item"] ${prefix}:not(:has(> :is(${hover}):hover))) > ${chip}`,
@@ -310,13 +377,16 @@ export function createBadgeColorVisibility() {
         rules.push(`@layer mv-badge-collapse-c73 {${collapsed.join(',')}{${dot}} ${collapsed.flatMap(sel=>[`${sel}::before`,`${sel}::after`]).join(',')}{display:none!important;}}`);
       }
     }
-    const signature=rules.join('');if(signature===state.signature)return;
+    const signature=rules.join('');
+    if (state.direct) syncRenderTargets(state, signature ? targets : new Set());
+    if(signature===state.signature)return;
     state.location = signature ? location : null;
     state.signature=signature;
-    if (!signature || scoped || !state.rule) { rebuildPending = true; return; }
+    if (!signature || (scoped && !state.direct) || !state.rule) { rebuildPending = true; return; }
     if(!rebuildPending){
       const index=[...sheet.cssRules].indexOf(state.rule);
       sheet.deleteRule(index);sheet.insertRule(ruleText(state),index);state.rule=sheet.cssRules[index];
+      editedRules=true;
     }
   }
   const ruleText=state=>`@media all {${state.signature}}`;
@@ -346,23 +416,20 @@ export function createBadgeColorVisibility() {
       // Parse initial/structural batches once, rather than repeatedly rebuilding
       // the browser rule set for thousands of individual insertRule calls.
       rebuildPending=false;
-      if(scoped){
-        // Identical layouts share a scope rule. A long note with 1000 equal
-        // badges needs one role template instead of 1000 competing templates.
-        const buckets=new Map();
-        for(const state of states.values())if(state.signature){
+      const buckets=new Map(), pathRules=[];
+      for (const state of states.values()) {
+        if (!state.signature) { state.rule=null; continue; }
+        if (scoped && !state.direct) {
           if(!buckets.has(state.signature))buckets.set(state.signature,[]);
           buckets.get(state.signature).push(state.location);
-        }
-        const css=baseCSS+[...buckets].map(([rules,locations])=>`@scope (${scopeStarts(locations)}) {${rules}}`).join('');
-        if (style.textContent !== css) style.textContent=css;
-        sheet=style.sheet;
-      }else{
-        const styled = [...states.values()].filter(state => state.signature);
-        style.textContent=baseCSS+styled.map(ruleText).join('');sheet=style.sheet;
-        let index=baseRuleCount;
-        for(const state of states.values())state.rule=state.signature ? sheet.cssRules[index++] : null;
+        } else pathRules.push(state);
       }
+      const css=baseCSS+pathRules.map(ruleText).join('')+
+        [...buckets].map(([rules,locations])=>`@scope (${scopeStarts(locations)}) {${rules}}`).join('');
+      if (editedRules || style.textContent !== css) style.textContent=css;
+      editedRules=false;
+      sheet=style.sheet;
+      for (let index=0;index<pathRules.length;index++) pathRules[index].rule=sheet.cssRules[baseRuleCount+index];
     }
   }
   const schedule=()=>{if(!destroyed && frame===undefined)frame=requestAnimationFrame(update);};
@@ -388,6 +455,9 @@ export function createBadgeColorVisibility() {
     for(const record of records){
       const target=record.target.nodeType===1?record.target:record.target.parentElement;
       const editor = target?.closest('.protyle-wysiwyg');
+      if (directTargets && record.type === 'childList') {
+        for (const node of record.addedNodes) clearCopiedTargets(node);
+      }
       if (record.attributeName === 'custom-f' && editor) {
         for (const scope of target.querySelectorAll('[contenteditable]')) {
           if (states.has(scope)) dirty.add(scope);
@@ -426,12 +496,18 @@ export function createBadgeColorVisibility() {
   for(const event of ['selectionchange','focusin','focusout','input'])document.addEventListener(event,onSelection);
   document.addEventListener('mv-vlook-color-commit',onColorCommit);
   document.addEventListener('compositionstart',onStart);document.addEventListener('compositionend',onEnd);
+  const transferEvents = ['copy','cut','dragstart'];
+  if (directTargets) for (const event of transferEvents) window.addEventListener(event, withholdTransferTargets, true);
   update();
   return {destroy(){
     destroyed=true;if(frame!==undefined)cancelAnimationFrame(frame);observer.disconnect();
     for(const event of ['selectionchange','focusin','focusout','input'])document.removeEventListener(event,onSelection);
     document.removeEventListener('mv-vlook-color-commit',onColorCommit);
     document.removeEventListener('compositionstart',onStart);document.removeEventListener('compositionend',onEnd);
+    if (directTargets) for (const event of transferEvents) window.removeEventListener(event, withholdTransferTargets, true);
+    if (transferFrame !== undefined) cancelAnimationFrame(transferFrame);
+    withheldTargets.clear();
+    for (const state of states.values()) if (state.direct) syncRenderTargets(state, new Set());
     previewFootnotes.destroy();states.clear();dirty.clear();dirtyEditors.clear();style.remove();selectionStyle.remove();
   }};
 }
