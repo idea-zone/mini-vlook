@@ -30,3 +30,19 @@ git diff --check
 首先执行的相关浏览器回归 9/9，内容与 CSS 测试 9/9。新增测试覆盖 11 套配色 × 2 种模式 × 7 档，共 154 组外观与对比度，以及设置生命周期、窄容器、已有和新转换列表、普通列表与表格隔离。
 
 扩大回归 20/21。失败项是 C90 普通有序列表编号的对比度。以第一个提交 `f8492be` 的代码在同一浏览器夹具重跑，复现 Bug320 浅色「线框 A」低于 4.5:1。列表转表格及其表头对比度通过本轮回归。
+
+## 内部分隔线续验
+
+- 复现（OBSERVED）。思源 3.8.12 Web 浅色，原文档「Mini-Vlook 完整排版元素」的列表块 `20261127091118-jtj5tev`。四档实际内线所在节点的圆角均为 6 px。外层上下边线为 1 px，圆角为 10 px。
+- 实测（VERIFIED）。打开真实「内容样式设置 → 块级样式」逐档即时预览，检查原列表和设置示例的内线计算样式，并目视检查四档示例截图。书籍、简洁和高比对的行线、列线圆角均为 0，书籍保留 2 px 表头分隔。三线表的单条表头分隔线为 1 px、圆角为 0。原列表和示例均保留 1 px 的上下外框与 10 px 圆角。取消后核对已选三线表、满宽、浅色和列表文本均恢复，关闭弹窗及临时测试页，恢复视口。
+- 自动回归（VERIFIED）。测试夹具模拟编辑器块的 6 px 圆角。修复前书籍样式的内线断言失败。修复后相关浏览器测试 6/6，涵盖 11 套配色、明暗模式、预览和原生表格。内容与 CSS 测试 9/9。思源桌面客户端重载实景沿用待验证状态。
+
+```powershell
+$env:NODE_PATH='C:/Users/bug320/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'
+node --test --import ./tools/.backup/runtime-init.mjs --test-name-pattern='C102: six presets' tools/tests/content-settings.test.mjs
+node --test --import ./tools/.backup/runtime-init.mjs --test-name-pattern='C102|C88:|C93:' tools/tests/content-settings.test.mjs
+node --test --import ./tools/.backup/runtime-init.mjs tools/tests/vlook-content.test.mjs tools/tests/css-parse.test.mjs
+node --check tools/tests/content-settings.test.mjs
+node tools/theme-check.mjs
+git diff --check
+```
