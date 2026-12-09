@@ -1,296 +1,236 @@
-# REAME.md
+# mini-vlook
 
-###### <sub>DIY&amp;搬运工:只是站在巨人的肩膀上</sub>MINI-VLOOK:VLOOK™简化版<u>2025.01.28</u>​**路人二**​*对外公开*​*​`3.0.0`​*​ *COPYRIGHT©2022-2025 路人二.All Right Reserved*
+A SiYuan theme inspired by VLOOK · Current version [3.8.12](#changes) · By 路人二 · © 2022–2025 路人二
 
-‍
+## Why mini-vlook?
 
-< *作者**​`路人二`​*​*<sub>T1</sub>* | *对外公开**​`3.0.0`​*​*<sub>Gn</sub>* | *日期**​`2025-01-28`​*​*<sub>Bu</sub>* ]
+I like editing in both SiYuan and Typora with VLOOK and wanted a more consistent look between them. I also wanted to bring together details I liked in several marketplace themes and add a few features I could not find there.
 
-# 为什么要做 mini-vlook
+## Overview
 
-1. 喜欢 `Siyuan`​ 软件，喜欢 `Typora`​ + `vlook`​ 的编辑体验，但 `Siyuan`​ 和 `Typora`​ 上视觉上不统一。
-2. 集市的主题里，每个主题都有我喜欢的点。
-3. 有些自己想要的小众功能，但集市里的主题没有。
+- **11 palettes** — Bug320, Aurora, Frost, Fancy, Geek, Hope, Joint, Note, Owl, Solaris and Thinking. Light and dark modes follow SiYuan.
+- **Workspace enhancements** include a rainbow document tree, automatic outline numbering, bookmark-style document tabs and a floating status bar.
+- **Content styling** covers tables, quotes, callouts, in-document tab groups, ordered-list markers, inline components and whole paragraphs.
+- **VLOOK content features** include badges, checkboxes, counters, pronunciation guides, scratch cards, progress bars, step bars, link buttons and link cards. Use VLOOK27 syntax for new notes. Existing VLOOK13 labels can still render.
+- **Block and list tools** include colored quotes, columns, alternate list views, vertical text, automatic heading numbering and `@@` commands.
 
+## Content Style Settings
 
-> The VLOOK13 Render and Parse toolbar buttons have been removed. Use `Ctrl+Alt+0` to toggle automatic parsing and `Ctrl+0` to render all VLOOK13 labels on the current page. On macOS, use `⌘` instead of `Ctrl`. Automatic parsing is enabled by default.
+Open the palette menu and choose **Content Style Settings** (内容样式设置). Drag the title bar to move the window. With focus on a tab, use Left and Right to switch tabs or `Home` and `End` to jump to the first or last one.
 
-# mini-vlook现在有什么
+| Tab | What you can change |
+| --- | --- |
+| **Basic Settings** (基础设置) | Font set, content spacing, corner radius and paper texture. The slash menu defaults to four columns. Choose one to six columns or turn the option off. Narrow windows automatically use fewer columns. |
+| **Block Styles** (块级样式) | Standard tables, list-to-table view, ordered-list markers, GitHub Style Alert, quotes and in-document tab groups. |
+| **Inline Components** (行内组件) | VLOOK color-code visibility, single- and multi-part badges, keycaps, counters, link buttons and block references. Block references can look like a plain link, a reference link or a compact button. You can show `[[` and `]]` separately from the style choice. |
+| **Paragraph Styles** (段落样式) | Independent controls for whole paragraphs formatted as bold, italic, highlighted or underlined. |
 
-1. 11 palettes: Bug320, Aurora, Frost, Fancy, Geek, Hope, Joint, Owl, Note, Solaris and Thinking.
-2. Siyuan主界面优化：仿OneNote主题彩虹文档树、大纲列表自动编号、仿Savor主题现代化的底栏、仿OneNote软件标签页样式；
-3. VLOOK27新版语法（推荐）：*​`微章`​*​ <kbd>CTRL</kbd>​+<kbd>W</kbd>​、*​`微章-复选框`​*​、*​`微章-计数任务`​*​、*​`注音`​*​<kbd>CTRL</kbd>​+<kbd>I</kbd>​+<kbd>H</kbd>​、*​`刮刮卡`​*​ <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>C</kbd>​、*​`进度条`​*​ <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>B</kbd>​、*​`步骤条`​*​<kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>S</kbd>​
+Changes preview immediately and stay in the draft when you switch tabs. **Save** applies the settings across your documents and keeps them after reload. **Cancel**, closing the dialog or pressing `Esc` discards unsaved changes. **Restore Defaults** previews the defaults. Click **Save** to keep them. Fonts are loaded locally and fall back to system fonts when unavailable.
 
-    1. 支持通过 TIP悬浮快捷菜单设置
-    2. 支持通过右键菜单：添加/修改颜色、编辑文本、前面添加空格、后面添加空格
-4. VLOOK13语法兼容（不推荐）：微章（*属性**​`f=wz`​*​*关闭**<sub>Rd!</sub>* ）、刮刮卡（*属性**​`f=rb`​*​*关闭**<sub>Rd!</sub>* ）、注音（*属性**​`f=pg`​*​*关闭**<sub>Rd!</sub>* ）、下拉选择（*属性**​`f=cx`​*​*关闭**<sub>Rd!</sub>* ）
+### Block styles
 
-    1. 通过快捷键 <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>0</kbd>​ 可全局禁用或者开启VLOOK13语法
-    2. 通过快捷键 <kbd>CTRL</kbd>​+<kbd>0</kbd>​ 全局渲染当前页所有的VLOOK13语法
-5. 引述块增强：引述块小标题、引述分栏、彩虹引述块、备忘与警示样式(Github Style Alert： *​`[!NOTE]`​* ​、 *​`[!TIP]`​* ​、 *​`[!IMPORTANT]`​* ​、 *​`[!WARNING]`​* ​、 *​`[!CAUTION]`​* ​\)
-6. 列表增强-视图转换：可转换为 *​`表格`​*​*f=bt**<sub>Gn!</sub>* 、 *​`导图`​*​*f=map**<sub>Gn!</sub>*  、*​`看板`​*​*f=kb**<sub>Gn!</sub>*  、*​`看板仿workflowy`​*​*f=kbw**<sub>Gn!</sub>*
-7. 扩展命令@@函数: *​`range`​*​生成时间范围、*​`map`​*​生成导图、*​`kanban`​*​生成看板、*​`kbw`​*​生成仿workflowy 看板;
-8. 其他小功能：*​`文字竖排`​*​*f=sp**<sub>Gn!</sub>* 、 多级标签渲染增强、链接前自动添加小标题、标题自动编号（*属性**​`f=bt`​*​*关闭**<sub>Rd!</sub>* ）、Card视图（*​`转视图`​*​*f=card**<sub>Gn!</sub>*  、*​`无图片生成占位图`​*​*f=card.img-top**<sub>Gn!</sub>*   、*​`连续Card分栏显示`​*​*f=card.list**<sub>Gn!</sub>* ）
+- **Standard tables** offer Theme Default, Book, Simple, Modern, Flat, High Contrast and Three-Line. Table width defaults to Fit Content and can be set to Full Width (100%).
+- **List-to-table view** offers the same seven styles with its own settings. **Width 100%** is on by default. Turn it off to fit the content.
+- **Quotes** offer Outline, Standard, Gradient and Minimal. Standard and document width are the defaults. Quotes can also fit their content and be centered. Ordinary quotes inside lists use the Minimal style.
+- **GitHub Style Alert** covers native SiYuan callouts and legacy alerts. Choose Minimal, Flat, Flat Up or Emphasis. Emphasis is the default.
+- **Ordered-list markers** offer Standard, Outline A/B/C and Emphasis A/B/C for the first level of ordinary ordered lists. **In-document tab groups** offer Standard, Modern, Minimal and Minimal Up.
 
-‍
+### Inline components
 
-‍
+- **Single-part badges** offer Standard and Outline. **Multi-part badges** offer Standard, Capsule, Dynamic and Dynamic + Capsule.
+- **Keycaps** and **counters** independently offer Flat, Flat Inverted, Raised and Raised Inverted. Both default to Raised.
+- **VLOOK color codes** default to showing the code for the current item. You can also show codes for the whole editing line or keep every code visible. A collapsed code appears as a colored dot.
 
-# 功能项介绍
+### VLOOK paragraph styles
 
-## VLOOK内容标记增强
+Select all the text in a regular paragraph and apply one format. Bold enlarges and centers the text. Italic uses muted text and fine rules above and below. Highlight adds paired quote ornaments. Underline adds a gradient rule and also works inside quotes.
+
+Under **Content Style Settings → Paragraph Styles**, each format has a live example and can use the theme default, be turned off or be customized. In Custom mode, choose one of ten decorations. Italic can use a custom text color. Highlight and underline offer gradient color and opacity controls. Underlined paragraphs can show both a decoration and a rule. Leave a field blank to follow the theme. To disable the enhancement for one paragraph, exit the format at the end and type a full-width space (`　`). A valid trailing color code still controls inline color. [VLOOK paragraph style guide](https://madmaxchow.github.io/VLOOK/guide.html#段落样式)
+
+## VLOOK inline markup
+
+Add an italic subscript directly after a badge, progress bar, step bar, VLOOK27 scratch card, either type of pronunciation guide, an inline checkbox or a counter. For example, `_~Rd~_` sets a regular red and `_~Bu!~_` sets an emphasis blue. Choose a color from the context menu or type the code manually. Hand-edited codes apply when you leave the item. Deleting the code or entering an invalid one restores the theme color.
+
+Bold, italic, highlight, underline, superscript and subscript also accept trailing codes. Examples include `**Important**_~Rd~_`, `^note^_~Gn~_` and `~index~_~Gn~_`. Regular colors change the text for bold, italic, superscript and subscript. Regular highlights use a colored band and underlines use a matching line. Emphasis highlights use a stronger band. Emphasis underlines use a filled background and a high-contrast line.
+
+A code written by itself as inline code, such as `` `Rd` `` or `` `Rd!` ``, becomes a color swatch. Regular swatches use colored text and borders. Emphasis swatches use a solid fill.
 
 > [!TIP]
 >
-> 对于VLOOK13语法的开关方式：通过 <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>0</kbd>​ 切换开启和关闭，默认开启；开启后在文档内按下任意键，将解析并渲染当前行中符合条件代码块；通过 <kbd>CTRL</kbd>​+<kbd>0</kbd>​ 可渲染整个页面；不推荐使用VLOOK13语法，后期版本中，相关功能可能会移除。
+> VLOOK13 automatic parsing is on by default. Use `Ctrl+Alt+0` to toggle it and `Ctrl+0` to render all legacy labels on the current page. On macOS, use `⌘` in place of `Ctrl`.
 
-### 微章
+### Badges
 
+Select text and choose **Badge** (微章) in the floating toolbar. On Windows, `Alt+W` and `Ctrl+Alt+W` both create a single-part badge. Use the context menu to edit the badge or choose a color.
+
+For VLOOK13 notes, use inline code with `` `#Title|Content#(blue)` `` for a multi-part badge or `` `#Title#` `` for a single-part badge. The color is optional. Legacy colors include red, orange, yellow, lime, green, aqua, cyan, blue, sea, steel, purple, magenta, pink, gold, brown, gray, black, theme1 and theme2. Set `f=wz` on a block to disable legacy badge rendering there.
+
+### Scratch cards
+
+Select text and use `Ctrl+Alt+C` to create a VLOOK27 scratch card. The context menu edits the hidden text and its color. In VLOOK13, use inline code such as `` `*{Hint}(Hidden text) "blue"` ``. It uses the legacy badge colors. Set `f=rb` to disable legacy scratch card rendering for a block.
+
+### Pronunciation guides
+
+Place the pronunciation after the source text as italic superscript, for example `生僻字_^读音^_`. For the VLOOK13 code form, use `` `{Text}(Pronunciation)` ``. Both forms accept trailing color codes that color the pronunciation. Set `f=pg` on a block to disable its legacy pronunciation rendering.
+
+### Progress bars and step bars
+
+- **Progress bar.** Select a number and press `Ctrl+Alt+B`. Values from 0 to 100 show the corresponding progress. Other values show an overflow state.
+- **Step bar or breadcrumb.** Select text and press `Ctrl+Alt+S`. Separate steps with `>`, `/`, `\`, `->`, `→`, `▸` or `▶︎`. A step bar shares one trailing color code.
+
+### Counters and checkboxes
+
+Select text and choose **Counter** (计数任务) or **Checkbox** (复选框) in the floating toolbar. Click the counter to increment it, or click the checkbox to toggle it. The trailing code stays in place. A regular counter color changes the number and label text. An emphasis color also changes the keycap. An unchecked checkbox uses the code's main color for the checkbox and label borders.
+
+### Legacy dropdowns
+
+Use inline code such as `` `^[0]>(Draft)(Preview)(Released)` ``. Hover over the label to choose an option. Set `f=cx` to turn off dropdown rendering for a block.
+
+## Quotes and callouts
+
+### Quote headings
+
+Use bold or highlight on the first line of a quote to create a heading.
+
+~~~markdown
+> **Quote heading**
+>
+> Quote text.
+~~~
+
+![Quote heading example](assets/image-20250128163016-u2s6zwr.png)
+
+### Colored quotes
+
+Choose a color from the quote's context menu, or add an italic subscript color code to the first or last line. The code is case-insensitive. Append `!` for emphasis. Supported codes include `T1`, `T2`, `Gd`, `Pk`, `Ye`, `Lm`, `Aq`, `La`, `Bn`, `Ro`, `Rd`, `Og`, `Gn`, `Cy`, `Bu`, `Vn`, `Gy`, `Pu`, `Wn`, `Ol`, `Mn`, `Se` and `Bk`.
+
+![Colored quote example](assets/image-20250128162313-6rab6id.png)
+
+### Quote columns
+
+Place one horizontal rule before the quotes for two columns, two rules for three columns or three rules for four columns.
+
+![Quote columns example](assets/image-20250128194527-nl9hl1h.png)
+
+### GitHub Style Alert
+
+Convert a quote from its context menu or type `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` on its first line. Add `-` or `+` after the marker to set its collapsed or expanded state. Click the first line to toggle it. Add a space and a title to rename it. Choose an appearance under **Content Style Settings → Block Styles → GitHub Style Alert**.
+
+![GitHub Style Alert example](assets/image-20250128200450-z17wft0.png)
+
+## List features
+
+### List columns
+
+Place horizontal rules before a bulleted, ordered or task list. One rule creates two columns, two rules create three, and so on up to five columns.
+
+![List columns example](assets/image-20250128193940-6ampgcl.png)
+
+### List views
+
+Use the list block menu to convert a list to a table (`f=bg`), mind map (`f=map`), kanban (`f=kb`) or Workflowy-style board (`f=kbw`). Use **恢复为列表** to return to the standard list.
+
+To convert a list to a table, choose **转换为表格bg**. The first list item becomes the header. You can still edit, fold and drag the list. Adjust the style and the full-width switch under **Content Style Settings → Block Styles → List-to-Table** (列表转表格).
+
+![Mind map example](assets/image-20250128200839-quj29bc.png)
+
+![Kanban example](assets/image-20250128201104-xi77vd6.png)
+
+![Workflowy-style board example](assets/image-20250128201145-mtycjdw.png)
+
+## Link buttons and cards
+
+### Link buttons
+
+Wrap the link text in `<kbd>` for a standard button. Make the whole link italic for a secondary button or bold for a super button. Buttons can use Emoji, PNG or SVG icons, with or without text. When copying the example into SiYuan, replace the image path with an asset in your note.
+
+~~~markdown
+[<kbd>Open document</kbd>](https://example.com)
+*[<kbd>✨ View guide</kbd>](https://example.com)*
+**[<kbd>![Document icon](icon/new-file.svg) Open document</kbd>](https://example.com)**_~T2!~_
+~~~
+
+Right-click a button or add a trailing color code. A regular code changes the text. An emphasis code changes the background and text. In **Content Style Settings → Inline Components → Link Buttons** (按钮链接), choose Flat, Gradient, Light Relief, Raised or Raised Up, and Theme Default, Rounded Rectangle or Capsule corners. Button-only paragraphs are centered by default. Turn off automatic centering in the same section. Manual paragraph alignment takes precedence.
+
+### Markdown link cards and the attribute-based Card view
+
+In a quote, put an image ending in `#icon` or `#icon2x` on its own line, then a bold title, an optional summary and a final paragraph with a link. A separate underlined paragraph in the summary can emphasize the card. Use one horizontal rule before consecutive cards for two columns, two rules for three columns, and so on up to five columns. Cards wrap when space is limited.
+
+Link to `#Heading text` to jump to a unique heading on the same page. Use `Ctrl`+click (`⌘`+click on macOS) in the editor or click normally in the preview. [Official VLOOK Markdown examples](https://github.com/MadMaxChow/VLOOK/blob/master/released/samples/guide2.md)
+
+~~~markdown
 ---
 
-> **VLOO27语法**
+> ![Document icon](icon/new-file.svg#icon2x)
 >
-> * 通过快捷键 <kbd>ALT</kbd>​+<kbd>W</kbd>​ 可设置选中文本为单级标签；选中单级微章中的部分内容，通过<kbd>CTRL</kbd>​+<kbd>G</kbd>​ 可改变为多级微章；
-> * 可以通过右键菜单改变颜色、设置各级微章中的内容；
-> * 目前不支持VLOOK中的变量、颜色渐变语法
-
-> ==VLOOK13语法(不推荐)==
+> **Document entry**
 >
-> * 对 `` `#微章标题|微章内容#(颜色)` ``​ 的形式将解析为多级微章(自定义属性f=wz可关闭)
-> * 也可以写成`#微章标题#`​显示为单级微章
-> * ​`(颜色)`​ 可以省略，支持 red、orange、yellow、lime、green、aqua、cyan、blue、sea、steel、purple、magenta、pink、gold、brown、gray、black、theme1、theme2
-
-### 刮刮卡
-
----
-
-> **VLOOK27语法**
+> Write a short summary here.
 >
-> * 通过快捷键 <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>C</kbd>​ 可设置选中文本为刮刮卡，默认提示信息为 “....”；
-> * 可通过右键菜单改变颜色、编辑内容
+> *[<kbd>Open document</kbd>](https://example.com)*
+~~~
 
-> ==VLOOK13语法（不推荐）==
->
-> * 对`` `*{提示信息}(隐藏在里面的内容) "颜色"` ``​
-> * 颜色取值和微章一样，自定义属性f=wz可关闭
+The attribute-based Card view also works. Set `f=card` on a quote. Use `f=card card.img-top` for a placeholder image when the card has no image. Set `f=card card.list` on the first of consecutive cards to display them in columns.
 
-### 注音
+![Attribute-based Card view example](assets/image-20250128204954-i32xbwq.png)
 
----
+## Other tools
 
-> **VLOOK27语法**
->
-> * 通过快捷键 <kbd>CTRL</kbd>​+<kbd>I</kbd>​+<kbd>H</kbd>​ 可设置选中文本为注音内容
-> * 暂不支持右键菜单操作
+### Inline commands
 
-> ==VLOOK13语法（不推荐）==
->
-> * 可以给生僻字注音，或者给增加中英文一起的效果。语法：`` `{被注音内容}(注音内容)` ``​
-> * 通过 f=pg 可关闭渲染
+Type the command in inline code and end it with `;`.
 
-### 进度条
+- `@@range(9m);` creates a time range from now to nine minutes later. You can also use `@@range(7:00+9m);` or `@@range(7:00,9m);`. Duration units are `s`, `m`, `h` and `d`.
+- `@@map;` creates a mind map.
+- `@@kanban;` creates a kanban board.
+- `@@kbw;` creates a Workflowy-style board.
 
-> **VLOOK27语法**
->
-> * 通过快捷键 <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>B</kbd>​ 可设置选中数字文本为进度条；
-> * 为具体值0-100时，显示为固定数值；超过100或者小于0时显示为溢出状态；
-> * 暂不支持 `?`​ 语法
+### Text and headings
 
-### 步骤条/面包屑
+- Set `f=sp` on a paragraph to display it vertically.
+- Tags containing `/` show their hierarchy.
+- Links to recognized domains display a label before the link.
+- Headings are numbered automatically. Set the document attribute `f=bt` to disable numbering or `f=after` to hide the heading decorations.
 
-> **VLOOK27语法**
->
-> * 通过快捷键 <kbd>CTRL</kbd>​+<kbd>ALT</kbd>​+<kbd>S</kbd>​ 可设置选中文本为步骤条
-> * 支持对面包屑内容进行分段的符号： `>`​ `/`​ `\`​ `->`​ `→`​ `▸`​ `▶︎`​
-> * 通过右键菜单可编辑内容、前后插入空格
+![Vertical text example](assets/image-20250128202921-toior3r.png)
 
-### 计数任务
-
-> **VLOOK27语法**
->
-> * 通过TIP悬浮快捷菜单设置计数任务
-> * 支持通过右键菜单设置颜色、编辑内容
-> * 点击数字部分数据会增加
-
-### 复选框
-
-> **VLOOK27语法**
->
-> * 通过TIP悬浮快捷菜单设置计数任务
-> * 支持通过右键菜单设置颜色、编辑内容
-> * 点击复选框部分会切换“选中”和“未选中”的部分
-
-### 下拉选择
-
-> ==VLOOK13语法（不推荐）==
->
-> * 语法类似 `^[选中项数字]>(选项1)(选项2)(选项……)(选项N)`​ ，比如 `^[0]>(内测版)(公测版)(正式版)`​，通过 f=cx 禁用当前块的渲染
-> * 鼠标悬浮后可以选择其他内容
-
-‍
-
-## 引述块增强
-
-### 引述块小标题
-
-> 对引用块内首行设置为「**粗体**」或「==高亮==」即可。
->
-> 语法：
->
-> ```markdown
->> **这里是这个引用块的小标题**
->> xxxxx
->> xxxxx
->
->> ==这里是这个引用块的小标题==
->> xxxxx
->> xxxxx
-> ```
-
-###### 渲染效果：
-
-​![image](assets/image-20250128163016-u2s6zwr.png)​
-
-### 彩虹引用
-
-* 可以通过右键彩虹引用颜色，也可以在引用块第一行或最后一行添加色块（斜体+下标）。
-* 支持的色块内容，色块内容忽略大小写，色块内容后面添加 `!`​ ,表示强调颜色
-
-  * |色块内容|对应颜色|
-    | -------------------------| -------------------------|
-    |T1|ThemePrimary|
-    |T2|THemeSecondary|
-    |Gd|Gold|
-    |Pk|Pink|
-    |Ye|Yellow|
-    |Lm|Lime|
-    |Aq|Aqua|
-    |La|Lavender|
-    |Bn|Brown|
-    |Ro|Rose|
-    |Rd|Red|
-    |Og|Orange|
-    |Gn|Green|
-    |Cy|Cyan|
-    |Bu|Blue|
-    |Vn|Vine|
-    |Gy|Gray|
-    |Pu|Purple|
-    |Wn|Wine|
-    |Ol|Olives|
-    |Mn|Mineral|
-    |Se|Sea|
-    |Bk|Black|
-
-​![image](assets/image-20250128162313-6rab6id.png)​
-
-### 引述分栏
-
-在引述块前面添加分割线，可以让引述块分栏展示：
-
-* 分两栏：1分隔线+引述块
-* 分三栏：2分隔线+引述块
-* 分四栏：3分隔线+引述块
-
-‍
-
-​![image](assets/image-20250128194527-nl9hl1h.png)​
-
-‍
-
-‍
-
-### 备忘与警示样式(Github Style Alert）
-
-通过右键菜单可以转换普通引述块转化为 Github Style Alert 样式，或者在第一行输入 `[!NOTE]`​ 等标识符，在 `[!NOTE]`​ 后面添加  `-`​ 或者 `+`​ 允许像 Callout 一样默认展开或折叠，存在 `-`​ 或 `+`​ 时，可以通过点击第一行展开和折叠样式。空一个空格后，可以在 标题栏上输入其他文本。
-
-​![image](assets/image-20250128200450-z17wft0.png)​
-
-‍
-
-## 列表增强
-
-### 列表分栏
-
-在无序列表、有序列表或人物列表前面添加分割线，可以让引述块分栏展示：
-
-* 分两栏：1分隔线+引述块
-* 分三栏：2分隔线+引述块
-* 分四栏：3分隔线+引述块
-* 分五栏：4分隔线+引述块
-
-###### 无序列表示例
-
-​![image](assets/image-20250128193940-6ampgcl.png)​
-
-### 视图转换
-
-通过右键菜单>视图转换，可以把无序列表、有序列表或代办列表转换为表格、导图、看板或者仿workflowy样式的看板。
-
-###### 列表转表格
-
-​![image](assets/image-20250128200806-p1tmf5u.png)​
-
-###### 列表转导图
-
-​![image](assets/image-20250128200839-quj29bc.png)​
-
-###### 列表转看板
-
-​![image](assets/image-20250128201104-xi77vd6.png)​
-
-###### 列表转workflowy样式看板
-
-​![image](assets/image-20250128201145-mtycjdw.png)​
-
-‍
-
-## 扩展命令@@函数
-
-在 行内代码块 中输入 `@@函数名;`​ 可以执行一些内置的函数，内置函数有 `range`​、`map`​、`kanban`​、`kbw`​ 执行函数，在函数名后面需要输入 `;`​ 号
-
-* range: 生成一个时间范围：
-
-  * "@@range(9m);"可以创建一个从现在到九分钟后的时间范围，还支持"@@range(7:00+9m);"、"@@range(7:00,9m);" 这样的格式，其中 m 可以替换成 s、h 和 d,分别表示 秒、时间和天。
-* map：生成一个导图
-* kanban: 生成一个看板
-* kbw： 生成一个仿 workflowy 看板
-
-## 其他小功能
-
-### 文字竖排
-
-在段落中添加属性 *​`f=sp`​*​ 可以让段落文本竖排
-
-​![image](assets/image-20250128202921-toior3r.png)​
-
-### 多级标签渲染增强
-
-包含 `/`​ 时渲染增强的分级
-
-​![image](assets/image-20250128203205-2tichyz.png)​
-
-### 连接前自动添加小标题
-
-根据链接域名的不同会自动填充小标题在链接前面；
-
-### 标题自动编号
-
-文档内的标题自动编号，如果文档属性设置为 *​`f=bt`​*​ 将关闭该功能，
-
-在标题后面添加类似 Savor 的 点，可以通过 *​`f=after`​*​ 关闭该功能
-
-### Card视图（不推荐）
-
-通过给引述块添加 `f=card`​ 属性，可以转换单个 card，添加 `f=card card.img-top`​ 属性，可以在开头添加占位图片（随主题切换）、在 card 中， 标题（1-5）、列表会进行特殊优化，以便更好的对卡片内容进行设计；
-
-如果第一个卡片的属性包含 `f~=card.list`​ ,后面连续的 card 属性会分栏排列。
-
-‍
-
-​![image](assets/image-20250128204954-i32xbwq.png)​
+![Hierarchical tag example](assets/image-20250128203205-2tichyz.png)
 
 # Changes
+
+## 3.8.12 (2026-12-09)
+
+### Added
+
+- Standard, secondary and super link buttons support Emoji, image icons, color codes, surface styles and corner shapes. Button-only paragraphs are centered by default, with a setting to turn it off.
+- VLOOK Markdown link cards support two to five columns, responsive wrapping and links to headings on the same page.
+- Whole-paragraph styling for bold, italic, highlight and underline can be set independently, with ten decorations to choose from.
+- VLOOK color codes work with progress bars, step bars, VLOOK27 scratch cards, both forms of pronunciation guide, checkboxes, counters, bold, italic, highlight, underline, superscript and subscript. Pick a color from the context menu or edit the code. Deleting it restores the theme color.
+
+### Improved
+
+- Content Style Settings has four keyboard-accessible tabs in a movable dialog. Changes preview across tabs, and section headings and selection colors follow the palette.
+- Standard tables and list-to-table view each have seven presets and independent width settings. Standard tables fit their contents by default. List-to-table view is full width by default.
+- Quotes have four styles and adjustable width. Native callouts and legacy alerts share four styles.
+- In-document tab groups have four styles and top-level ordered lists have seven marker styles. Single- and multi-part badges, keycaps and counters have independent appearance settings.
+- Scrolling long notes, typing continuously and switching documents are more responsive.
+
+### Fixed
+
+- Restored window dragging from blank space in the fused title bar on Windows and cleared stale tab spacing when switching to side-by-side panes.
+- Aligned the Help and Dock icons with the text in the floating status bar.
+- Kept block handles reachable across gaps in cards and columns, and improved hover behavior for database row handles.
+- Restored readable connectors and arrows in Flowchart diagrams when the canvas turned black.
+- Corrected regular and emphasis colors in preset swatches and outlined badges. Improved readability in standard table headers and list text.
+- Straightened dividers in Book, Simple, High Contrast and Three-Line list tables while keeping the theme's outer corners.
+- Kept native image controls available when legacy markup is enabled and restored legacy pronunciation rendering after saving a color change.
+
+### Breaking changes
+
+Notes require no migration. Existing appearance choices convert automatically and may look different after upgrading.
+
+- For callouts, Follow Palette and Split Header become Emphasis. Soft Fill becomes Flat Up.
+- For standard tables, Simple Borders becomes Simple and Striped becomes Modern.
 
 ## 3.7.5 (2026-11-03)
 
@@ -305,29 +245,11 @@
 - Update source colors and readable keycaps, tabs, settings, selected options and switch focus indicators while retaining Owl's historical palette.
 - Validation: 13 automated tests passed; Computer Use covered all 11 palettes in both modes in the browser, plus native and detached window compatibility, 1920×1080/1280×720 and 125% zoom. See the [test report](docs/notes/20261103_详细设计_布局与配色/功能测试报告_20261103.md) for exact coverage and evidence.
 
-# 参考/感谢
+## Credits
 
-* 参考/感谢
-
-  * [VLOOK](https://gitee.com/madmaxchow/VLOOK)
-
-    * 配色、微章、引用分栏、注音、刮刮卡、封面等功能。
-  * [Dark+](https://github.com/Zuoqiu-Yingyi/siyuan-theme-dark-plus)
-
-    * 项目结构、自定义菜单、链接图标等功能。
-  * [Zhang Light](https://github.com/UserZYF/zhang-light)
-
-    * 分割线、4栏菜单、竖排、列表转表格等功能。
-  * [notion-theme](https://github.com/royc01/notion-theme "notion-theme")
-
-    * 列表转导图，看板标题循环色。
-  * [OneNote主题](https://github.com/chenshinshi/OneNote)
-
-    * 彩虹文档树等功能
-  * [Savor主题](https://github.com/royc01/notion-theme)
-
-    * 现代化底栏、列表转导图、看板、4栏菜单等功能
-
-‍
-
-# THE END
+- [VLOOK](https://gitee.com/madmaxchow/VLOOK) for palettes, badges, quote columns, pronunciation guides, scratch cards and covers.
+- [Dark+](https://github.com/Zuoqiu-Yingyi/siyuan-theme-dark-plus) for project structure, custom menus and link icons.
+- [Zhang Light](https://github.com/UserZYF/zhang-light) for separators, grid menus, vertical text and list tables.
+- [notion-theme](https://github.com/royc01/notion-theme) for list mind maps and rotating kanban header colors.
+- [OneNote theme](https://github.com/chenshinshi/OneNote) for the rainbow document tree.
+- [Savor](https://github.com/royc01/notion-theme) for the floating status bar and layout inspiration.
