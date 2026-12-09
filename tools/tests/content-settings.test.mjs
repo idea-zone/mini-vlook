@@ -3201,6 +3201,8 @@ test('C102: six presets style converted lists in both modes while preserving the
  const {page} = await fixture();
  try {
   await mountListTableFixture(page);
+  // SiYuan rounds editor blocks independently of the list-table frame.
+  await page.addStyleTag({content:'.protyle-wysiwyg [data-node-id] { border-radius: 6px; }'});
   await open(page,'块级样式');
   const style = page.getByRole('combobox',{name:'列表转表格样式'});
   const originalList = page.locator('#unconverted-list');
@@ -3216,12 +3218,23 @@ test('C102: six presets style converted lists in both modes while preserving the
       const list = document.getElementById('converted-list');
       const css = el => getComputedStyle(el);
       const frame = el => [css(el).borderTopColor,css(el).borderTopWidth,css(el).borderBottomColor,css(el).borderBottomWidth];
+      const dividerCorners = (el, selector, width) => [...el.querySelectorAll(selector)]
+       .map(node=>css(node))
+       .filter(style=>parseFloat(style[width])>0)
+       .map(style=>style.borderRadius);
+      const dividers = el => [
+       dividerCorners(el,'.li + .li, :scope > .li:nth-child(2 of .li)','borderBlockStartWidth'),
+       dividerCorners(el,'.li > :is([data-node-id], [data-type]) ~ :is(.p, .list)','borderInlineStartWidth'),
+      ];
       const header = list.firstElementChild;
       const body = list.children[1];
       const last = list.children[2];
       const preview = document.querySelector('.mv-list-table-settings__sample > .list');
       return {
        frame:frame(list),htmlFrame:frame(document.getElementById('list-table-html-frame')),previewFrame:frame(preview),
+       outerCorners:[css(list).borderRadius,css(preview).borderRadius],
+       themeCorner:css(list).getPropertyValue('--m-v-r-b'),
+       dividers:dividers(list),previewDividers:dividers(preview),
        sides:[css(list).borderLeftWidth,css(list).borderRightWidth],
        header:css(header).backgroundColor,previewHeader:css(preview.firstElementChild).backgroundColor,
        headerInk:css(header.querySelector('[contenteditable]')).color,
@@ -3234,6 +3247,15 @@ test('C102: six presets style converted lists in both modes while preserving the
      const label = `${palette}/${mode}/${preset}`;
      assert.deepEqual(paint.frame,paint.htmlFrame,label);
      assert.deepEqual(paint.previewFrame,paint.frame,label);
+     assert.equal(paint.outerCorners[0],paint.outerCorners[1],label);
+     assert.equal(parseFloat(paint.outerCorners[0]),parseFloat(paint.themeCorner),label);
+     if (['book','simple','contrast','three-line'].includes(preset)) {
+      for (const [horizontal,vertical] of [paint.dividers,paint.previewDividers]) {
+       assert(horizontal.length>0,label);
+       assert.equal(vertical.length>0,preset!=='three-line',label);
+       assert([...horizontal,...vertical].every(radius=>radius==='0px'),`${label}: ${horizontal} / ${vertical}`);
+      }
+     }
      assert.deepEqual(paint.sides,['0px','0px'],label);
      assert.equal(paint.header,paint.previewHeader,label);
      assert(headerContrast(paint.headerInk,paint.header,paint.surface)>=4.5,label);

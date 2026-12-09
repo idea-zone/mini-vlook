@@ -103,6 +103,12 @@
 
     &:is(html:is([data-mv-content-list-table="book"],[data-mv-content-list-table="simple"],[data-mv-content-list-table="contrast"]) .list) {
         --mv-list-table-divider: 1px solid var(--mv-table-rule);
+
+        & .li + .li,
+        & > .li:nth-child(2 of .li),
+        & .li > :is([data-node-id], [data-type]) ~ :is(.p, .list) {
+            border-radius: 0;
+        }
     }
 
     &:is(html[data-mv-content-list-table="book"] .list) {
@@ -119,5 +125,9 @@
 
     &:is(html[data-mv-content-list-table="three-line"] .list) {
         --mv-list-table-header-divider: 1px solid var(--mv-table-rule);
+
+        & > .li:nth-child(2 of .li) {
+            border-radius: 0;
+        }
     }
 }
